@@ -55,7 +55,7 @@ code{font-family:var(--mono);font-size:.92em}
 <tr><td><b>Total no padrão</b></td><td class="n"><b>38,04</b></td><td class="n"><b>34,33</b></td><td class="n"><b>27,03</b></td></tr>
 </tbody></table></div>
 <p>Outros dados: padrão com disjuntor Steck C63 tripolar, uma haste de terra, dois cabos (6 mm² e 10 mm² de cerca de 15 m) no mesmo terminal, com sinais de aquecimento. O quadro grande tem geral C50, bloco de 100 A, DPS e malha de aterramento própria na calçada (5 hastes, informação do responsável). A concessionária é a Equatorial, tensão 380/220 V, esquema TN-S após o padrão.</p>
-<p>Cargas novas: três ar-condicionados Agratto 30.000 BTU inverter, 18 A máximo cada (manual), e o som em volume de culto.</p>
+<p>Cargas novas: três ar-condicionados Agratto 30.000 BTU inverter, monofásicos 220 V, 18 A máximo cada (manual): Split 1 a 8 m do quadro, Split 2 a 15 m e Split 3 a 17 m, cada um com cabo PP 3 × 4 mm² (fase, neutro e terra) em eletroduto próprio. Mais o som em volume de culto.</p>
 
 <h2>3. Normas e referências</h2>
 <ul>
@@ -75,12 +75,12 @@ code{font-family:var(--mono);font-size:.92em}
 <tr><td>B: 1 ar na L2 e 2 na L3 (sem girar o quadro grande)</td><td class="n">38,0</td><td class="n">52,3</td><td class="n">63,0</td><td>79 %</td></tr>
 </tbody></table></div>
 <p>O som em volume de culto pode somar de 12 a 19 A na L1, estimativa feita a partir das cargas listadas nos circuitos 11 a 15. Com isso a L1 chega a 50 a 57 A, abaixo da pior fase dos cenários A e B. Falta ainda medir o portão, a iluminação e as tomadas gerais com tudo ligado, então o geral de 80 A precisa de folga para esse crescimento.</p>
-<p><b>Equilíbrio adotado:</b> os ar-condicionados 1 e 2 ficam na L2 e o 3 na L3, e a ligação do quadro grande é girada no C50: a fase dele que hoje mede 33,6 A vai na L1, a de 20,4 A na L2 e a de 35,0 A na L3. Girar as três fases mantém a sequência, então um motor trifásico do quadro grande não inverte o sentido.</p>
+<p><b>Equilíbrio adotado:</b> os ar-condicionados Split 1 e Split 2 ficam na L2 e o Split 3 na L3, e a ligação do quadro grande é girada no C50: a fase dele que hoje mede 33,6 A vai na L1, a de 20,4 A na L2 e a de 35,0 A na L3. Girar as três fases mantém a sequência, então um motor trifásico do quadro grande não inverte o sentido.</p>
 <p><b>Quadro grande reequilibrado:</b> o quadro grande mede 34,96 / 33,60 / 20,43 A (89 A no total). Considera-se que algumas cargas dele passam das duas fases mais cheias para a mais leve, sem equilíbrio perfeito: 32,0 / 31,0 / 26,0 A, com a fase mais cheia continuando maior.</p>
 <div class="scroll"><table><thead><tr><th>Fase</th><th>Quadro grande (A)</th><th>Palco (A)</th><th>Cargas novas (A)</th><th class="n">Total (A)</th><th>Uso do geral 80 A</th></tr></thead><tbody>
 <tr><td>L1 (som)</td><td class="n">31,0</td><td class="n">3,1</td><td>som em culto 12 a 19</td><td class="n">46,1 a 53,1</td><td>58 a 66 %</td></tr>
-<tr><td>L2</td><td class="n">26,0</td><td class="n">0,7</td><td>ar-condicionados 1 e 2: 36</td><td class="n">62,7</td><td>78 %</td></tr>
-<tr><td>L3</td><td class="n">32,0</td><td class="n">6,6</td><td>ar-condicionado 3: 18</td><td class="n">56,6</td><td>71 %</td></tr>
+<tr><td>L2</td><td class="n">26,0</td><td class="n">0,7</td><td>Splits 1 e 2: 36</td><td class="n">62,7</td><td>78 %</td></tr>
+<tr><td>L3</td><td class="n">32,0</td><td class="n">6,6</td><td>Split 3: 18</td><td class="n">56,6</td><td>71 %</td></tr>
 </tbody></table></div>
 <p>A diferença entre L2 e L3 fica em 6,1 A, e a fase mais carregada (L2) usa 78 % do geral. As cargas antigas do palco (iluminação, portão, tomadas e ventiladores) mudam de disjuntor no quadro novo; como são pequenas (cerca de 10 A no total), o equilíbrio deve ser conferido medindo em um culto com tudo ligado.</p>
 <p><b>Recomendação:</b> medir de novo em um culto real, com todas as cargas ligadas, antes de fechar o projeto.</p>
