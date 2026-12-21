@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memória de cálculo · QDG Igreja Ágape</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF1F4,#11161B);--ink:light-dark(#14202B,#E6ECF2);--soft:light-dark(#566475,#9AA8B6);--card:light-dark(#FFFFFF,#192129);--line:light-dark(#C9D1D9,#2B3742);--acc:light-dark(#1F4E79,#6FA3D6);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:22px;margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+p,li{max-width:75ch}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.nav a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:4px;text-decoration:none;font-weight:600;color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.nav a.on{background:var(--acc);color:#fff}
+.meta{color:var(--soft);font-size:14px;margin:0 0 8px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);font-weight:600}
+td.n,th.n{font-family:var(--mono)}
+pre{background:var(--card);border:1px solid var(--line);padding:12px;overflow-x:auto;font:13.5px/1.5 var(--mono);border-radius:4px}
+.ok{color:#2e7d32;font-weight:700}.no{color:#b3261e;font-weight:700}
+.chk li{list-style:none;margin-left:-20px}.chk li::before{content:"☐ ";color:var(--soft)}
+code{font-family:var(--mono);font-size:.92em}
+</style></head><body><main>
+<nav class="nav"><a href="../">Painel do quadro</a><a href="../levantamento/">Levantamento técnico</a><a href="./" class="on">Memória de cálculo</a></nav>
+<h1>Memória de cálculo: QDG Igreja Ágape</h1>
+<p class="meta">21/12/2026 · Disjuntor geral 80 A, cabo de 25 mm², alimentador do quadro grande e equipotencialização</p>
+
+<h2>1. Objetivo e resumo das decisões</h2>
+<p>Esta memória justifica o disjuntor geral de 80 A, o cabo de 25 mm² do padrão ao novo quadro geral (QDG), a derivação para o quadro grande e a equipotencialização dos dois aterramentos.</p>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Decisão</th><th>Por quê (seção)</th></tr></thead><tbody>
+<tr><td>Disjuntor geral do QDG</td><td>C80 tripolar</td><td>Pior fase estimada: 63 a 70 A. 63 A não deixa folga (5)</td></tr>
+<tr><td>Cabo padrão → QDG (2 m)</td><td>25 mm² fases e neutro, PE 16 mm²</td><td>16 mm² suporta só 68 A, menos que 80 A (5, 6, 7)</td></tr>
+<tr><td>Derivação para o quadro grande</td><td>C50 tripolar no QDG, cabo de 10 mm² existente</td><td>O cabo de 10 mm² suporta cerca de 50 A e precisa de proteção na origem (8)</td></tr>
+<tr><td>Terra do quadro grande</td><td>Cabo de 10 mm² novo, da barra PE até a malha da calçada</td><td>Mínimo normativo 8 mm², adotado 10 mm² (9)</td></tr>
+<tr><td>Solução geral</td><td>QDG novo ao lado do padrão, em vez de trocar 15 a 17 m de cabo</td><td>Reaproveita o cabo existente e protege cada alimentador (10)</td></tr>
+</tbody></table></div>
+
+<h2>2. Dados de entrada do levantamento (13/12/2026)</h2>
+<p>Medições feitas com alicate Gallant GLT202+ True RMS. O som não estava em volume de culto e nem todos os equipamentos estavam ligados, então os valores são um piso, não um máximo.</p>
+<div class="scroll"><table><thead><tr><th>Ponto</th><th class="n">L1 (A)</th><th class="n">L2 (A)</th><th class="n">L3 (A)</th></tr></thead><tbody>
+<tr><td>Cabo do palco (6 mm²)</td><td class="n">3,08</td><td class="n">0,73</td><td class="n">6,6</td></tr>
+<tr><td>Cabo do quadro grande (10 mm²)</td><td class="n">34,96</td><td class="n">33,60</td><td class="n">20,43</td></tr>
+<tr><td><b>Total no padrão</b></td><td class="n"><b>38,04</b></td><td class="n"><b>34,33</b></td><td class="n"><b>27,03</b></td></tr>
+</tbody></table></div>
+<p>Outros dados: padrão com disjuntor Steck C63 tripolar, uma haste de terra, dois cabos (6 mm² e 10 mm² de cerca de 15 m) no mesmo terminal, com sinais de aquecimento. O quadro grande tem geral C50, bloco de 100 A, DPS e malha de aterramento própria na calçada (5 hastes, informação do responsável). A concessionária é a Equatorial, tensão 380/220 V, esquema TN-S após o padrão.</p>
+<p>Cargas novas: três ar-condicionados Agratto 30.000 BTU inverter, 18 A máximo cada (manual), e o som em volume de culto.</p>
+
+<h2>3. Normas e referências</h2>
+<ul>
+<li><b>ABNT NBR 5410:2004, Instalações elétricas de baixa tensão.</b> Item 5.3.4.1: coordenação entre cabo e proteção contra sobrecarga, com I<sub>B</sub> ≤ I<sub>N</sub> ≤ I<sub>Z</sub> e I<sub>2</sub> ≤ 1,45 · I<sub>Z</sub>. Item 5.3.5: curto-circuito. Item 6.2.5: capacidade de condução, com a Tabela 36 (PVC 70 °C, métodos de referência) e a Tabela 40 (correção por temperatura ambiente). Item 6.2.6: seções mínimas (neutro e Tabela 58 do condutor de proteção). Item 6.2.7: queda de tensão. Itens 6.4.3 e 6.4.4: condutores de aterramento e de equipotencialização.</li>
+<li><b>ABNT NBR NM 60898 (IEC 60898):</b> disjuntores para instalações domésticas e similares. Corrente convencional de não atuação 1,13 · I<sub>N</sub> e de atuação 1,45 · I<sub>N</sub> em 1 h.</li>
+<li><b>Prysmian, Guia de Dimensionamento de Cabos para Baixa Tensão</b> e <b>Manual Prysmian de Instalações Elétricas:</b> tabelas de seção mínima, capacidade de condução e fatores de correção.</li>
+<li><b>Livros-texto (citação por autor, sem página):</b> Hélio Creder, <i>Instalações Elétricas</i>; Ademaro Cotrim, <i>Instalações Elétricas</i>; João Mamede Filho, <i>Instalações Elétricas Industriais</i>; Domingos Lima Filho, <i>Projetos de Instalações Elétricas Prediais</i>.</li>
+<li><b>Norma técnica da Equatorial</b> para entrada de energia (limite de 80 A, ramal e caixa de medição): a confirmar com a concessionária.</li>
+</ul>
+<p>Os valores de tabelas aqui usados foram conferidos em materiais didáticos que reproduzem a NBR 5410 (seção 11). Os itens marcados “conferir na norma” vêm de memória técnica e devem ser checados na edição oficial antes de qualquer laudo ou ART.</p>
+
+<h2>4. Corrente de projeto por fase (cenários)</h2>
+<p>A fase mais carregada fica entre 63 A e 70 A, conforme a distribuição dos ar-condicionados. O cálculo soma as medições do padrão com 18 A por ar-condicionado (corrente máxima do manual, por isso conservador).</p>
+<div class="scroll"><table><thead><tr><th>Cenário</th><th class="n">L1 (A)</th><th class="n">L2 (A)</th><th class="n">L3 (A)</th><th>Pior fase / 80 A</th></tr></thead><tbody>
+<tr><td>Medição de 13/12 (sem os ar-condicionados novos)</td><td class="n">38,0</td><td class="n">34,3</td><td class="n">27,0</td><td>48 %</td></tr>
+<tr><td>A: 2 ar na L2 e 1 na L3 (distribuição anterior)</td><td class="n">38,0</td><td class="n">70,3</td><td class="n">45,0</td><td>88 %</td></tr>
+<tr><td><b>B: 1 ar na L2 e 2 na L3 (projeto atual, reequilibrado)</b></td><td class="n">38,0</td><td class="n">52,3</td><td class="n">63,0</td><td>79 %</td></tr>
+</tbody></table></div>
+<p>O som em volume de culto pode somar de 12 a 19 A na L1, estimativa feita a partir das cargas listadas nos circuitos 11 a 15. Com isso a L1 chega a 50 a 57 A, abaixo da pior fase dos cenários A e B. Falta ainda medir o portão, a iluminação e as tomadas gerais com tudo ligado, então o geral de 80 A precisa de folga para esse crescimento.</p>
+<p><b>Equilíbrio adotado:</b> o ar-condicionado 2 (circuito 5) passou da L2 para a L3. A diferença entre L2 e L3 cai de cerca de 25 A (70,3 e 45,0 A) para cerca de 11 A (52,3 e 63,0 A), e a pior fase vai de 88 % para 79 % do geral. Com o som em culto, a L1 fica entre 50 e 57 A, perto das outras duas.</p>
+<p><b>Recomendação:</b> medir de novo em um culto real, com todas as cargas ligadas, antes de fechar o projeto.</p>
+
+<h2>5. Disjuntor geral: por que 80 A</h2>
+<p>O disjuntor precisa cumprir a regra do item 5.3.4.1 da NBR 5410: a corrente de projeto I<sub>B</sub> não passa da corrente nominal I<sub>N</sub>, que não passa da capacidade do cabo I<sub>Z</sub>, e a corrente de atuação I<sub>2</sub> (1,45 · I<sub>N</sub> num disjuntor NBR NM 60898) não passa de 1,45 · I<sub>Z</sub>.</p>
+<div class="scroll"><table><thead><tr><th>Geral</th><th>Cabo</th><th class="n">I<sub>Z</sub> (A)</th><th class="n">I<sub>B</sub> pior caso (A)</th><th>I<sub>B</sub> ≤ I<sub>N</sub> ≤ I<sub>Z</sub></th><th>Resultado</th></tr></thead><tbody>
+<tr><td>C63</td><td>16 mm²</td><td class="n">68</td><td class="n">63 a 70</td><td>70 &gt; 63 no cenário A</td><td class="no">Sem folga; desarma com a carga prevista</td></tr>
+<tr><td>C80</td><td>16 mm²</td><td class="n">68</td><td class="n">63 a 70</td><td>80 &gt; 68</td><td class="no">Não atende: cabo desprotegido</td></tr>
+<tr><td><b>C80</b></td><td><b>25 mm²</b></td><td class="n"><b>89</b></td><td class="n"><b>63 a 70</b></td><td><b>70 ≤ 80 ≤ 89</b></td><td class="ok">Atende</td></tr>
+<tr><td>C100</td><td>25 mm²</td><td class="n">89</td><td class="n">63 a 70</td><td>100 &gt; 89</td><td class="no">Não atende com 25 mm²; exigiria 35 mm²</td></tr>
+</tbody></table></div>
+<p><b>Por que não 63 A:</b> um C63 tem corrente convencional de não atuação de 1,13 · 63 = 71 A. A pior fase de 63 a 70 A ficaria colada no limite, e o disjuntor trabalharia aquecido, como o C63 atual do padrão, que já mostra sinais de aquecimento. Com as medições sendo um piso (seção 4), não há margem.</p>
+<p><b>Por que não 100 A:</b> exigiria cabo de 35 mm² e carga maior do que a prevista, além de depender da aprovação da Equatorial para uma categoria de fornecimento maior.</p>
+<p><b>Por que 80 A:</b> a pior fase usa 79 % a 88 % do geral, o cabo de 25 mm² tem folga de 9 A sobre o disjuntor, e a categoria de 80 A é a que o levantamento recomenda pedir à Equatorial para três ar-condicionados de 18 A.</p>
+
+<h2>6. Cabo 25 mm² do padrão ao QDG: temperatura, queda de tensão e curto-circuito</h2>
+<p><b>Capacidade de condução.</b> Tabela 36 da NBR 5410, cobre, PVC 70 °C, método B1, 3 condutores carregados: 10 mm² = 50 A, 16 mm² = 68 A, 25 mm² = 89 A, 35 mm² = 110 A, a 30 °C.</p>
+<p><b>Temperatura.</b> A Tabela 40 corrige para ambientes diferentes de 30 °C: 0,94 a 35 °C e 0,87 a 40 °C (PVC). Uma caixa de medição ao sol pode passar de 35 °C.</p>
+<div class="scroll"><table><thead><tr><th>Ambiente</th><th class="n">25 mm² PVC (A)</th><th class="n">35 mm² PVC (A)</th><th>25 mm² com C80</th></tr></thead><tbody>
+<tr><td>30 °C</td><td class="n">89,0</td><td class="n">110,0</td><td class="ok">Atende</td></tr>
+<tr><td>35 °C</td><td class="n">83,7</td><td class="n">103,4</td><td class="ok">Atende</td></tr>
+<tr><td>40 °C</td><td class="n">77,4</td><td class="n">95,7</td><td class="no">Abaixo de 80 A</td></tr>
+</tbody></table></div>
+<p>Se o trecho de 2 m ficar em local a 40 °C, usar cabo EPR/XLPE 90 °C (fator 0,91 a 40 °C e capacidade-base maior, valores no catálogo do fabricante) ou 35 mm² nesse trecho. Conferir se o borne do C80 aceita 35 mm².</p>
+<p><b>Número de condutores carregados.</b> O neutro só não conta como carregado se as fases estiverem equilibradas e a distorção harmônica for baixa (menor que 15 %, Tabela 46). Equipamentos de som e inversores dos ar-condicionados são cargas não lineares; no pior caso, 4 condutores carregados pedem um fator de 0,86 sobre a capacidade (conferir na norma), o que daria 89 · 0,86 = 76,5 A a 30 °C. Por isso o dimensionamento seguro, em local quente ou com muito som, é 35 mm² ou EPR/XLPE.</p>
+<p><b>Queda de tensão</b> (trifásico, 80 A, 2 m, cos φ = 0,9, R = 0,8891 e X = 0,1164 mΩ/m):</p>
+<pre>ΔV = √3 · I · L · (R·cos φ + X·sen φ)
+   = √3 · 80 · 2 · (0,8891·0,9 + 0,1164·0,436) · 10⁻³ ≈ 0,24 V</pre>
+<p>Isso é 0,06 % de 380 V, desprezível perante o limite do item 6.2.7.</p>
+<p><b>Curto-circuito</b> (item 5.3.5, método adiabático, k = 115 para cobre com PVC, conferir na norma). Com corrente presumida de 6 kA e tempo de 0,1 s (conservador, o disjuntor limita):</p>
+<pre>S ≥ I·√t / k = 6000 · √0,1 / 115 ≈ 16,5 mm²  ≤  25 mm²</pre>
+<p>A corrente de curto-circuito real no padrão é informada pela Equatorial; o C80 precisa de poder de corte (Icn) igual ou maior que ela. Adotado mínimo de 6 kA.</p>
+
+<h2>7. Neutro e terra (PE) do QDG</h2>
+<ul>
+<li><b>Neutro:</b> para fases de até 25 mm² o neutro tem a mesma seção da fase (item 6.2.6, tabela do Guia Prysmian). Neutro de 25 mm², azul, do padrão direto para a barra N.</li>
+<li><b>Terra (PE):</b> a Tabela 58 pede, para fase até 16 mm², PE igual à fase; para fase de 16 a 35 mm², PE de 16 mm²; acima de 35 mm², metade da fase. Com fase de 25 mm², o PE mínimo é 16 mm², verde, do aterramento do padrão à barra PE.</li>
+<li><b>Esquema TN-S:</b> neutro e terra se ligam só no padrão. Depois dele ficam separados, e não pode haver jumper entre N e PE no QDG nem no quadro grande.</li>
+<li><b>DPS:</b> cabo de 4 mm² para a barra PE, o mais curto e reto possível. Conferir no catálogo do DPS a proteção de retaguarda máxima; se for menor que 80 A, o DPS precisa de disjuntor próprio (por exemplo, tetrapolar de 32 a 40 A) logo antes dele.</li>
+</ul>
+
+<h2>8. Alimentador do quadro grande: C50 e cabo de 10 mm² existente</h2>
+<p><b>Proteção na origem.</b> O cabo de 10 mm² suporta cerca de 50 A (Tabela 36, 50 A a 30 °C; o método de instalação real precisa ser confirmado). O geral de 80 A não o protege, pois 80 A passa de 50 A. A regra I<sub>B</sub> ≤ I<sub>N</sub> ≤ I<sub>Z</sub> pede um dispositivo de no máximo 50 A no início desse cabo. Por isso o QDG novo fica ao lado do padrão e leva um C50 tripolar para esse alimentador. Isso também resolve a não conformidade NC-1 (dois cabos no mesmo terminal) e a NC-2 (alimentadores sem proteção contra sobrecarga) do levantamento.</p>
+<p>O quadro grande já tem geral C50 próprio, então os dois C50 ficam em série. A carga medida ali (35 / 34 / 20 A) cabe no C50, com folga de 15 A na fase mais carregada.</p>
+<p><b>Queda de tensão</b> (50 A, 15 m, 10 mm², cos φ = 0,9, R = 2,2221 e X = 0,1207 mΩ/m): cerca de 2,7 V, ou 0,70 % de 380 V.</p>
+<p><b>Terra do alimentador (TN-S).</b> O cabo existente leva 3 fases e neutro, sem condutor de proteção. Em TN-S, a proteção contra choque exige que uma falta fase-terra desarme o disjuntor, e a malha da calçada sozinha não garante isso: a corrente de falta por duas hastes em série (a do padrão e a da calçada) é pequena demais para o C50. O cabo de 10 mm² novo da seção 9 resolve: faz o papel de PE do alimentador e de equipotencialização.</p>
+<p>Verificação do laço de falta com esse PE (conferir na norma, item 5.1.2.2.4):</p>
+<ul>
+<li>Resistência do laço do cabo: fase 10 mm² mais PE 10 mm², 15 m cada, 2 · 15 · 2,2221 mΩ = 0,067 Ω.</li>
+<li>Um C50 curva C dispara na faixa magnética entre 5 e 10 · I<sub>N</sub>, no máximo 500 A.</li>
+<li>Impedância máxima do laço: 220 V / 500 A = 0,44 Ω. Sobram 0,37 Ω para a rede e o padrão.</li>
+<li>Medir a impedância do laço (Zs) no quadro grande com um medidor de laço, depois da instalação. Se passar de 0,44 Ω, o C50 pode demorar a desarmar.</li>
+</ul>
+
+<h2>9. Equipotencialização e aterramento: cabo de 10 mm² até a malha da calçada</h2>
+<p><b>Por que ligar os dois aterramentos.</b> A igreja tem dois quadros, cada um com seu eletrodo (a haste do padrão e a malha de 5 hastes da calçada). Sem ligação entre eles, uma falta ou um surto pode criar diferença de potencial entre as massas dos dois quadros. A NBR 5410 pede que os eletrodos de uma mesma edificação formem um só sistema, interligados pela equipotencialização principal (BEP), conferir na norma. No projeto, a barra PE do QDG faz o papel de BEP e fica ligada à haste do padrão por cabo de 16 mm².</p>
+<p><b>Seção do cabo de 10 mm².</b> O condutor de equipotencialização principal tem seção mínima de metade da maior seção de PE da instalação, com piso de 6 mm² em cobre (item 6.4.4.1.1); o limite superior de 25 mm² em cobre é conferir na norma.</p>
+<div class="scroll"><table><thead><tr><th>Critério</th><th>Valor</th><th>10 mm² atende?</th></tr></thead><tbody>
+<tr><td>Metade da maior PE (16 mm²)</td><td>8 mm², comercial 10 mm²</td><td class="ok">Sim</td></tr>
+<tr><td>Mínimo absoluto em cobre</td><td>6 mm²</td><td class="ok">Sim</td></tr>
+<tr><td>Condutor de aterramento com proteção mecânica e contra corrosão (em eletroduto)</td><td>2,5 mm²</td><td class="ok">Sim</td></tr>
+<tr><td>Condutor de aterramento sem proteção mecânica</td><td>16 mm² em cobre</td><td class="no">Não, nesse trecho usar 16 mm²</td></tr>
+<tr><td>PE do alimentador de 10 mm² (Tabela 58, fase até 16 mm²)</td><td>igual à fase, 10 mm²</td><td class="ok">Sim</td></tr>
+</tbody></table></div>
+<p><b>Conclusão:</b> o cabo de 10 mm², verde, atende como equipotencialização principal e como PE do alimentador do quadro grande, desde que vá inteiro dentro do eletroduto existente. No trecho em que sair do eletroduto e entrar na terra até as hastes, sem proteção mecânica, usar cobre de 16 mm² (nu, em geral 25 mm² por corrosão, a confirmar).</p>
+<p><b>Ligar também os eletrodos entre si.</b> Na calçada, o cabo deve chegar à barra de terra do quadro grande e à malha. Conexões em conector de pressão ou solda exotérmica, acessíveis em caixa de inspeção.</p>
+<p><b>Ocupação do eletroduto.</b> O cabo novo vira o quinto condutor no eletroduto existente (3 fases, neutro e terra). Pelo diâmetro externo estimado de 6 a 7 mm de um cabo flexível de 10 mm², os cinco ocupam cerca de 140 a 190 mm². Para ficar abaixo de 40 % de ocupação (conferir na norma), o eletroduto precisa ter área interna de pelo menos 350 a 480 mm²: um eletroduto de 32 mm folga, um de 25 mm fica no limite. Conferir o diâmetro do eletroduto no local.</p>
+<p><b>Resistência de aterramento.</b> Medir o conjunto (padrão mais malha) com terrômetro depois de interligar. Com a interligação, o valor deve cair em relação à haste única do padrão (NC-4 do levantamento).</p>
+
+<h2>10. Comparação: QDG novo com derivação x trocar os 15 a 17 m de cabo</h2>
+<p>A solução A, QDG novo ao lado do padrão com C50 para o quadro grande, usa o cabo de 10 mm² que já está no local e que o levantamento considera bem executado. A solução B troca o alimentador por cabo novo, de 25 mm² ou 16 mm², nos 15 a 17 m até o quadro grande.</p>
+<div class="scroll"><table><thead><tr><th>Critério</th><th>A: QDG novo + C50 + cabo existente</th><th>B: trocar o cabo do padrão ao quadro grande</th></tr></thead><tbody>
+<tr><td>Cobre novo (mm² · m)</td><td>150 (só o PE de 10 mm², 15 m)</td><td>cerca de 1.970 (4 × 17 m de 25 mm² e 17 m de PE de 16 mm²), 13 vezes mais</td></tr>
+<tr><td>Obra no eletroduto</td><td>Puxar 1 cabo de 10 mm²</td><td>Retirar 4 cabos e puxar 5 mais grossos; o eletroduto pode não comportar</td></tr>
+<tr><td>Proteção do alimentador na origem</td><td>C50 no QDG</td><td>Ainda precisa de ponto de derivação no padrão com proteção por cabo</td></tr>
+<tr><td>Dois cabos no mesmo terminal (NC-1)</td><td>Resolvido: um único cabo de 25 mm² no geral</td><td>Persiste sem um ponto de distribuição</td></tr>
+<tr><td>DR e DPS na origem (NC-3)</td><td>Entram no QDG</td><td>Não entram sem um quadro de qualquer forma</td></tr>
+<tr><td>Quadro velho do palco (6 mm², atrás da bateria)</td><td>Substituído pelo QDG</td><td>Continua a ser substituído</td></tr>
+<tr><td>Custo</td><td>Menor</td><td>Maior, pelo cobre e pela mão de obra</td></tr>
+</tbody></table></div>
+<p>A solução B não dispensa o quadro novo: o padrão tem um único disjuntor de 80 A para a entrada toda, e a divisão em dois alimentadores, um para o palco e outro para o quadro grande, precisa de uma caixa de distribuição com proteção por circuito. Na prática, B constrói o mesmo quadro e ainda troca o cabo. O cobre do cabo novo é só uma comparação de quantidade; preços dependem de orçamento local.</p>
+<p><b>Conclusão:</b> a solução A atende à norma com menos obra e menos material, e mantém o que já está bem feito. Trocar o cabo só compensaria se a carga do quadro grande crescesse além de 50 A, ou se a medição de resistência de isolação do cabo existente falhasse.</p>
+
+<h2>11. Verificações pendentes e referências</h2>
+<ul class="chk">
+<li>Confirmar com a Equatorial a categoria de 80 A (ramal, caixa de medição, número de hastes) e a corrente de curto-circuito presumida no padrão.</li>
+<li>Medir a temperatura na caixa de medição no verão; acima de 35 °C usar 35 mm² ou EPR/XLPE no trecho de 2 m.</li>
+<li>Confirmar o método de instalação e o diâmetro do eletroduto do alimentador de 10 mm² (capacidade de 50 A e ocupação).</li>
+<li>Medir a isolação do cabo de 10 mm² existente antes de reaproveitá-lo.</li>
+<li>Medir a impedância do laço de falta (Zs) no quadro grande depois de ligar o cabo de terra.</li>
+<li>Medir a resistência de aterramento do conjunto padrão mais malha.</li>
+<li>Conferir no catálogo do DPS a proteção de retaguarda máxima.</li>
+<li>Medir de novo as correntes em um culto real, com som, ar-condicionados e todas as cargas ligadas.</li>
+<li>Conferir na edição oficial da NBR 5410 os itens marcados “conferir na norma” e emitir ART do responsável técnico.</li>
+</ul>
+<p><b>Fontes consultadas</b> (materiais didáticos que reproduzem a NBR 5410:2004):</p>
+<ul>
+<li><a href="https://udesc.br/arquivos/udesc/id_cpmenu/9731/estudo_de_prote__o_v9_17_17218268234974_9731.pdf">UDESC, Estudo de proteção (item 5.3.4.1, I<sub>B</sub> ≤ I<sub>N</sub> ≤ I<sub>Z</sub>)</a></li>
+<li><a href="https://edisciplinas.usp.br/mod/resource/view.php?id=2601943">USP, Dimensionamento de condutores (Tabela 36 e resistências)</a></li>
+<li><a href="https://edisciplinas.usp.br/pluginfile.php/4707105/mod_resource/content/1/Exercicio-dim-condutores.pdf">USP, Exercício de dimensionamento (Tabela 40, fatores de temperatura)</a></li>
+<li><a href="https://br.prysmian.com/sites/default/files/atoms/files/Guia_de_Dimensionamento-Baixa_Tensao_Rev9.pdf">Prysmian, Guia de Dimensionamento de Cabos para Baixa Tensão</a></li>
+<li><a href="https://udesc.br/arquivos/udesc/id_cpmenu/9731/aterramento_v11_21_17218280559632_9731.pdf">UDESC, Aterramento (itens 6.4.3 e 6.4.4)</a></li>
+<li>Levantamento técnico, Instalação elétrica da Igreja Ágape, vistoria de 13/12/2026.</li>
+</ul>
+</main></body></html>

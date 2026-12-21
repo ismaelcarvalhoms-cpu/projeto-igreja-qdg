@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadro Geral Igreja Ágape</title>
+<meta name="claude:search" content="Projeto interativo de um quadro elétrico de distribuição com 20 circuitos. Ao tocar em cada disjuntor do desenho, a página mostra a especificação do dispositivo, o cabo que entra, o cabo que sai, a fase e o circuito atendido. Inclui diagrama unifilar, tabela de circuitos e regras de montagem, no estilo de uma prancha técnica de instalação elétrica.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF1F4,#11161B);--ink:light-dark(#14202B,#E6ECF2);--soft:light-dark(#566475,#9AA8B6);--card:light-dark(#FFFFFF,#192129);--line:light-dark(#C9D1D9,#2B3742);--teal:light-dark(#46586B,#8FA3B8);--claret:light-dark(#1F4E79,#6FA3D6);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px);margin-bottom:12px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+section{margin-top:40px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<style>
+header p{font-size:17px;color:var(--soft);max-width:62ch;margin:12px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.board svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);padding:8px 4px 2px}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:18px;height:4px;border-radius:2px;display:inline-block}
+.info{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 8px;position:sticky;top:12px}
+.info label{font-size:13px;color:var(--soft);display:block;margin-bottom:6px}
+.info select{width:100%;min-height:44px;font:16px "Libre Franklin",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.info select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.num{font-size:48px;font-weight:800;line-height:1;color:var(--claret);margin:18px 0 4px}
+.name{font-size:22px;font-weight:800;line-height:1.15;margin:0 0 14px}
+.info dl{margin:0}.info dt{font-size:13px;color:var(--soft);margin-top:10px}.info dd{margin:2px 0 0;font-weight:500}
+.info dd.obs{font-weight:400;border-left:3px solid var(--teal);padding-left:10px}
+.dim{opacity:.12}
+.docs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.docbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--claret);color:#fff;font-weight:600;letter-spacing:.01em;text-decoration:none;border-radius:4px}.docbtn.alt{background:transparent;color:var(--claret);box-shadow:inset 0 0 0 1px var(--claret)}
+.imat{margin:4px 0 0;padding-left:18px;font-weight:400}.imat li{margin:2px 0}
+.mat{display:grid;gap:14px}
+.mat h3{font-size:15px;font-weight:800;margin:0 0 6px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.mat ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mat li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:4px 12px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.mat li:last-child{border-bottom:0}
+.mat li:hover{background:var(--bg)}
+.mat li:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.mat .q{font-weight:800;color:var(--claret);line-height:1.25;overflow-wrap:anywhere;min-width:0}
+.mat .d b{font-weight:500}.mat .d small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.mat .c{grid-column:2;font-size:12px;color:var(--teal);font-weight:500}
+.mat li.hit{background:light-dark(#fff0c2,#3a3013);box-shadow:inset 4px 0 0 var(--claret)}
+.mat.focus li:not(.hit){opacity:.45}
+.matnote{font-size:14px;color:var(--soft);margin:0 0 12px}
+.matopen{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:0 18px;border:0;border-radius:12px;background:var(--claret);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.matopen span{font-weight:500;font-size:14px;opacity:.9}
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.mtile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mtile b{font-size:14px}.mtile small{color:var(--soft);font-size:13px}
+.minfo{margin-top:8px;min-height:40px;padding:0 12px;border:1px solid var(--teal);border-radius:8px;background:none;color:var(--teal);font:inherit;font-weight:800;cursor:pointer}
+dialog.sheet{padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(720px,100vw);max-width:100vw;max-height:92vh}
+dialog.sheet::backdrop{background:rgba(0,0,0,.55)}
+@media (max-width:600px){dialog.sheet{margin:auto 0 0;width:100vw;max-height:88vh;border-radius:16px 16px 0 0}}
+.shead{position:sticky;top:0;z-index:1;background:var(--bg);padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.shead .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shead h3{margin:0;font-size:18px}
+.xbtn{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:800}
+.mrows{list-style:none;margin:0;padding:6px 10px 18px}
+.mrows li{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.mrows li[hidden]{display:none}
+.mrows .q{font-weight:800;color:var(--claret);line-height:1.2;overflow-wrap:anywhere}
+.mrows .d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.mrows .g{color:var(--soft);font-size:20px}
+.mrows li.hit{background:light-dark(#fff0c2,#3a3013);box-shadow:inset 4px 0 0 var(--claret)}
+.mrows .dw{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.mrows .tag{display:none;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1;padding:4px 7px;border-radius:999px;background:var(--claret);color:#fff}
+.mrows li.hit .tag{display:inline-block}
+.mrows .cat{grid-column:1/-1;cursor:default;padding:14px 6px 4px;border:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+dialog.pop{padding:20px;border:0;border-radius:14px;background:var(--card);color:var(--ink);width:min(420px,92vw)}
+dialog.pop::backdrop{background:rgba(0,0,0,.45)}
+.pop .pq{font-size:28px;font-weight:800;color:var(--claret);margin:0}
+.pop h4{margin:4px 0 8px;font-size:18px}
+.pop p{margin:0 0 8px;color:var(--soft)}
+.pop .pc{color:var(--teal);font-weight:800}
+.pop .acts{display:flex;gap:8px;margin-top:14px}
+.pop .acts button{flex:1;min-height:46px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer}
+.pop .go{border:0;background:var(--claret);color:#fff}.pop .cl{border:1px solid var(--line);background:none;color:var(--ink)}
+.allbtn{display:block;width:100%;min-height:48px;margin:0 0 10px;font:800 17px "Libre Franklin",sans-serif;color:#fff;background:var(--teal);border:0;border-radius:10px;cursor:pointer}
+.allbtn:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.allbtn[aria-pressed=true]{background:var(--claret)}
+.somban{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#2C2C2C;color:#fff;font-size:14px;line-height:1.3}
+.somban b{display:block;font-size:15px;letter-spacing:.02em}
+.somban .ic{flex:none;font-size:24px;line-height:1}
+.phbtn.som{border-color:#2C2C2C}
+.phbtn small{display:block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#2C2C2C;color:#fff;border-radius:999px;padding:1px 7px;margin-top:2px}
+.rules li.som{background:#2C2C2C;color:#fff;border-color:#2C2C2C}.rules li.som b{color:#fff}
+.legsom{font-weight:800;color:var(--ink)}
+.encl{margin:8px 4px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;font-size:13px;line-height:1.4;color:var(--soft)}.encl b{color:var(--ink)}.encl b:first-child{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--claret);margin-bottom:2px}
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.phbtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:4px 6px;font:800 14px/1.15 "Libre Franklin",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;cursor:pointer;text-align:center}
+.phbtn i{flex:none;width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.6)}
+.phbtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.phbtn[aria-pressed=true]{border-color:var(--claret);box-shadow:inset 0 0 0 1px var(--claret)}
+
+/* acabamento técnico */
+h1{font-weight:700;letter-spacing:-.01em}h2{font-weight:700;letter-spacing:-.005em;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.board,.info,.mat ul,table,.rules li{border-radius:6px}
+.info{border-top:3px solid var(--claret)}
+.num{font-family:var(--mono);font-weight:600;font-size:40px;letter-spacing:-.02em}
+.name{font-weight:700;font-size:20px}
+.info dt{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:600}
+.info dd{font-weight:400}.info dd.obs{border-left:2px solid var(--line);color:var(--soft);font-size:14px}
+.info select{border-radius:4px}
+.allbtn{border-radius:4px;font-weight:600;font-size:15px;letter-spacing:.02em;min-height:44px;background:var(--claret)}
+.allbtn{background:transparent;color:var(--claret);box-shadow:inset 0 0 0 1px var(--claret);min-height:40px}.allbtn[aria-pressed=true]{background:var(--claret);color:#fff}
+.phs{gap:6px}.phbtn{border-radius:4px;border-width:1px;font-weight:600;font-size:13px;background:var(--card);min-height:46px}
+.phbtn[aria-pressed=true]{border-color:var(--claret);box-shadow:inset 0 -3px 0 var(--claret);background:var(--bg)}
+.phbtn i{width:12px;height:12px;border-radius:2px}
+.phbtn small{border-radius:2px;font-size:10px;font-weight:600}
+.somban{border-radius:4px;border-left:4px solid #E24B4A;font-size:13px}.somban b{font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.somban .ic{font-family:var(--mono);font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.5);padding:2px 5px;border-radius:2px}
+.leg{font-size:12px;letter-spacing:.02em}.leg i{height:3px;border-radius:0}
+.encl{border-radius:4px;border:1px solid var(--line);background:var(--bg)}
+.matopen{border-radius:4px;font-weight:600;font-size:16px}
+.mtile,.minfo,.chips button,.pop .acts button{border-radius:4px}
+.mtile b{font-weight:600}.mat .q,.mrows .q{font-family:var(--mono);font-weight:600;font-size:14px}
+.mat h3{font-size:12px;font-weight:600;letter-spacing:.08em}
+.mat li.hit,.mrows li.hit{background:light-dark(#E7EEF6,#1F2D3B);box-shadow:inset 3px 0 0 var(--claret)}
+.mrows .tag{border-radius:2px;font-weight:600}
+dialog.sheet,dialog.pop{border-radius:6px}
+.chips button[aria-pressed=true]{background:var(--claret);border-color:var(--claret)}
+th{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--soft)}
+
+/* controles coladinhos no painel */
+.ctl{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 4px;padding:0}
+.ctl-l{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:600;margin-right:2px}
+.ctl .phbtn{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:none}
+.ctl .phbtn b{font:700 15px/1 var(--mono);color:#fff}
+.ctl .phbtn[data-ph=L1]{background:#2C2C2C;border-color:#6b7480}
+.ctl .phbtn[data-ph=L2]{background:#E24B4A}
+.ctl .phbtn[data-ph=L3]{background:#7B2FBE}
+.ctl .phbtn[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--claret);border-color:transparent}
+.ctl .allbtn{width:auto;min-height:36px;height:36px;padding:0 14px;border-radius:999px;font-size:13px;margin:0}
+.somban{margin:0 0 6px;padding:6px 10px;font-size:12px}.somban b{font-size:12px;display:inline;margin-right:6px}
+.somban .ic{font-size:12px;font-weight:700}
+</style>
+<header>
+<h1>Quadro Geral Igreja Ágape</h1>
+<p>Toque em um disjuntor para ver a especificação, o cabo que entra, o cabo que sai e o circuito que ele atende.</p>
+<p class="docs"><a class="docbtn" href="levantamento/">Levantamento técnico (fotos e medições)</a><a class="docbtn alt" href="memoria-de-calculo/">Memória de cálculo</a><a class="docbtn alt" href="#materiais" id="hdrMat">Lista de materiais</a></p>
+</header>
+<div class="hero">
+<div class="board">
+<div class="somban" role="note"><span class="ic" aria-hidden="true">SOM</span><span><b>L1 (preto) é só do som da igreja</b>Fase separada: mesa, cubos, sub e front. Nenhuma outra carga entra nela.</span></div>
+<div class="ctl" id="phs" role="group" aria-label="Ver só uma fase"><span class="ctl-l">Ver fase</span><button type="button" class="phbtn som" data-ph="L1" aria-pressed="false" aria-label="Fase 1, preto, só o som" title="Fase 1 (preto) · só o som"><b>1</b></button><button type="button" class="phbtn" data-ph="L2" aria-pressed="false" aria-label="Fase 2, vermelho" title="Fase 2 (vermelho)"><b>2</b></button><button type="button" class="phbtn" data-ph="L3" aria-pressed="false" aria-label="Fase 3, roxo" title="Fase 3 (roxo)"><b>3</b></button><button type="button" class="allbtn" id="allBtn" aria-pressed="false">Inteiro</button></div>
+<svg id="pn" viewBox="0 -18 390 662" role="img" aria-label="Vista interna do quadro geral com todos os cabos de alimentação">
+<rect x="4" y="30" width="380" height="521" rx="6" fill="#E6E4DF" stroke="#878787"></rect>
+<g fill="#BDBDBD"><rect x="76" y="304" width="248" height="8"></rect><rect x="76" y="474" width="248" height="8"></rect></g>
+<g fill="#EFEDE8" stroke="#9A9A9A" stroke-dasharray="4 3"><rect x="280" y="226" width="39" height="60" rx="2"></rect><rect x="300" y="396" width="19" height="60" rx="2"></rect></g>
+<g font-size="7.5" fill="#5E5E5E" text-anchor="middle"><text x="299.5" y="260">livre</text><text x="310.5" y="430">livre</text></g>
+<rect x="20" y="50" width="156" height="14" rx="2" fill="#378ADD"></rect>
+<rect x="250" y="50" width="130" height="14" rx="2" fill="#639922"></rect><rect x="250" y="55" width="130" height="4" fill="#EF9F27"></rect>
+<g id="sc"></g>
+<text x="20" y="45" font-size="12" fill="#2C2C2C">Barra N</text>
+<text x="328" y="45" font-size="12" fill="#2C2C2C">Barra PE</text>
+<text x="210" y="-6" font-size="9.5" font-weight="700" text-anchor="middle" fill="currentColor">Do padrão (2 m): fases L1 L2 L3 · 25 mm²</text><text x="166" y="24" font-size="9.5" font-weight="700" text-anchor="end" fill="#1F5FA3">Neutro 25 mm²</text><text x="252" y="24" font-size="9.5" font-weight="700" fill="#3F6B12">Terra (PE) 16 mm²</text>
+<g id="wires"></g><g id="ties"></g><g id="tails"></g><g id="devs"></g>
+</svg>
+<div class="encl"><b>Quadro para este projeto</b>Metálico de sobrepor, <b>36 módulos DIN</b> (3 fileiras de 12), com porta e barras de neutro e terra. Não precisa de barramento trifásico, porque as fases saem do bloco de distribuição. Ocupa 33 módulos; sobram 3 livres, mais a reserva 18.</div>
+<div class="leg"><span class="legsom"><i style="background:#2C2C2C"></i>L1 · só o som</span><span><i style="background:#E24B4A"></i>L2</span><span><i style="background:#7B2FBE"></i>L3</span><span><i style="background:#378ADD"></i>Neutro</span><span><i style="background:#639922"></i>Terra</span></div>
+</div>
+<aside class="info" aria-live="polite">
+<label for="pick">Escolher circuito</label>
+<select id="pick"><option value="1">1 · Disjuntor geral</option><option value="2">2 · DPS</option><option value="B">Bloco · Bloco de distribuição</option><option value="3">3 · Quadro grande do meio da igreja</option><option value="4">4 · Ar-condicionado 1</option><option value="5">5 · Ar-condicionado 2</option><option value="6">6 · Ar-condicionado 3</option><option value="7">7 · Portão de rolo</option><option value="8">8 · Iluminação cênica do palco</option><option value="9">9 · Iluminação do teto do palco</option><option value="10">10 · Iluminação do teto da metade da igreja</option><option value="11">11 · Som · mesa</option><option value="12">12 · Som · cubo de baixo</option><option value="13">13 · Som · cubo de guitarra</option><option value="14">14 · Som · tomadas do sub</option><option value="15">15 · Som · caixas de front</option><option value="16">16 · IDR do som novo (mesa, baixo e guitarra)</option><option value="17">17 · Tomadas gerais da igreja</option><option value="18">18 · Reserva</option><option value="19">19 · Ventiladores da lateral</option><option value="20">20 · Ventilador atrás da bateria</option></select>
+<div class="num" id="iNum">1</div>
+<p class="name" id="iName">Disjuntor geral</p>
+<dl>
+<dt>Dispositivo</dt><dd id="iDev">Disjuntor tripolar DIN curva C 80 A, 400 V, Icn mínimo 6 kA, bornes para 25 mm²</dd>
+<dt>Fase</dt><dd id="iPh">L1, L2 e L3</dd>
+<dt>Cabo que entra</dt><dd id="iIn">3 fases de 25 mm² (preto) vindas do padrão Equatorial (80 A) · 2 m</dd>
+<dt>Cabo que sai</dt><dd id="iOut">3 cabos curtos de 25 mm² até as entradas do bloco de distribuição</dd>
+<dt>Neutro e terra</dt><dd id="iNT">Neutro de 25 mm² (azul) do padrão vai direto para a barra N; terra de 16 mm² (verde) do aterramento do padrão vai para a barra PE, 2 m. Nenhum dos dois passa pelo geral. PE de 16 mm² e não de 10 mm²: com fase de 25 mm², a Tabela 58 da NBR 5410 pede 16 mm².</dd>
+<dt>Observação</dt><dd class="obs" id="iObs">Entrada com aumento de carga para 80 A na Equatorial. O cabo de 25 mm² aguenta 89 A e fica protegido pelo 80 A do padrão. No pior caso (tudo ligado, ar-condicionados no máximo) a fase mais carregada fica entre 63 A e 70 A (de 79 % a 88 % do geral), conforme a distribuição dos ar-condicionados; veja a memória de cálculo. Ponto de desligamento geral da igreja: deixar identificado e com a frente do quadro livre.</dd>
+<dt>Material deste circuito</dt><dd><ul class="imat" id="iMat"><li>1 jogo · Terminais de compressão para 25 mm² (4 un) e 16 mm² (2 un)</li><li>1 rolo · Fita isolante colorida ou anilhas para identificar as fases</li><li>1 un · Disjuntor tripolar DIN curva C 80 A, Icn mínimo 6 kA, bornes para 25 mm²</li><li>1 un · Disjuntor tripolar 80 A para o padrão de entrada</li><li>a confirmar · Ramal de entrada e caixa de medição</li><li>1 un · Conector para ligar o PE de 16 mm² ao aterramento do padrão</li><li>8 m · Cabo flexível 25 mm², 750 V, preto</li><li>2 m · Cabo flexível 25 mm², 750 V, azul</li><li>2 m · Cabo flexível 16 mm², 750 V, verde (ou verde-amarelo)</li></ul><button type="button" class="minfo" id="iMatBtn">Abrir na lista de materiais</button></dd>
+</dl>
+</aside>
+</div>
+
+<section>
+<style>
+.uni{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.uni svg{display:block;width:100%;height:auto;color:var(--ink)}
+</style>
+<h2>Diagrama unifilar</h2>
+<div class="uni scroll">
+<svg viewBox="0 0 680 560" role="img" aria-label="Diagrama unifilar do quadro geral" style="min-width:560px">
+<g stroke="currentColor" stroke-width="1.4" fill="none">
+<line x1="340" y1="30" x2="340" y2="48"></line><circle cx="340" cy="64" r="16"></circle><line x1="340" y1="80" x2="340" y2="100"></line><path d="M340 100 q11 7 0 14"></path><line x1="340" y1="114" x2="340" y2="176"></line>
+<line x1="334" y1="132" x2="346" y2="124"></line><line x1="334" y1="138" x2="346" y2="130"></line><line x1="334" y1="144" x2="346" y2="136"></line><line x1="334" y1="150" x2="346" y2="142"></line><line x1="334" y1="156" x2="346" y2="148"></line>
+<path d="M340 176 q11 7 0 14"></path><line x1="340" y1="190" x2="340" y2="300"></line>
+<path d="M340 230 L470 230 L470 240"></path><rect x="462" y="240" width="16" height="24"></rect><line x1="464" y1="262" x2="476" y2="242"></line><line x1="470" y1="264" x2="470" y2="276"></line><line x1="460" y1="276" x2="480" y2="276"></line><line x1="464" y1="281" x2="476" y2="281"></line><line x1="468" y1="286" x2="472" y2="286"></line>
+<line x1="40" y1="300" x2="640" y2="300" stroke-width="3"></line>
+</g>
+<g font-size="12" fill="currentColor">
+<text x="352" y="26">Rede 380/220 V</text><text x="340" y="68" text-anchor="middle">kWh</text><text x="364" y="68">Medidor</text>
+<text x="358" y="111">Padrão 80 A 3P</text><text x="358" y="144">25 mm² 3F+N · PE 16 mm² · 2 m</text>
+<text x="358" y="187" font-weight="800" font-size="14">1 · Geral C80 3P</text><text x="488" y="256">2 · DPS classe II</text>
+<text x="40" y="290">Bloco de distribuição 3P</text>
+</g>
+<g id="uniDrops"></g>
+</svg>
+</div>
+</section>
+
+<section>
+<style>
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:500}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg)}
+td:first-child{font-weight:800;color:var(--claret)}
+</style>
+<h2>Circuitos</h2>
+<table class="stack"><thead><tr><th>Nº</th><th>Circuito</th><th>Proteção</th><th>Cabo</th><th>Fase</th></tr></thead><tbody id="tb"><tr data-id="1"><td data-l="Nº">1</td><td data-l="Circuito">Disjuntor geral</td><td data-l="Proteção">C80 3P</td><td data-l="Cabo">25 mm²</td><td data-l="Fase">L1, L2 e L3</td></tr><tr data-id="2"><td data-l="Nº">2</td><td data-l="Circuito">DPS</td><td data-l="Proteção">DPS classe II</td><td data-l="Cabo">4 mm²</td><td data-l="Fase">L1, L2, L3 e N</td></tr><tr data-id="3"><td data-l="Nº">3</td><td data-l="Circuito">Quadro grande do meio da igreja</td><td data-l="Proteção">C50 3P</td><td data-l="Cabo">10 mm²</td><td data-l="Fase">L1, L2 e L3</td></tr><tr data-id="4"><td data-l="Nº">4</td><td data-l="Circuito">Ar-condicionado 1</td><td data-l="Proteção">C25</td><td data-l="Cabo">4 mm²</td><td data-l="Fase">L2</td></tr><tr data-id="5"><td data-l="Nº">5</td><td data-l="Circuito">Ar-condicionado 2</td><td data-l="Proteção">C25</td><td data-l="Cabo">4 mm²</td><td data-l="Fase">L2</td></tr><tr data-id="6"><td data-l="Nº">6</td><td data-l="Circuito">Ar-condicionado 3</td><td data-l="Proteção">C25</td><td data-l="Cabo">4 mm²</td><td data-l="Fase">L3</td></tr><tr data-id="7"><td data-l="Nº">7</td><td data-l="Circuito">Portão de rolo</td><td data-l="Proteção">C20</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L3</td></tr><tr data-id="8"><td data-l="Nº">8</td><td data-l="Circuito">Iluminação cênica do palco</td><td data-l="Proteção">C10</td><td data-l="Cabo">1,5 mm²</td><td data-l="Fase">L2</td></tr><tr data-id="9"><td data-l="Nº">9</td><td data-l="Circuito">Iluminação do teto do palco</td><td data-l="Proteção">C10</td><td data-l="Cabo">1,5 mm²</td><td data-l="Fase">L2</td></tr><tr data-id="10"><td data-l="Nº">10</td><td data-l="Circuito">Iluminação do teto da metade da igreja</td><td data-l="Proteção">C10</td><td data-l="Cabo">1,5 mm²</td><td data-l="Fase">L3</td></tr><tr data-id="11"><td data-l="Nº">11</td><td data-l="Circuito">Som · mesa</td><td data-l="Proteção">C20 (via IDR 16)</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L1</td></tr><tr data-id="12"><td data-l="Nº">12</td><td data-l="Circuito">Som · cubo de baixo</td><td data-l="Proteção">C20 (via IDR 16)</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L1</td></tr><tr data-id="13"><td data-l="Nº">13</td><td data-l="Circuito">Som · cubo de guitarra</td><td data-l="Proteção">C20 (via IDR 16)</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L1</td></tr><tr data-id="14"><td data-l="Nº">14</td><td data-l="Circuito">Som · tomadas do sub</td><td data-l="Proteção">C16</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L1</td></tr><tr data-id="15"><td data-l="Nº">15</td><td data-l="Circuito">Som · caixas de front</td><td data-l="Proteção">C16</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L1</td></tr><tr data-id="16"><td data-l="Nº">16</td><td data-l="Circuito">IDR do som novo (mesa, baixo e guitarra)</td><td data-l="Proteção">IDR 2P 63 A 30 mA</td><td data-l="Cabo">10 mm² na entrada</td><td data-l="Fase">L1 e N</td></tr><tr data-id="17"><td data-l="Nº">17</td><td data-l="Circuito">Tomadas gerais da igreja</td><td data-l="Proteção">C20</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L3</td></tr><tr data-id="18"><td data-l="Nº">18</td><td data-l="Circuito">Reserva</td><td data-l="Proteção">C20</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L3</td></tr><tr data-id="19"><td data-l="Nº">19</td><td data-l="Circuito">Ventiladores da lateral</td><td data-l="Proteção">C16</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L2</td></tr><tr data-id="20"><td data-l="Nº">20</td><td data-l="Circuito">Ventilador atrás da bateria</td><td data-l="Proteção">C16</td><td data-l="Cabo">2,5 mm²</td><td data-l="Fase">L2</td></tr></tbody></table>
+</section>
+
+<section id="materiais">
+<h2>Lista de materiais</h2>
+<p class="matnote">Quantidades de cabo e eletroduto são estimadas: confirmar os percursos no local antes de comprar.</p>
+<button type="button" class="matopen" id="matOpen">Abrir lista de materiais <span id="matCount">38 itens</span></button>
+<div class="mtiles" id="mTiles"></div>
+<dialog class="sheet" id="matDlg" aria-labelledby="matTitle"><div class="shead"><div class="row"><h3 id="matTitle">Lista de materiais</h3><button type="button" class="xbtn" id="matX" aria-label="Fechar">×</button></div><div class="chips" id="matChips"></div></div><ul class="mrows" id="matList"></ul></dialog>
+<dialog class="pop" id="itemDlg" aria-labelledby="pD"><p class="pq" id="pQ"></p><h4 id="pD"></h4><p id="pN"></p><p class="pc" id="pC"></p><div class="acts"><button type="button" class="cl" id="pBack">Voltar à lista</button><button type="button" class="go" id="pGo">Ver no painel</button></div></dialog>
+</section>
+
+<section>
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.rules b{display:block;font-weight:800;margin-bottom:4px}
+footer{margin-top:32px;font-size:13px;color:var(--soft)}
+</style>
+<h2>Regras de montagem</h2>
+<ul class="rules">
+<li class="som"><b>L1 é só do som</b>Mesa, cubos, sub e front ficam na L1. Nenhuma outra carga entra nessa fase. Identificar no quadro: "L1 – SOM, NÃO LIGAR OUTRAS CARGAS".</li>
+<li><b>Neutro e terra separados</b>Barra N isolada da caixa, barra PE ligada à caixa. Neutro e terra só se unem no padrão, nunca no quadro.</li>
+<li><b>Um cabo por furo</b>Cada circuito sai do bloco por um furo próprio. Nada de dois cabos no mesmo borne de disjuntor.</li>
+<li><b>Terminais e aperto</b>Ilhós em todas as pontas de cabo flexível, terminal de compressão no 25 mm² e no PE de 16 mm², aperto com o torque indicado pelo fabricante.</li>
+<li><b>Quadro grande interligado</b>PE de 10 mm² até o barramento de terra do quadro grande, junto com a malha. Retirar qualquer jumper entre neutro e terra lá.</li>
+<li><b>Som novo (mesa, baixo e guitarra)</b>Embutido, um eletroduto corrugado de 25 mm para cada circuito, até uma tomada dupla em caixa 4×2, a cerca de 3 m do quadro. Disjuntor C20 e tomadas de 20 A. Fase vermelha, neutro azul, terra verde. Neutro saindo do IDR, terra próprio da barra PE. Tomadas identificadas como SOM.</li>
+<li><b>Só um diferencial</b>O IDR bipolar 63 A tipo A protege só a mesa, o baixo e a guitarra (11, 12 e 13). O neutro desses três sai do IDR, nunca da barra N. Os outros circuitos usam disjuntor comum, com neutro direto da barra N.</li>
+<li><b>Sem DR, terra é obrigatório</b>Nos circuitos sem DR, a proteção contra choque depende do terra. Todo equipamento metálico (condensadoras, motor e porta do portão, carcaças) ligado ao PE. Medir a continuidade do terra em cada ponto.</li>
+<li><b>Cores dos cabos</b>Fase preta, neutro azul, terra verde (ou verde-amarelo). Exceção: a fase do som novo (11, 12 e 13) é vermelha. Nas fases de 25 mm², identificar L1, L2 e L3 com fita ou anilha.</li>
+<li><b>Ar-condicionados</b>Disjuntor C25, conforme o manual do Agratto (corrente máxima 18 A, disjuntor 25 A). Cabo de 4 mm² com um eletroduto separado para cada ar, sem encostar um no outro. Se correrem juntos, o 4 mm² não fica protegido pelo 25 A.</li>
+<li><b>Portão</b>Disjuntor C20 com trava de alavanca e etiqueta "PORTÃO – NÃO DESLIGAR". A trava não impede o desarme por curto.</li>
+<li><b>Antes de energizar</b>Continuidade do terra, isolação, conferir que N e PE não se tocam depois do padrão. Ligar por etapas e medir a corrente por fase.</li>
+</ul>
+<footer>Projeto preliminar para orientar a execução. Confirmar bitolas existentes, comprimentos e correntes no local antes da compra do material.</footer>
+</section>
+</main>
+<footer class="dev">
+<style>
+.dev{margin:36px 0 0;padding:20px 16px 28px;text-align:center;border-top:1px solid rgba(127,127,127,.25)}
+.dev a{display:inline-flex;align-items:center;gap:.5em;color:inherit;opacity:.8;text-decoration:none;font:600 16px system-ui,sans-serif;letter-spacing:.02em;padding:6px 10px;border-radius:10px}
+.dev a:hover,.dev a:focus-visible{opacity:1;outline:2px solid currentColor;outline-offset:2px}
+.dev .imc-mascote{width:1.8em;height:1.8em;flex:none}
+.dev small{display:block;font-size:12px;opacity:.6;margin-top:4px}
+</style>
+<a href="https://wa.me/5598988761680" target="_blank" rel="noopener" aria-label="iMoisés-Conecta, desenvolvedor do site. Falar no WhatsApp"><svg class="imc-mascote" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"> <defs><mask id="imc-boca"><rect width="100" height="100" fill="#fff"></rect><path d="M40.8 74.2 C45 72.6 55 72.6 59.2 74.2 C56.5 79.6 43.5 79.6 40.8 74.2 Z" fill="#000"></path></mask></defs> <g fill="none" stroke="currentColor" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"> <path d="M23.5 50 L23.5 38 C23.5 19 35.5 9 50 9 C64.5 9 76.5 19 76.5 38 L76.5 50"></path> <path d="M23.2 43.5 C18.7 41.5 16 45 16.8 50.5 C17.6 56 20.2 58.5 23.7 58.5 M76.3 58.5 C79.8 58.5 82.4 56 83.2 50.5 C84 45 81.3 41.5 76.8 43.5"></path> <path d="M52.2 55.5 L54 61.4 C54.4 63.4 52.4 64.4 50 64 C48.6 63.8 47.4 63.4 46.6 62.6"></path> <path d="M32 51 C35 48.3 41 48.3 44 51"></path><path d="M 68 51 C 65 48.3 59 48.3 56 51"></path><path stroke-width="1.80" d="M33.5 51.8 C36 53.4 40 53.4 42.5 51.8"></path><path stroke-width="1.80" d="M 66.5 51.8 C 64 53.4 60 53.4 57.5 51.8"></path> </g> <g fill="currentColor"><path d="M30.5 44.6 L31.2 41.4 C36.2 40 41.5 40.2 46.2 42 L45.8 44.8 C41 43.8 35.8 43.9 30.5 44.6 Z"></path><path d="M 69.5 44.6 L 68.8 41.4 C 63.8 40 58.5 40.2 53.8 42 L 54.2 44.8 C 59 43.8 64.2 43.9 69.5 44.6 Z"></path><circle cx="38" cy="50.8" r="2.35"></circle><circle cx="62" cy="50.8" r="2.35"></circle></g> <path mask="url(#imc-boca)" fill="currentColor" d="M22.6 47 L28 47 C28 57 30.6 64 36.2 69 C39.5 66.4 44.5 66.6 50 68.4 C55.5 66.6 60.5 66.4 63.8 69 C69.4 64 72 57 72 47 L77.4 47 C77.4 62 77.2 73 72.8 82 C69 89.5 61.5 95.6 50 95.8 C38.5 95.6 31 89.5 27.2 82 C22.8 73 22.6 62 22.6 47 Z"></path> </svg><span>iMoisés-Conecta</span></a>
+<small>Desenvolvedor do site · toque para falar no WhatsApp</small>
+</footer>
+
+<script>
+{
+const S='http://www.w3.org/2000/svg',C={L1:'#2C2C2C',L2:'#E24B4A',L3:'#7B2FBE',N:'#378ADD',PE:'#639922'};
+const $=id=>document.getElementById(id);
+const gw=$('wires'),gd=$('devs'),gt=$('tails'),gs=$('sc'),gi=$('ties');
+function el(t,a,p){const e=document.createElementNS(S,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function wire(d,ph,dev,w,p){w=w||1.6;const g=el('g',{'data-d':dev,'data-p':ph},p||gw);el('path',{d,fill:'none',stroke:'rgba(0,0,0,.35)','stroke-width':w+1.2,'stroke-linejoin':'round','stroke-linecap':'round'},g);el('path',{d,fill:'none',stroke:C[ph],'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'},g);return g;}
+function txt(x,y,s,p,fill){const t=el('text',{x,y:y+4,'text-anchor':'middle','font-size':'11',fill:fill||'#2C2C2C'},p);t.textContent=s;return t;}
+for(let x=26;x<172;x+=10)el('circle',{cx:x,cy:57,r:2.5,fill:'#E6E6E6'},gs);
+for(let x=256;x<380;x+=10)el('circle',{cx:x,cy:57,r:2.5,fill:'#E6E6E6'},gs);
+const T={A:110,B:226,C:396};
+const D=[
+{n:'3',x:80,r:'B',m:3,k:'mcb',lab:'C50',f:[[90,'L1'],[110,'L2'],[130,'L3']]},
+{n:'4',x:140,r:'B',m:1,k:'mcb',f:[[150,'L2']]},
+{n:'5',x:160,r:'B',m:1,k:'mcb',f:[[170,'L3']]},
+{n:'6',x:180,r:'B',m:1,k:'mcb',f:[[190,'L3']]},
+{n:'7',x:200,r:'B',m:1,k:'mcb',f:[[210,'L3']]},
+{n:'8',x:220,r:'B',m:1,k:'mcb',f:[[230,'L2']]},
+{n:'9',x:240,r:'B',m:1,k:'mcb',f:[[250,'L2']]},
+{n:'10',x:260,r:'B',m:1,k:'mcb',f:[[270,'L3']]},
+{n:'16',x:80,r:'C',m:2,k:'dr',lab:'IDR',f:[[90,'L1'],[110,'N']],o:[]},
+{n:'11',x:120,r:'C',m:1,k:'mcb',f:[],o:[[130,'L1']]},
+{n:'12',x:140,r:'C',m:1,k:'mcb',f:[],o:[[150,'L1']]},
+{n:'13',x:160,r:'C',m:1,k:'mcb',f:[],o:[[170,'L1']]},
+{n:'14',x:180,r:'C',m:1,k:'mcb',f:[[190,'L1']]},
+{n:'15',x:200,r:'C',m:1,k:'mcb',f:[[210,'L1']]},
+{n:'17',x:220,r:'C',m:1,k:'mcb',f:[[230,'L3']]},
+{n:'18',x:240,r:'C',m:1,k:'res',f:[[250,'L3']],o:[]},
+{n:'19',x:260,r:'C',m:1,k:'mcb',f:[[270,'L2']]},
+{n:'20',x:280,r:'C',m:1,k:'mcb',f:[[290,'L2']]}];
+const I={
+'1':{name:'Disjuntor geral',dev:'Disjuntor tripolar DIN curva C 80 A, 400 V, Icn mínimo 6 kA, bornes para 25 mm²',ph:'L1, L2 e L3',cab:'25 mm²',prot:'C80 3P',in:'3 fases de 25 mm² (preto) vindas do padrão Equatorial (80 A) · 2 m',out:'3 cabos curtos de 25 mm² até as entradas do bloco de distribuição',nt:'Neutro de 25 mm² (azul) do padrão vai direto para a barra N; terra de 16 mm² (verde) do aterramento do padrão vai para a barra PE, 2 m. Nenhum dos dois passa pelo geral. PE de 16 mm² e não de 10 mm²: com fase de 25 mm², a Tabela 58 da NBR 5410 pede 16 mm².',obs:'Entrada com aumento de carga para 80 A na Equatorial. O cabo de 25 mm² aguenta 89 A e fica protegido pelo 80 A do padrão. No pior caso (tudo ligado, ar-condicionados no máximo) a fase mais carregada fica entre 63 A e 70 A (de 79 % a 88 % do geral), conforme a distribuição dos ar-condicionados; veja a memória de cálculo. Ponto de desligamento geral da igreja: deixar identificado e com a frente do quadro livre.'},
+'2':{name:'DPS',dev:'Dispositivo de proteção contra surtos classe II, 275 V, In 20 kA, 4 polos (3F+N)',ph:'L1, L2, L3 e N',cab:'4 mm²',prot:'DPS classe II',in:'L1, L2 e L3 do bloco e neutro da barra N · 4 mm²',out:'Terra até a barra PE · 4 mm², o mais curto e reto possível',nt:'Terra do DPS direto na barra PE.',obs:'Protege som, iluminação e ar-condicionado contra surtos da rede e de raios próximos.'},
+'B':{name:'Bloco de distribuição',dev:'Bloco de distribuição tripolar 125 A para trilho DIN',ph:'L1, L2 e L3',cab:'25 mm² na entrada',prot:'—',in:'3 cabos de 25 mm² vindos dos bornes de baixo do geral (conferir se o borne de entrada aceita 25 mm²)',out:'Um cabo por furo para cada disjuntor, na bitola do circuito',nt:'O neutro não passa pelo bloco: fica na barra N.',obs:'Substitui a ligação de dois cabos no mesmo borne. Nunca colocar dois cabos no mesmo furo. Toque em Fase 1, Fase 2 ou Fase 3, acima do desenho, para ver só os cabos e os disjuntores de uma fase.'},
+'3':{name:'Quadro grande do meio da igreja',dev:'Disjuntor tripolar DIN curva C 50 A',ph:'L1, L2 e L3',cab:'10 mm²',prot:'C50 3P',in:'L1, L2 e L3 do bloco · 10 mm²',out:'3 fases de 10 mm² até o geral C50 do quadro grande · 15 m (cabo existente, já no local)',nt:'Neutro 10 mm² existente na barra N. Terra novo: cabo de 10 mm² verde da barra PE (ligada ao aterramento do padrão) até a barra de terra do quadro grande e a malha de 5 hastes da calçada, pelo eletroduto existente, cerca de 15 m. Equipotencializa os dois quadros e serve de condutor de proteção (PE) do alimentador',obs:'No quadro grande: ligar o terra no barramento de terra junto com a malha e retirar qualquer jumper entre neutro e terra.'},
+'4':{name:'Ar-condicionado 1',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L2',cab:'4 mm²',prot:'C25',in:'Fase L2 do bloco · 4 mm²',out:'Fase · 4 mm² (preto) até a condensadora, em eletroduto próprio',nt:'Neutro 4 mm² (azul) direto da barra N e terra 4 mm² (verde) da barra PE',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V. Manual: corrente máxima 18 A e disjuntor de 25 A. Cabo de 4 mm² com eletroduto corrugado de 32 mm próprio, sem encostar nos eletrodutos dos outros ar-condicionados: Iz = 32 A, então 18 ≤ 25 ≤ 32 A. Distância até o quadro: 10 m. Queda de tensão de cerca de 0,8 %. Sem DR: a proteção contra choque depende do terra bem ligado na condensadora (confirmar continuidade do PE antes de ligar).'},
+'5':{name:'Ar-condicionado 2',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L3',cab:'4 mm²',prot:'C25',in:'Fase L3 do bloco · 4 mm²',out:'Fase · 4 mm² (preto) até a condensadora, em eletroduto próprio',nt:'Neutro 4 mm² (azul) direto da barra N e terra 4 mm² (verde) da barra PE',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V. Corrente máxima 18 A (manual), disjuntor 25 A. Cabo de 4 mm² em eletroduto próprio, separado dos outros ar-condicionados. Distância até o quadro: 15 m. Queda de tensão de cerca de 1,3 %. Sem DR: terra obrigatório na condensadora.'},
+'6':{name:'Ar-condicionado 3',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L3',cab:'4 mm²',prot:'C25',in:'Fase L3 do bloco · 4 mm²',out:'Fase · 4 mm² (preto) até a condensadora, em eletroduto próprio',nt:'Neutro 4 mm² (azul) direto da barra N e terra 4 mm² (verde) da barra PE',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V. Corrente máxima 18 A (manual), disjuntor 25 A. Cabo de 4 mm² em eletroduto próprio, separado dos outros ar-condicionados. Distância até o quadro: 18 m. Queda de tensão de cerca de 1,5 %. Sem DR: terra obrigatório na condensadora.'},
+'7':{name:'Portão de rolo',dev:'Disjuntor monopolar DIN curva C 20 A (sem DR), com trava de alavanca',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² (preto) até o motor do portão',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Trava que segura a alavanca na posição ligada e etiqueta "PORTÃO – NÃO DESLIGAR". Sem DR: a carcaça do motor e a porta metálica precisam estar ligadas ao terra. Conferir o destravamento manual do portão.'},
+'8':{name:'Iluminação cênica do palco',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L2',cab:'1,5 mm²',prot:'C10',in:'Fase L2 do bloco · 1,5 mm²',out:'Fase · 1,5 mm² até as tomadas dos refletores',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Fica fora da L1 para não levar ruído das fontes de LED para o som.'},
+'9':{name:'Iluminação do teto do palco',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L2',cab:'1,5 mm²',prot:'C10',in:'Fase L2 do bloco · 1,5 mm²',out:'Fase · 1,5 mm²',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Antigo B20 da iluminação do teto do palco.'},
+'10':{name:'Iluminação do teto da metade da igreja',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L3',cab:'1,5 mm²',prot:'C10',in:'Fase L3 do bloco · 1,5 mm²',out:'Fase · 1,5 mm²',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Antigo C20 da iluminação da metade da igreja.'},
+'11':{name:'Som · mesa',dev:'Disjuntor monopolar DIN curva C 20 A, protegido pelo IDR do som (16)',ph:'L1',cab:'2,5 mm²',prot:'C20 (via IDR 16)',in:'Fase L1 da saída do IDR 16 · 2,5 mm²',out:'Fase · 2,5 mm² (VERMELHO) até a tomada dupla 20 A da mesa, embutida, a cerca de 3 m do quadro',nt:'Neutro 2,5 mm² (azul) da saída N do IDR 16 e terra 2,5 mm² (verde) exclusivo, direto da barra PE, sem emenda',obs:'Circuito novo, embutido em eletroduto corrugado próprio de 25 mm até uma tomada dupla 2P+T 20 A (caixa 4×2) identificada "SOM – MESA". Disjuntor de 20 A porque cada ponto tem duas tomadas; tomadas de 20 A para ficarem protegidas pelo disjuntor. Fase em cabo vermelho para identificar o som novo. Carga estimada: cerca de 1 A. Conta: 1 ≤ 20 ≤ 24 A (2,5 mm² sozinho no eletroduto). O neutro deste circuito tem que sair do IDR: se sair direto da barra N, o IDR desarma.'},
+'12':{name:'Som · cubo de baixo',dev:'Disjuntor monopolar DIN curva C 20 A, protegido pelo IDR do som (16)',ph:'L1',cab:'2,5 mm²',prot:'C20 (via IDR 16)',in:'Fase L1 da saída do IDR 16 · 2,5 mm²',out:'Fase · 2,5 mm² (VERMELHO) até a tomada dupla 20 A do baixo, embutida, a cerca de 3 m do quadro',nt:'Neutro 2,5 mm² (azul) da saída N do IDR 16 e terra 2,5 mm² (verde) exclusivo, direto da barra PE, sem emenda',obs:'Circuito novo, embutido em eletroduto corrugado próprio de 25 mm até uma tomada dupla 2P+T 20 A identificada "SOM – BAIXO". Carga estimada: cerca de 2 A (pico 4 A). Conta: 4 ≤ 20 ≤ 24 A.'},
+'13':{name:'Som · cubo de guitarra',dev:'Disjuntor monopolar DIN curva C 20 A, protegido pelo IDR do som (16)',ph:'L1',cab:'2,5 mm²',prot:'C20 (via IDR 16)',in:'Fase L1 da saída do IDR 16 · 2,5 mm²',out:'Fase · 2,5 mm² (VERMELHO) até a tomada dupla 20 A da guitarra, embutida, a cerca de 3 m do quadro',nt:'Neutro 2,5 mm² (azul) da saída N do IDR 16 e terra 2,5 mm² (verde) exclusivo, direto da barra PE, sem emenda',obs:'Circuito novo, embutido em eletroduto corrugado próprio de 25 mm até uma tomada dupla 2P+T 20 A identificada "SOM – GUITARRA". Carga estimada: cerca de 1 A. Conta: 1 ≤ 20 ≤ 24 A.'},
+'14':{name:'Som · tomadas do sub',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L1',cab:'2,5 mm²',prot:'C16',in:'Fase L1 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² até as tomadas do sub, embaixo do palco',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) exclusivo, direto da barra PE',obs:'Circuito existente (antigo B20 "SOM SUB"). As caixas JBL de cima também usam esse circuito. Carga estimada em volume de culto: cerca de 7 A (picos de 10 A). 16 A para o 2,5 mm² ficar protegido mesmo se o cabo existente correr junto com outros circuitos (19,2 A com 2 circuitos).'},
+'15':{name:'Som · caixas de front',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L1',cab:'2,5 mm²',prot:'C16',in:'Fase L1 do bloco · 2,5 mm²',out:'Fase até as tomadas das caixas de front penduradas',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) exclusivo, direto da barra PE',obs:'Circuito existente (antigo WEG B32). Carga estimada em volume de culto: cerca de 4 A (picos de 6 A). Com 16 A, o cabo existente pode ser mantido seja de 2,5 ou de 4 mm².'},
+'16':{name:'IDR do som novo (mesa, baixo e guitarra)',dev:'Interruptor diferencial (IDR) bipolar 63 A, 30 mA, tipo A',ph:'L1 e N',cab:'10 mm² na entrada',prot:'IDR 2P 63 A 30 mA',in:'L1 do bloco (preto) e neutro da barra N (azul) · 10 mm²',out:'L1 para os disjuntores 11, 12 e 13 · 2,5 mm². Neutro de saída para as tomadas da mesa, do baixo e da guitarra',nt:'O neutro de saída do IDR é o neutro dos circuitos 11, 12 e 13. Não misturar com a barra N.',obs:'Único diferencial do quadro. Tipo A por causa das fontes eletrônicas do som. 63 A porque a soma dos disjuntores de baixo é 3 × 20 = 60 A: o IDR não tem proteção contra sobrecarga e precisa ser maior que essa soma. Carga real: cerca de 4 A.'},
+'17':{name:'Tomadas gerais da igreja',dev:'Disjuntor monopolar DIN curva C 20 A (sem DR)',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² (preto) para as tomadas gerais',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Antigo C32 das tomadas gerais. Medir a corrente com tudo ligado: se passar de 16 A, dividir em dois circuitos usando a reserva 18. Atenção: se alguma tomada deste circuito ficar em área externa, banheiro, cozinha ou área de serviço, a NBR 5410 exige DR 30 mA nela.'},
+'18':{name:'Reserva',dev:'Disjuntor monopolar DIN curva C 20 A (reserva)',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3 do bloco · 2,5 mm²',out:'Borne livre, pronto para um circuito novo',nt:'Quando usar: neutro da barra N e terra da barra PE',obs:'Deixado na L3 de propósito, para nenhuma carga nova cair na fase do som.'},
+'19':{name:'Ventiladores da lateral',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L2',cab:'2,5 mm²',prot:'C16',in:'Fase L2 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² (preto) para os ventiladores da lateral',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Antigo B20 dos ventiladores da lateral.'},
+'20':{name:'Ventilador atrás da bateria',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L2',cab:'2,5 mm²',prot:'C16',in:'Fase L2 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² (preto) para o ventilador de parede',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Antigo C20 do ventilador atrás da bateria.'}};
+wire('M190 6 V116','L1','1',2.8);wire('M210 6 V116','L2','1',2.8);wire('M230 6 V116','L3','1',2.8);
+wire('M172 6 V50','N','1',2.8);wire('M244 6 V57 H250','PE','1',2.8);
+wire('M190 164 V178 H155 V164','L1','1 B',2.6);wire('M210 164 V182 H125 V164','L2','1 B',2.6);wire('M230 164 V186 H95 V164','L3','1 B',2.6);
+const P={L1:155,L2:125,L3:95};
+const F=[{d:'2',tx:250,ph:'L1',r:'A'},{d:'2',tx:270,ph:'L2',r:'A'},{d:'2',tx:290,ph:'L3',r:'A'},{d:'2',tx:310,ph:'N',r:'A'}];
+D.forEach(o=>o.f.forEach(([x,p])=>F.push({d:o.n,tx:x,ph:p,r:o.r})));
+const cnt={L1:0,L2:0,L3:0};F.forEach(f=>{if(f.ph!=='N')cnt[f.ph]++;});
+const used={L1:0,L2:0,L3:0};let nI=0;const rm={B:0,C:0};
+F.forEach((f,k)=>{let sx,sy;if(f.ph==='N'){sx=30+nI*5;nI++;sy=64;}else{const n=cnt[f.ph];sx=P[f.ph]-6+(n>1?used[f.ph]*12/(n-1):6);used[f.ph]++;sy=116;}
+const ly=68+k*1.2;let d;
+if(f.r==='A'){d=`M${sx} ${sy} V${ly} H${f.tx} V116`;}
+else{const tx=14+(k-4)*1.6,fy=T[f.r]-5-rm[f.r]*1.3;rm[f.r]++;d=`M${sx} ${sy} V${ly} H${tx} V${fy} H${f.tx} V${T[f.r]+6}`;}
+wire(d,f.ph,f.d+(f.ph==='N'?'':' B'));});
+wire('M300 164 V174 H380 V57 H376','PE','2',1.8);
+wire('M368 64 V574','PE','3 E',2.8);
+{const g=el('g',{'data-d':'3 E','data-p':'PE'},gw);el('path',{d:'M361 568 L368 580 L375 568 Z',fill:C.PE,stroke:'rgba(0,0,0,.35)','stroke-width':.8},g);
+[['TERRA 10 mm² (verde)',595,'800'],['da barra PE até a barra de terra do quadro grande',606,'400'],['e a malha da calçada (5 hastes) · cerca de 15 m',616,'400'],['pelo eletroduto que já existe',626,'400']].forEach(([s,y,w])=>{const t=el('text',{x:382,y,'text-anchor':'end','font-size':w==='800'?'9.5':'8.5','font-weight':w,fill:'#3F6B12'},g);t.textContent=s;});}
+
+{const c=T.C;wire(`M90 ${c+54} V${c+66} H74 V${c-2} H130 V${c+6}`,'L1','16 11');wire(`M93 ${c+54} V${c+69} H71 V${c-3.5} H150 V${c+6}`,'L1','16 12');wire(`M96 ${c+54} V${c+72} H68 V${c-5} H170 V${c+6}`,'L1','16 13');}
+[150,210,290].forEach(y=>el('rect',{x:10,y,width:52,height:3,rx:1,fill:'#FAFAFA',stroke:'#AAAAAA','stroke-width':.5},gi));
+function tail(x,top,p,dev,tag){const g=el('g',{'data-d':dev,'data-p':p},gt);wire(`M${x} ${top+54} V${top+76}`,p,dev,1.6,g);el('rect',{x:x-8,y:top+60,width:16,height:12,rx:2,fill:'#FFFFFF',stroke:'#9A9A9A','stroke-width':.5},g);txt(x,top+66,tag,g);}
+D.forEach(o=>{const top=T[o.r];(o.o||o.f).forEach(([x,p])=>tail(x,top,p,o.n,o.n));});
+tail(110,T.C,'N','16 11 12 13','N');
+const CAP={'3':['QUADRO GRANDE','3F 10 mm² · 15 m'],'4':'Ar-cond. 1','5':'Ar-cond. 2','6':'Ar-cond. 3','7':'Portão de rolo','8':'Luz cênica palco','9':'Luz teto palco','10':'Luz teto igreja','11':'Som · mesa','12':'Som · baixo','13':'Som · guitarra','14':'Som · sub','15':'Som · front','16':['IDR DO SOM','11 · 12 · 13'],'17':'Tomadas gerais','18':'Reserva','19':'Ventiladores','20':'Vent. bateria'};
+function caption(o,top,g){const c=CAP[o.n];if(!c)return;const w=o.m*20-1,cx=o.x+w/2,y0=top+92;
+if(Array.isArray(c)){c.forEach((s,i)=>{const t=el('text',{x:cx,y:y0+8+i*9,'text-anchor':'middle','font-size':i?'7':'7.5','font-weight':i?'400':'800',fill:'#2C2C2C'},g);t.textContent=s;});}
+else{const t=el('text',{x:cx-2.4,y:y0,transform:`rotate(90 ${cx-2.4} ${y0})`,'font-size':'7','font-weight':'700',fill:'#2C2C2C'},g);t.textContent=c;}}
+function dev(o,top){const g=el('g',{'data-d':o.n,style:'cursor:pointer',tabindex:'0',role:'button','aria-label':'Circuito '+o.n},gd);const w=o.m*20-1;
+el('rect',{class:'body',x:o.x,y:top,width:w,height:60,rx:2,fill:o.k==='res'?'#EFEDE8':'#F7F7F5',stroke:'#9A9A9A','stroke-dasharray':o.k==='res'?'3 2':'none'},g);
+for(let i=0;i<o.m;i++){[top+6,top+54].forEach(y=>{el('circle',{cx:o.x+10+i*20,cy:y,r:3.2,fill:'#C8C8C8',stroke:'#7A7A7A','stroke-width':.6},g);});}
+el('rect',{x:o.x+4,y:top+30,width:w-8,height:9,rx:2,fill:o.k==='mcb'||o.k==='res'?'#3D3D3D':o.k==='dps'?'#5E5E5E':'#534AB7'},g);
+if(o.k==='ddr'||o.k==='dr')el('rect',{x:o.x+w-9,y:top+16,width:5,height:5,rx:1,fill:'#EF9F27'},g);
+txt(o.x+w/2-(o.k==='ddr'||o.k==='dr'?3:0),top+20,o.k==='res'?'R':o.n,g);if(o.lab&&o.m>1)txt(o.x+w/2,top+46,o.lab,g);caption(o,top,g);}
+dev({n:'1',x:180,m:3,k:'mcb',lab:'C80'},110);dev({n:'2',x:240,m:4,k:'dps',lab:'DPS'},110);
+const b=el('g',{'data-d':'B',style:'cursor:pointer',tabindex:'0',role:'button','aria-label':'Bloco de distribuição'},gd);el('rect',{class:'body',x:80,y:110,width:99,height:60,rx:2,fill:'#E9E2D0',stroke:'#9A9A9A'},b);
+[['L3',87],['L2',117],['L1',147]].forEach(([l,x])=>{el('rect',{x,y:114,width:16,height:52,fill:'#BA7517'},b);txt(x+8,l==='L1'?134:140,l,b,'#412402');if(l==='L1'){const t=txt(x+8,150,'SOM',b,'#412402');t.setAttribute('font-size','7.5');t.setAttribute('font-weight','800');}});
+D.forEach(o=>dev(o,T[o.r]));
+const order=['1','2','B'].concat(D.map(o=>o.n).sort((a,b)=>a-b));
+const pick=$('pick');
+pick.innerHTML=order.map(id=>`<option value="${id}">${id==='B'?'Bloco':id} · ${I[id].name}</option>`).join('');
+const tb=$('tb');
+tb.innerHTML=order.filter(id=>id!=='B').map(id=>`<tr data-id="${id}"><td>${id}</td><td>${I[id].name}</td><td>${I[id].prot}</td><td>${I[id].cab}</td><td>${I[id].ph}</td></tr>`).join('');
+let sel=null;
+function show(id){sel=id;
+document.querySelectorAll('#wires [data-d],#tails > [data-d],#devs > [data-d]').forEach(e=>{const ids=e.getAttribute('data-d').split(' ');e.classList.toggle('dim',!ids.includes(id));});
+document.querySelectorAll('#devs .body').forEach(r=>{const on=r.parentNode.getAttribute('data-d')===id;r.setAttribute('stroke',on?'#1F4E79':'#9A9A9A');r.setAttribute('stroke-width',on?'2.5':'1');});
+$('allBtn').setAttribute('aria-pressed','false');$('allBtn').textContent='Inteiro';phReset();
+const d=I[id];$('iNum').textContent=id==='B'?'Bloco':id;$('iName').textContent=d.name;$('iDev').textContent=d.dev;$('iPh').textContent=d.ph;$('iIn').textContent=d.in;$('iOut').textContent=d.out;$('iNT').textContent=d.nt;$('iObs').textContent=d.obs;pick.value=id;if(window.__mk)window.__mk(id);}
+gd.addEventListener('click',e=>{const g=e.target.closest('[data-d]');if(g)show(g.getAttribute('data-d'));});
+gd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-d]');if(g){e.preventDefault();show(g.getAttribute('data-d'));}}});
+pick.addEventListener('change',()=>show(pick.value));
+gt.style.cursor='pointer';gt.addEventListener('click',e=>{const g=e.target.closest('[data-d]');if(g)show(g.getAttribute('data-d').split(' ')[0]);});
+function MI0(){if(window.__mi)window.__mi();}
+const PH={L1:['Fase 1','preto'],L2:['Fase 2','vermelho'],L3:['Fase 3','roxo']};
+function phReset(){document.querySelectorAll('.phbtn').forEach(b=>b.setAttribute('aria-pressed','false'));}
+function showPhase(ph){sel=null;
+document.querySelectorAll('#wires > [data-d],#tails > [data-d]').forEach(e=>e.classList.toggle('dim',e.getAttribute('data-p')!==ph));
+const on=new Set(['1','2','B']),mine=[];
+D.forEach(o=>{if(o.f.concat(o.o||[]).some(([x,p])=>p===ph)){on.add(o.n);mine.push(o.n);}});
+document.querySelectorAll('#devs > [data-d]').forEach(e=>e.classList.toggle('dim',!on.has(e.getAttribute('data-d'))));
+document.querySelectorAll('#devs .body').forEach(r=>{const id=r.parentNode.getAttribute('data-d');const hit=mine.includes(id);r.setAttribute('stroke',hit?C[ph]:'#9A9A9A');r.setAttribute('stroke-width',hit?'2.5':'1');});
+$('allBtn').setAttribute('aria-pressed','false');$('allBtn').textContent='Inteiro';
+phReset();const pb=document.querySelector('.phbtn[data-ph="'+ph+'"]');if(pb)pb.setAttribute('aria-pressed','true');
+mine.sort((a,b)=>a-b);
+$('iNum').textContent=PH[ph][0];$('iName').textContent=ph==='L1'?'L1 · fase só do som da igreja':'Cabos '+PH[ph][1]+' ('+ph+')';
+$('iDev').textContent='Sai do bloco de distribuição, pela fase '+ph+', até os disjuntores desta fase.';
+$('iPh').textContent=ph;$('iIn').textContent='Do disjuntor geral (1) · 25 mm² (preto) até o bloco';$('iOut').textContent='Circuitos: '+mine.map(n=>n+' ('+I[n].name+')').join(', ');
+$('iNT').textContent='—';$('iObs').textContent=(ph==='L1'?'Fase separada só para o som: nenhuma outra carga entra na L1, para reduzir ruído. ':'')+'Aparecem só os cabos '+PH[ph][1]+'s e os disjuntores ligados na '+ph+'. Toque no mesmo botão de novo para voltar ao bloco de distribuição.';
+if(window.__mk)window.__mk(null);MI0();pick.value=pick.options[0].value;}
+document.querySelectorAll('.phbtn').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true')showAll();else showPhase(b.dataset.ph);}));
+function showAll(){sel=null;
+document.querySelectorAll('#wires [data-d],#tails > [data-d],#devs > [data-d]').forEach(e=>e.classList.remove('dim'));
+document.querySelectorAll('#devs .body').forEach(r=>{r.setAttribute('stroke','#9A9A9A');r.setAttribute('stroke-width','1');});
+$('iNum').textContent='';$('iName').textContent='Inteiro';['iDev','iPh','iIn','iOut','iNT'].forEach(k=>$(k).textContent='—');$('iObs').textContent='Todos os cabos e disjuntores aparecem juntos. Toque em um disjuntor para ver só ele e os cabos dele.';
+if(window.__mk)window.__mk(null);MI0();phReset();const b=$('allBtn');b.setAttribute('aria-pressed','true');b.textContent='Inteiro';}
+$('allBtn').addEventListener('click',showAll);
+tb.addEventListener('click',e=>{const r=e.target.closest('tr');if(r){show(r.dataset.id);$('pn').scrollIntoView({behavior:'smooth',block:'start'});}});
+const M=[
+['Quadro e montagem',[
+['1 un','Quadro metálico de sobrepor, 36 módulos DIN (3 fileiras de 12), com porta, trilhos DIN, barramento de neutro isolado e barramento de terra','33 módulos ocupados (bloco de até 5 módulos) e 3 livres; com a reserva 18 são 4 espaços de reserva. Barra N e barra PE com pelo menos 20 furos cada (se o quadro vier com menos, comprar barra extra)','*'],
+['1 un','Bloco de distribuição tripolar 125 A para trilho DIN','Borne de entrada para cabo de 25 mm²','B'],
+['1 jogo','Canaletas para o quadro, abraçadeiras e etiquetas','Montagem em linha, cabos organizados nas canaletas','*'],
+['1 jogo','Ilhós (terminais tubulares) para todas as pontas de cabo flexível','Bitolas de 2,5, 4 e 10 mm²','*'],
+['1 jogo','Terminais de compressão para 25 mm² (4 un) e 16 mm² (2 un)','Entrada (fases e neutro de 25 mm²) e PE de 16 mm²','1'],
+['1 rolo','Fita isolante colorida ou anilhas para identificar as fases','L1, L2 e L3 nas pontas dos cabos pretos de 25 mm²','1 B'],
+['1 un','Diagrama unifilar plastificado na porta do quadro','','*']]],
+['Entrada e geral',[
+['1 un','Disjuntor tripolar DIN curva C 80 A, Icn mínimo 6 kA, bornes para 25 mm²','Geral do quadro (circuito 1)','1'],
+['1 un','Disjuntor tripolar 80 A para o padrão de entrada','Modelo e curva conforme a norma da Equatorial','1'],
+['a confirmar','Ramal de entrada e caixa de medição','Só se a Equatorial exigir troca para a categoria de 80 A. O aterramento usa a haste que já existe no padrão','1'],
+['1 un','Conector para ligar o PE de 16 mm² ao aterramento do padrão','Na haste que já existe no padrão. Nenhuma haste nova neste projeto','1'],
+['4 un','DPS classe II, 275 V, In 20 kA','Um por fase e um no neutro (3F + N)','2']]],
+['Disjuntores e diferencial',[
+['1 un','Disjuntor tripolar DIN curva C 50 A','Alimentação do quadro grande (circuito 3)','3'],
+['3 un','Disjuntor monopolar DIN curva C 25 A','Um para cada ar-condicionado (circuitos 4, 5 e 6)','4 5 6'],
+['6 un','Disjuntor monopolar DIN curva C 20 A','Portão (7), som novo: mesa, baixo e guitarra (11, 12 e 13), tomadas gerais e reserva (17 e 18)','7 11 12 13 17 18'],
+['1 un','Trava de alavanca para disjuntor monopolar DIN','Segura o disjuntor do portão ligado. Com etiqueta "PORTÃO – NÃO DESLIGAR"','7'],
+['3 un','Disjuntor monopolar DIN curva C 10 A','Iluminação (circuitos 8, 9 e 10)','8 9 10'],
+['4 un','Disjuntor monopolar DIN curva C 16 A','Som: sub e front (14 e 15) e ventiladores (19 e 20)','14 15 19 20'],
+['1 un','Interruptor diferencial (IDR) bipolar 63 A, 30 mA, tipo A','Só para o som novo: mesa, baixo e guitarra (circuito 16)','16']]],
+['Cabos',[
+['8 m','Cabo flexível 25 mm², 750 V, preto','Fases: 3 × 2 m do padrão até o geral, mais 2 m dentro do quadro (geral até o bloco)','1 B'],
+['2 m','Cabo flexível 25 mm², 750 V, azul','Neutro: do padrão até a barra N','1'],
+['2 m','Cabo flexível 16 mm², 750 V, verde (ou verde-amarelo)','PE: do aterramento do padrão até a barra PE','1'],
+['15 m','Cabo flexível 10 mm², 750 V, verde (ou verde-amarelo)','Equipotencialização: da barra PE até o aterramento do quadro grande. As fases e o neutro de 10 mm² já estão no local','3'],
+['1 m','Cabo flexível 10 mm², 750 V, preto','Dentro do quadro: do bloco (L1) até o IDR do som','16'],
+['1 m','Cabo flexível 10 mm², 750 V, azul','Dentro do quadro: da barra N até o IDR do som','16'],
+['52 m','Cabo flexível 4 mm², 750 V, preto','Fase dos ar-condicionados (10 + 15 + 18 m + 15 %) e ligação do DPS','2 4 5 6'],
+['52 m','Cabo flexível 4 mm², 750 V, azul','Neutro dos ar-condicionados e ligação do DPS','2 4 5 6'],
+['52 m','Cabo flexível 4 mm², 750 V, verde (ou verde-amarelo)','Terra dos ar-condicionados e ligação do DPS à barra PE','2 4 5 6'],
+['11 m','Cabo flexível 2,5 mm², 750 V, vermelho','Fase do som novo: mesa, baixo e guitarra (3 × 3 m + 15 %)','11 12 13'],
+['5 m','Cabo flexível 2,5 mm², 750 V, preto','Fase: ligações dentro do quadro','7 11 12 13 14 15 17 18 19 20'],
+['16 m','Cabo flexível 2,5 mm², 750 V, azul','Neutro: tomadas do som novo e ligações dentro do quadro','7 11 12 13 14 15 17 18 19 20'],
+['16 m','Cabo flexível 2,5 mm², 750 V, verde (ou verde-amarelo)','Terra: tomadas do som novo e ligações dentro do quadro','7 11 12 13 14 15 17 18 19 20'],
+['6 m','Cabo flexível 1,5 mm², 750 V (2 m preto, 2 m azul, 2 m verde)','Só dentro do quadro: iluminação (circuitos 8, 9 e 10). Os cabos de campo já existem','8 9 10']]],
+['Infraestrutura',[
+['12 m','Eletroduto corrugado de 25 mm (3/4"), embutido','Um para cada tomada do som novo: 3 × 3 m + sobra','11 12 13'],
+['3 un','Caixa 4×2 de embutir','Uma para cada tomada dupla do som','11 12 13'],
+['3 un','Conjunto 4×2 com 2 tomadas 2P+T 20 A (padrão NBR 14136), com placa','Tomadas duplas embutidas: mesa, baixo e guitarra, identificadas como SOM','11 12 13'],
+['50 m','Eletroduto corrugado de 32 mm, um para cada ar-condicionado','10 + 15 + 18 m, + 15 % de sobra. Os três não podem encostar um no outro','4 5 6'],
+['1 jogo','Etiquetas: "L1 – SOM, NÃO LIGAR OUTRAS CARGAS" e nome de cada circuito','','11 12 13 14 15']]]];
+const ml=$('matList');const MI=[];const dlg=$('matDlg'),pop=$('itemDlg');let curId=null,filt={t:"all"},selM=null;
+const circ=ids=>ids.length?(ids.length>1?'Circuitos ':'Circuito ')+ids.map(i=>i==='B'?'bloco':i).join(', '):'Quadro inteiro';
+M.forEach(([cat,its],ci)=>{const h=document.createElement('li');h.className='cat';h.dataset.cat=ci;h.textContent=cat;ml.appendChild(h);
+its.forEach(([q,d,sm,c])=>{const li=document.createElement('li');li.tabIndex=0;li.setAttribute('role','button');
+const ids=c==='*'?[]:c.split(' ');li.innerHTML='<span class="q"></span><span class="dw"><span class="tag">Item selecionado no painel</span><span class="d"></span></span><span class="g" aria-hidden="true">›</span>';
+li.querySelector('.q').textContent=q;li.querySelector('.d').textContent=d;ml.appendChild(li);MI.push({li,q,d,sm,ids,all:c==='*',ci});});});
+$('matCount').textContent=MI.length+' itens';
+const tiles=$('mTiles');M.forEach(([cat],ci)=>{const b=document.createElement('button');b.type='button';b.className='mtile';const n=MI.filter(m=>m.ci===ci).length;b.innerHTML='<b></b><small></small>';b.querySelector('b').textContent=cat;b.querySelector('small').textContent=n+(n>1?' itens':' item');b.onclick=()=>openMat({t:'cat',v:ci});tiles.appendChild(b);});
+function chips(){const box=$('matChips');box.innerHTML='';const list=[[{t:'all'},'Todos']];if(curId)list.push([{t:'circ',v:curId},'Circuito '+(curId==='B'?'bloco':curId)]);M.forEach(([cat],ci)=>list.push([{t:'cat',v:ci},cat]));
+list.forEach(([f,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',String(f.t===filt.t&&f.v===filt.v));b.onclick=()=>{filt=f;apply();};box.appendChild(b);});}
+function apply(){MI.forEach(m=>{m.li.hidden=filt.t==='cat'?m.ci!==filt.v:filt.t==='circ'?!m.ids.includes(filt.v):false;});
+ml.querySelectorAll('.cat').forEach(h=>{const ci=+h.dataset.cat;h.hidden=!MI.some(m=>m.ci===ci&&!m.li.hidden);});chips();}
+function openMat(f){filt=f||{t:'all'};apply();if(!dlg.open)dlg.showModal();ml.scrollTop=0;dlg.scrollTop=0;}
+function openItem(m){selM=m;$('pQ').textContent=m.q;$('pD').textContent=m.d;$('pN').textContent=m.sm||'';$('pN').hidden=!m.sm;$('pC').textContent=circ(m.all?[]:m.ids);pop.showModal();}
+$('pBack').onclick=()=>pop.close();
+$('pGo').onclick=()=>{pop.close();dlg.close();showItem(selM);};
+$('matX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});pop.addEventListener('click',e=>{if(e.target===pop)pop.close();});
+$('matOpen').onclick=()=>openMat();
+$('hdrMat').addEventListener('click',e=>{e.preventDefault();openMat();});
+$('iMatBtn').onclick=()=>openMat(curId?{t:'circ',v:curId}:{t:'all'});
+function markMat(id){curId=id||null;const out=[];MI.forEach(m=>{const on=!!id&&m.ids.includes(id);m.li.classList.toggle('hit',on);if(on)out.push(m);});
+const u=$('iMat');u.innerHTML='';(out.length?out:[{q:'',d:'Nenhum item específico'}]).forEach(m=>{const li=document.createElement('li');li.textContent=(m.q?m.q+' · ':'')+m.d;u.appendChild(li);});$('iMatBtn').hidden=!out.length;}
+function showItem(m){if(m.all||!m.ids.length){showAll();}else if(m.ids.length===1){show(m.ids[0]);}else{
+show(m.ids[0]);document.querySelectorAll('#wires [data-d],#tails > [data-d],#devs > [data-d]').forEach(e=>{const ids=e.getAttribute('data-d').split(' ');e.classList.toggle('dim',!ids.some(i=>m.ids.includes(i)));});
+document.querySelectorAll('#devs .body').forEach(r=>{const on=m.ids.includes(r.parentNode.getAttribute('data-d'));r.setAttribute('stroke',on?'#1F4E79':'#9A9A9A');r.setAttribute('stroke-width',on?'2.5':'1');});
+$('iNum').textContent=m.q;$('iName').textContent=m.d;$('iObs').textContent='Usado nos circuitos '+m.ids.join(', ')+'. Toque em um deles no quadro para ver os detalhes de cada um.';['iDev','iPh','iIn','iOut','iNT'].forEach(k=>$(k).textContent='—');const u=$('iMat');u.innerHTML='';const li2=document.createElement('li');li2.textContent=m.q+' · '+m.d;u.appendChild(li2);$('iMatBtn').hidden=true;}
+MI.forEach(x=>x.li.classList.toggle('hit',x===m));$('pn').scrollIntoView({behavior:'smooth',block:'start'});}
+window.__mk=markMat;window.__mi=()=>{curId=null;MI.forEach(m=>m.li.classList.remove('hit'));$('iMatBtn').hidden=true;};
+ml.addEventListener('click',e=>{const li=e.target.closest('li');if(!li||li.classList.contains('cat'))return;openItem(MI.find(m=>m.li===li));});
+ml.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('li');if(li&&!li.classList.contains('cat')){e.preventDefault();openItem(MI.find(m=>m.li===li));}}});
+const U=[['3','QG meio','C50 3P','10 mm²','3F+N+PE',0],['4–6','Ar','3× C25','4 mm²','L2/L3',0],['7','Portão','C20','2,5 mm²','L3',0],['8–10','Luz','3× C10','1,5 mm²','L2/L3',0],['11–13','Som novo','IDR + 3× C20','2,5 mm²','L1',1],['14–15','Sub/front','2× C16','2,5 mm²','L1',0],['17–20','Tom./vent.','C20 / C16','2,5 mm²','L2/L3',0]];
+const ud=$('uniDrops');
+U.forEach(([n,nm,pr,cb,ph,dr],i)=>{const x=70+i*90;const g=el('g',{stroke:'currentColor','stroke-width':'1.4',fill:'none'},ud);
+el('line',{x1:x,y1:300,x2:x,y2:312},g);el('path',{d:`M${x} 312 q11 7 0 14`},g);el('line',{x1:x,y1:326,x2:x,y2:390},g);
+if(dr)el('ellipse',{cx:x,cy:340,rx:7,ry:3},g);[0,6,12].forEach(o=>el('line',{x1:x-6,y1:362+o,x2:x+6,y2:354+o},g));
+el('path',{d:`M${x-5} 384 L${x} 392 L${x+5} 384`},g);
+const t=el('g',{'font-size':'12',fill:'currentColor','text-anchor':'middle'},ud);
+[[n,410,'800'],[nm,428,'500'],[pr,446,'400'],[cb,464,'400'],[ph,482,'400']].forEach(([s,y,w])=>{const e=el('text',{x,y,'font-weight':w},t);e.textContent=s;});});
+const leg=el('text',{x:40,y:530,'font-size':'12',fill:'currentColor'},ud);leg.textContent='Arco = disjuntor · elipse = diferencial 30 mA · traços = fase, neutro e terra';
+showAll();
+}
+</script>
+
+
+</body></html>
