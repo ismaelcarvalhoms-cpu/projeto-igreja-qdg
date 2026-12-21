@@ -8,6 +8,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gerar miniatura atualizada do painel
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          node tools/miniatura.mjs
+      - name: Endereço novo da miniatura a cada publicação
+        run: |
+          V=$(echo "$GITHUB_SHA" | cut -c1-8)
+          sed -i "s#/miniatura.png\"#/miniatura.png?v=$V\"#g" public/index.html public/memoria-de-calculo/index.html public/levantamento/index.html
+          grep -o 'miniatura.png?v=[a-z0-9]*' public/index.html | head -1
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
