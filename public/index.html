@@ -149,6 +149,16 @@ th{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12px;
 .ctl .allbtn{width:auto;min-height:36px;height:36px;padding:0 14px;border-radius:999px;font-size:13px;margin:0}
 .somban{margin:0 0 6px;padding:6px 10px;font-size:12px}.somban b{font-size:12px;display:inline;margin-right:6px}
 .somban .ic{font-size:12px;font-weight:700}
+.bal{background:#fff;border:1px solid var(--line);border-left:5px solid #1F4E79;border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.bal-t{display:block;font-size:13px;margin-bottom:6px}
+.bal-r{display:grid;grid-template-columns:62px 1fr auto;gap:2px 8px;align-items:center;margin:6px 0}
+.bal-l{font-weight:800;font-size:12px;border-left:4px solid var(--c);padding-left:5px}
+.bal-b{position:relative;height:12px;background:#ECEEF1;border-radius:6px;overflow:hidden}
+.bal-b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.bal-b i.ext{background:repeating-linear-gradient(45deg,#2C2C2C 0 3px,#9a9a9a 3px 6px);border-radius:0 6px 6px 0}
+.bal-v{font-weight:800;font-size:13px;white-space:nowrap}
+.bal-r small{grid-column:2 / 4;font-size:11px;color:#5E5E5E}
+.bal-n{font-size:11px;color:#5E5E5E;margin:6px 0 0}
 </style>
 <header>
 <h1>Quadro Geral Igreja Ágape</h1>
@@ -157,34 +167,47 @@ th{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12px;
 </header>
 <div class="hero">
 <div class="board">
-<div class="somban" role="note"><span class="ic" aria-hidden="true">SOM</span><span><b>L1 (preto) é só do som da igreja</b>Fase separada: mesa, cubos, sub e front. Nenhuma outra carga entra nela.</span></div>
+<div class="bal" role="note" aria-label="Balanceamento de cargas por fase"><b class="bal-t">Balanceamento de cargas · corrente prevista por fase (pior caso)</b>
+<div class="bal-r"><span class="bal-l" style="--c:#2C2C2C">L1 · som</span><span class="bal-b"><i style="width:57.6%;background:#2C2C2C"></i><i class="ext" style="left:57.6%;width:8.8%"></i></span><span class="bal-v">46,1 a 53,1 A</span><small>Quadro grande 31,0 A + palco 3,1 A + som em culto 12 a 19 A</small></div>
+<div class="bal-r"><span class="bal-l" style="--c:#E24B4A">L2</span><span class="bal-b"><i style="width:78.4%;background:#E24B4A"></i></span><span class="bal-v">62,7 A</span><small>Quadro grande 26,0 A + palco 0,7 A + ar-condicionados 1 e 2 (36 A)</small></div>
+<div class="bal-r"><span class="bal-l" style="--c:#7B2FBE">L3</span><span class="bal-b"><i style="width:70.8%;background:#7B2FBE"></i></span><span class="bal-v">56,6 A</span><small>Quadro grande 32,0 A + palco 6,6 A + ar-condicionado 3 (18 A)</small></div>
+<p class="bal-n">Barra cheia = 80 A (disjuntor geral). Quadro grande considerado com as fases reequilibradas lá dentro: 32,0 / 31,0 / 26,0 A (mesmos 89 A medidos, a fase mais leve recebe cerca de 6 A das outras duas). L2 e L3 ficam com 6,1 A de diferença. Confirmar medindo em um culto com tudo ligado.</p></div>
+<div class="somban" role="note"><span class="ic" aria-hidden="true">SOM</span><span><b>L1 (preto) é só do som da igreja</b>Mesa, cubos, sub e front, mais uma fase do quadro grande do meio da igreja. Nenhuma outra carga nova entra nela.</span></div>
 <div class="ctl" id="phs" role="group" aria-label="Ver só uma fase"><span class="ctl-l">Ver fase</span><button type="button" class="phbtn som" data-ph="L1" aria-pressed="false" aria-label="Fase 1, preto, só o som" title="Fase 1 (preto) · só o som"><b>1</b></button><button type="button" class="phbtn" data-ph="L2" aria-pressed="false" aria-label="Fase 2, vermelho" title="Fase 2 (vermelho)"><b>2</b></button><button type="button" class="phbtn" data-ph="L3" aria-pressed="false" aria-label="Fase 3, roxo" title="Fase 3 (roxo)"><b>3</b></button><button type="button" class="allbtn" id="allBtn" aria-pressed="false">Inteiro</button></div>
-<svg id="pn" viewBox="0 -18 390 662" role="img" aria-label="Vista interna do quadro geral com todos os cabos de alimentação">
-<rect x="4" y="30" width="380" height="521" rx="6" fill="#E6E4DF" stroke="#878787"></rect>
-<g fill="#BDBDBD"><rect x="76" y="304" width="248" height="8"></rect><rect x="76" y="474" width="248" height="8"></rect></g>
-<g fill="#EFEDE8" stroke="#9A9A9A" stroke-dasharray="4 3"><rect x="280" y="226" width="39" height="60" rx="2"></rect><rect x="300" y="396" width="19" height="60" rx="2"></rect></g>
-<g font-size="7.5" fill="#5E5E5E" text-anchor="middle"><text x="299.5" y="260">livre</text><text x="310.5" y="430">livre</text></g>
-<rect x="20" y="50" width="156" height="14" rx="2" fill="#378ADD"></rect>
-<rect x="250" y="50" width="130" height="14" rx="2" fill="#639922"></rect><rect x="250" y="55" width="130" height="4" fill="#EF9F27"></rect>
+<svg id="pn" viewBox="-70 -18 610 620" role="img" aria-label="Vista interna do painel de embutir com barramento espinha de peixe">
+<rect x="72" y="22" width="328" height="486" rx="4" fill="#A9AEB3" stroke="#6E7378"></rect>
+<rect x="80" y="30" width="312" height="470" rx="3" fill="#F3C9A0" stroke="#C98C55"></rect>
+<g fill="#9C9C9C" opacity=".55"><rect x="88" y="186" width="16" height="306" rx="2"></rect><rect x="368" y="186" width="16" height="306" rx="2"></rect></g>
+<g fill="#BDBDBD"><rect x="106" y="168" width="262" height="8"></rect></g>
+<g fill="#EFEDE8" stroke="#9A9A9A" stroke-dasharray="4 3"><rect x="310" y="110" width="54" height="60" rx="2"></rect></g>
+<g font-size="7.5" fill="#5E5E5E" text-anchor="middle"><text x="337" y="144">livre</text></g>
+<rect x="100" y="50" width="100" height="14" rx="2" fill="#378ADD"></rect>
+<rect x="272" y="50" width="104" height="14" rx="2" fill="#639922"></rect><rect x="272" y="55" width="104" height="4" fill="#EF9F27"></rect>
 <g id="sc"></g>
-<text x="20" y="45" font-size="12" fill="#2C2C2C">Barra N</text>
-<text x="328" y="45" font-size="12" fill="#2C2C2C">Barra PE</text>
-<text x="210" y="-6" font-size="9.5" font-weight="700" text-anchor="middle" fill="currentColor">Do padrão (2 m): fases L1 L2 L3 · 25 mm²</text><text x="166" y="24" font-size="9.5" font-weight="700" text-anchor="end" fill="#1F5FA3">Neutro 25 mm²</text><text x="252" y="24" font-size="9.5" font-weight="700" fill="#3F6B12">Terra (PE) 16 mm²</text>
+<text x="100" y="45" font-size="11" fill="#2C2C2C">Barra N</text>
+<text x="354" y="45" font-size="11" text-anchor="end" fill="#2C2C2C">Barra PE</text>
+<text x="46" y="80" font-size="8.5" font-weight="700" text-anchor="end" fill="currentColor">Do padrão (2 m)</text><text x="46" y="91" font-size="8.5" font-weight="700" text-anchor="end" fill="currentColor">L1 L2 L3 · 25 mm²</text><text x="46" y="60" font-size="8.5" font-weight="700" text-anchor="end" fill="#1F5FA3">Neutro 25 mm²</text><text x="424" y="60" font-size="8.5" font-weight="700" fill="#3F6B12">Terra (PE) 16 mm²</text>
+<text x="236" y="494" font-size="6.5" font-weight="800" text-anchor="middle" fill="#5E5E5E">BARRAMENTO ESPINHA DE PEIXE 3F 100 A · 24 POSIÇÕES</text>
+<text x="236" y="-4" font-size="9" font-weight="800" text-anchor="middle" fill="currentColor">PAINEL DE EMBUTIR PRÉ-MONTADO</text>
+<g stroke="#1F4E79" stroke-width="1" fill="none"><path d="M72 514 V522 M400 514 V522 M72 518 H400"></path><path d="M78 515 L72 518 L78 521 M394 515 L400 518 L394 521"></path></g>
+<text x="236" y="533" font-size="9" font-weight="800" text-anchor="middle" fill="#1F4E79">≈ 400 mm de largura</text>
+<text x="236" y="546" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1F4E79">Painel: 600 × 400 × 200 mm (altura × largura × profundidade)</text>
+<text x="236" y="557" font-size="7.5" text-anchor="middle" fill="#1F4E79">tamanho padrão de mercado · confirmar com o montador</text>
 <g id="wires"></g><g id="ties"></g><g id="tails"></g><g id="devs"></g>
 </svg>
-<div class="encl"><b>Quadro para este projeto</b>Metálico de sobrepor, <b>36 módulos DIN</b> (3 fileiras de 12), com porta e barras de neutro e terra. Não precisa de barramento trifásico, porque as fases saem do bloco de distribuição. Ocupa 33 módulos; sobram 3 livres, mais a reserva 18.</div>
+<div class="encl"><b>Quadro para este projeto</b>Painel metálico <b>de embutir, pré-montado</b> (chega montado e testado, com placa de montagem e canaletas), com <b>barramento trifásico espinha de peixe 100 A, 24 posições DIN</b>, mais um trilho DIN em cima (geral, C32 e DPS), com porta e barras de neutro e terra. Disjuntores, DPS e IDR Steck. Ocupa 21 das 24 posições, com o IDR do som e o reserva 18; sobram 3 livres (a de dente L1 com tampa cega). Tamanho: 600 × 400 × 200 mm (altura × largura × profundidade), padrão de mercado, a confirmar com o montador</div>
 <div class="leg"><span class="legsom"><i style="background:#2C2C2C"></i>L1 · só o som</span><span><i style="background:#E24B4A"></i>L2</span><span><i style="background:#7B2FBE"></i>L3</span><span><i style="background:#378ADD"></i>Neutro</span><span><i style="background:#639922"></i>Terra</span></div>
 </div>
 <aside class="info" aria-live="polite">
 <label for="pick">Escolher circuito</label>
-<select id="pick"><option value="1">1 · Disjuntor geral</option><option value="2">2 · DPS</option><option value="B">Bloco · Bloco de distribuição</option><option value="3">3 · Quadro grande do meio da igreja</option><option value="4">4 · Ar-condicionado 1</option><option value="5">5 · Ar-condicionado 2</option><option value="6">6 · Ar-condicionado 3</option><option value="7">7 · Portão de rolo</option><option value="8">8 · Iluminação cênica do palco</option><option value="9">9 · Iluminação do teto do palco</option><option value="10">10 · Iluminação do teto da metade da igreja</option><option value="11">11 · Som · mesa</option><option value="12">12 · Som · cubo de baixo</option><option value="13">13 · Som · cubo de guitarra</option><option value="14">14 · Som · tomadas do sub</option><option value="15">15 · Som · caixas de front</option><option value="16">16 · IDR do som novo (mesa, baixo e guitarra)</option><option value="17">17 · Tomadas gerais da igreja</option><option value="18">18 · Reserva</option><option value="19">19 · Ventiladores da lateral</option><option value="20">20 · Ventilador atrás da bateria</option></select>
+<select id="pick"><option value="1">1 · Disjuntor geral</option><option value="2A">2A · Disjuntor do DPS</option><option value="2">2 · DPS</option><option value="B">Barramento · Barramento espinha de peixe</option><option value="3">3 · Quadro grande do meio da igreja</option><option value="4">4 · Ar-condicionado 1</option><option value="5">5 · Ar-condicionado 2</option><option value="6">6 · Ar-condicionado 3</option><option value="7">7 · Portão de rolo</option><option value="8">8 · Iluminação cênica do palco</option><option value="9">9 · Iluminação do teto do palco</option><option value="10">10 · Iluminação do teto da metade da igreja</option><option value="11">11 · Som · mesa</option><option value="12">12 · Som · cubo de baixo</option><option value="13">13 · Som · cubo de guitarra</option><option value="14">14 · Som · tomadas do sub</option><option value="15">15 · Som · caixas de front</option><option value="16">16 · IDR do som novo (mesa, baixo e guitarra)</option><option value="17">17 · Tomadas gerais da igreja</option><option value="18">18 · Reserva</option><option value="19">19 · Ventiladores da lateral</option><option value="20">20 · Ventilador atrás da bateria</option></select>
 <div class="num" id="iNum">1</div>
 <p class="name" id="iName">Disjuntor geral</p>
 <dl>
 <dt>Dispositivo</dt><dd id="iDev">Disjuntor tripolar DIN curva C 80 A, 400 V, Icn mínimo 6 kA, bornes para 25 mm²</dd>
 <dt>Fase</dt><dd id="iPh">L1, L2 e L3</dd>
 <dt>Cabo que entra</dt><dd id="iIn">3 fases de 25 mm² (preto) vindas do padrão Equatorial (80 A) · 2 m</dd>
-<dt>Cabo que sai</dt><dd id="iOut">3 cabos curtos de 25 mm² até as entradas do bloco de distribuição</dd>
+<dt>Cabo que sai</dt><dd id="iOut">3 cabos curtos de 25 mm² até o cabeçote do barramento espinha de peixe, logo abaixo</dd>
 <dt>Neutro e terra</dt><dd id="iNT">Neutro de 25 mm² (azul) do padrão vai direto para a barra N; terra de 16 mm² (verde) do aterramento do padrão vai para a barra PE, 2 m. Nenhum dos dois passa pelo geral. PE de 16 mm² e não de 10 mm²: com fase de 25 mm², a Tabela 58 da NBR 5410 pede 16 mm².</dd>
 <dt>Observação</dt><dd class="obs" id="iObs">Entrada com aumento de carga para 80 A na Equatorial. O cabo de 25 mm² aguenta 89 A e fica protegido pelo 80 A do padrão. No pior caso (tudo ligado, ar-condicionados no máximo) a fase mais carregada fica entre 63 A e 70 A (de 79 % a 88 % do geral), conforme a distribuição dos ar-condicionados; veja a memória de cálculo. Ponto de desligamento geral da igreja: deixar identificado e com a frente do quadro livre.</dd>
 <dt>Material deste circuito</dt><dd><ul class="imat" id="iMat"><li>1 jogo · Terminais de compressão para 25 mm² (4 un) e 16 mm² (2 un)</li><li>1 rolo · Fita isolante colorida ou anilhas para identificar as fases</li><li>1 un · Disjuntor tripolar DIN curva C 80 A, Icn mínimo 6 kA, bornes para 25 mm²</li><li>1 un · Disjuntor tripolar 80 A para o padrão de entrada</li><li>a confirmar · Ramal de entrada e caixa de medição</li><li>1 un · Conector para ligar o PE de 16 mm² ao aterramento do padrão</li><li>8 m · Cabo flexível 25 mm², 750 V, preto</li><li>2 m · Cabo flexível 25 mm², 750 V, azul</li><li>2 m · Cabo flexível 16 mm², 750 V, verde (ou verde-amarelo)</li></ul><button type="button" class="minfo" id="iMatBtn">Abrir na lista de materiais</button></dd>
@@ -210,8 +233,8 @@ th{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12px;
 <g font-size="12" fill="currentColor">
 <text x="352" y="26">Rede 380/220 V</text><text x="340" y="68" text-anchor="middle">kWh</text><text x="364" y="68">Medidor</text>
 <text x="358" y="111">Padrão 80 A 3P</text><text x="358" y="144">25 mm² 3F+N · PE 16 mm² · 2 m</text>
-<text x="358" y="187" font-weight="800" font-size="14">1 · Geral C80 3P</text><text x="488" y="256">2 · DPS classe II</text>
-<text x="40" y="290">Bloco de distribuição 3P</text>
+<text x="358" y="187" font-weight="800" font-size="14">1 · Geral C80 3P</text><text x="488" y="226" font-size="11">2A · C32 3P</text><text x="488" y="256">2 · DPS classe II</text>
+<text x="40" y="290">Barramento espinha de peixe 3F</text>
 </g>
 <g id="uniDrops"></g>
 </svg>
@@ -248,9 +271,9 @@ footer{margin-top:32px;font-size:13px;color:var(--soft)}
 </style>
 <h2>Regras de montagem</h2>
 <ul class="rules">
-<li class="som"><b>L1 é só do som</b>Mesa, cubos, sub e front ficam na L1. Nenhuma outra carga entra nessa fase. Identificar no quadro: "L1 – SOM, NÃO LIGAR OUTRAS CARGAS".</li>
+<li class="som"><b>L1 é só do som</b>Mesa, cubos, sub e front ficam na L1, junto com uma fase do quadro grande. Nenhuma outra carga nova entra nessa fase. Identificar no quadro: "L1 – SOM, NÃO LIGAR OUTRAS CARGAS".</li>
 <li><b>Neutro e terra separados</b>Barra N isolada da caixa, barra PE ligada à caixa. Neutro e terra só se unem no padrão, nunca no quadro.</li>
-<li><b>Um cabo por furo</b>Cada circuito sai do bloco por um furo próprio. Nada de dois cabos no mesmo borne de disjuntor.</li>
+<li><b>Barramento espinha de peixe</b>Cada circuito recebe a fase pelo dente do barramento, sem cabo. Nada de dois cabos no mesmo borne de disjuntor.</li>
 <li><b>Terminais e aperto</b>Ilhós em todas as pontas de cabo flexível, terminal de compressão no 25 mm² e no PE de 16 mm², aperto com o torque indicado pelo fabricante.</li>
 <li><b>Quadro grande interligado</b>PE de 10 mm² até o barramento de terra do quadro grande, junto com a malha. Retirar qualquer jumper entre neutro e terra lá.</li>
 <li><b>Som novo (mesa, baixo e guitarra)</b>Embutido, um eletroduto corrugado de 25 mm para cada circuito, até uma tomada dupla em caixa 4×2, a cerca de 3 m do quadro. Disjuntor C20 e tomadas de 20 A. Fase vermelha, neutro azul, terra verde. Neutro saindo do IDR, terra próprio da barra PE. Tomadas identificadas como SOM.</li>
@@ -284,74 +307,53 @@ const gw=$('wires'),gd=$('devs'),gt=$('tails'),gs=$('sc'),gi=$('ties');
 function el(t,a,p){const e=document.createElementNS(S,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
 function wire(d,ph,dev,w,p){w=w||1.6;const g=el('g',{'data-d':dev,'data-p':ph},p||gw);el('path',{d,fill:'none',stroke:'rgba(0,0,0,.35)','stroke-width':w+1.2,'stroke-linejoin':'round','stroke-linecap':'round'},g);el('path',{d,fill:'none',stroke:C[ph],'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'},g);return g;}
 function txt(x,y,s,p,fill){const t=el('text',{x,y:y+4,'text-anchor':'middle','font-size':'11',fill:fill||'#2C2C2C'},p);t.textContent=s;return t;}
-for(let x=26;x<172;x+=10)el('circle',{cx:x,cy:57,r:2.5,fill:'#E6E6E6'},gs);
-for(let x=256;x<380;x+=10)el('circle',{cx:x,cy:57,r:2.5,fill:'#E6E6E6'},gs);
-const T={A:110,B:226,C:396};
-const D=[
-{n:'3',x:80,r:'B',m:3,k:'mcb',lab:'C50',f:[[90,'L1'],[110,'L2'],[130,'L3']]},
-{n:'4',x:140,r:'B',m:1,k:'mcb',f:[[150,'L2']]},
-{n:'5',x:160,r:'B',m:1,k:'mcb',f:[[170,'L3']]},
-{n:'6',x:180,r:'B',m:1,k:'mcb',f:[[190,'L3']]},
-{n:'7',x:200,r:'B',m:1,k:'mcb',f:[[210,'L3']]},
-{n:'8',x:220,r:'B',m:1,k:'mcb',f:[[230,'L2']]},
-{n:'9',x:240,r:'B',m:1,k:'mcb',f:[[250,'L2']]},
-{n:'10',x:260,r:'B',m:1,k:'mcb',f:[[270,'L3']]},
-{n:'16',x:80,r:'C',m:2,k:'dr',lab:'IDR',f:[[90,'L1'],[110,'N']],o:[]},
-{n:'11',x:120,r:'C',m:1,k:'mcb',f:[],o:[[130,'L1']]},
-{n:'12',x:140,r:'C',m:1,k:'mcb',f:[],o:[[150,'L1']]},
-{n:'13',x:160,r:'C',m:1,k:'mcb',f:[],o:[[170,'L1']]},
-{n:'14',x:180,r:'C',m:1,k:'mcb',f:[[190,'L1']]},
-{n:'15',x:200,r:'C',m:1,k:'mcb',f:[[210,'L1']]},
-{n:'17',x:220,r:'C',m:1,k:'mcb',f:[[230,'L3']]},
-{n:'18',x:240,r:'C',m:1,k:'res',f:[[250,'L3']],o:[]},
-{n:'19',x:260,r:'C',m:1,k:'mcb',f:[[270,'L2']]},
-{n:'20',x:280,r:'C',m:1,k:'mcb',f:[[290,'L2']]}];
+for(let x=106;x<200;x+=10)el('circle',{cx:x,cy:57,r:2.5,fill:'#E6E6E6'},gs);
+for(let x=278;x<376;x+=10)el('circle',{cx:x,cy:57,r:2.5,fill:'#E6E6E6'},gs);
+const T={A:110,C:530};
+const BX={L1:228,L2:236,L3:244},HY={L1:200,L2:208,L3:216},RY=i=>232+i*20,SEQ=['L1','L2','L3'];
+const E=[
+{n:'14',s:'L',r:0},{n:'4',s:'L',r:1},{n:'6',s:'L',r:2},{n:'15',s:'L',r:3},{n:'5',s:'L',r:4},{n:'7',s:'L',r:5},{n:'11',s:'L',r:6,cut:[0],idr:1},{n:'8',s:'L',r:7},{n:'10',s:'L',r:8},{n:'12',s:'L',r:9,cut:[0],idr:1},{n:'9',s:'L',r:10},
+{n:'3',s:'R',r:0,p:3,lab:'C50'},{n:'16',s:'R',r:3,p:2,k:'dr',lab:'IDR',f:[[0,'L1'],[0,'N']],cut:[1],noTail:1},{n:'17',s:'R',r:5},{n:'13',s:'R',r:6,cut:[0],idr:1},{n:'19',s:'R',r:7},{n:'18',s:'R',r:8,k:'res'},{n:'20',s:'R',r:10}];
+E.forEach(o=>{o.p=o.p||1;o.k=o.k||'mcb';o.cut=o.cut||[];if(!o.f){o.f=[];for(let j=0;j<o.p;j++)o.f.push([0,SEQ[(o.r+j)%3]]);}o.esp=1;});
+const D=E;
 const I={
-'1':{name:'Disjuntor geral',dev:'Disjuntor tripolar DIN curva C 80 A, 400 V, Icn mínimo 6 kA, bornes para 25 mm²',ph:'L1, L2 e L3',cab:'25 mm²',prot:'C80 3P',in:'3 fases de 25 mm² (preto) vindas do padrão Equatorial (80 A) · 2 m',out:'3 cabos curtos de 25 mm² até as entradas do bloco de distribuição',nt:'Neutro de 25 mm² (azul) do padrão vai direto para a barra N; terra de 16 mm² (verde) do aterramento do padrão vai para a barra PE, 2 m. Nenhum dos dois passa pelo geral. PE de 16 mm² e não de 10 mm²: com fase de 25 mm², a Tabela 58 da NBR 5410 pede 16 mm².',obs:'Entrada com aumento de carga para 80 A na Equatorial. O cabo de 25 mm² aguenta 89 A e fica protegido pelo 80 A do padrão. No pior caso (tudo ligado, ar-condicionados no máximo) a fase mais carregada fica entre 63 A e 70 A (de 79 % a 88 % do geral), conforme a distribuição dos ar-condicionados; veja a memória de cálculo. Ponto de desligamento geral da igreja: deixar identificado e com a frente do quadro livre.'},
-'2':{name:'DPS',dev:'Dispositivo de proteção contra surtos classe II, 275 V, In 20 kA, 4 polos (3F+N)',ph:'L1, L2, L3 e N',cab:'4 mm²',prot:'DPS classe II',in:'L1, L2 e L3 do bloco e neutro da barra N · 4 mm²',out:'Terra até a barra PE · 4 mm², o mais curto e reto possível',nt:'Terra do DPS direto na barra PE.',obs:'Protege som, iluminação e ar-condicionado contra surtos da rede e de raios próximos.'},
-'B':{name:'Bloco de distribuição',dev:'Bloco de distribuição tripolar 125 A para trilho DIN',ph:'L1, L2 e L3',cab:'25 mm² na entrada',prot:'—',in:'3 cabos de 25 mm² vindos dos bornes de baixo do geral (conferir se o borne de entrada aceita 25 mm²)',out:'Um cabo por furo para cada disjuntor, na bitola do circuito',nt:'O neutro não passa pelo bloco: fica na barra N.',obs:'Substitui a ligação de dois cabos no mesmo borne. Nunca colocar dois cabos no mesmo furo. Toque em Fase 1, Fase 2 ou Fase 3, acima do desenho, para ver só os cabos e os disjuntores de uma fase.'},
-'3':{name:'Quadro grande do meio da igreja',dev:'Disjuntor tripolar DIN curva C 50 A',ph:'L1, L2 e L3',cab:'10 mm²',prot:'C50 3P',in:'L1, L2 e L3 do bloco · 10 mm²',out:'3 fases de 10 mm² até o geral C50 do quadro grande · 15 m (cabo existente, já no local)',nt:'Neutro 10 mm² existente na barra N. Terra novo: cabo de 10 mm² verde da barra PE (ligada ao aterramento do padrão) até a barra de terra do quadro grande e a malha de 5 hastes da calçada, pelo eletroduto existente, cerca de 15 m. Equipotencializa os dois quadros e serve de condutor de proteção (PE) do alimentador',obs:'No quadro grande: ligar o terra no barramento de terra junto com a malha e retirar qualquer jumper entre neutro e terra.'},
-'4':{name:'Ar-condicionado 1',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L2',cab:'4 mm²',prot:'C25',in:'Fase L2 do bloco · 4 mm²',out:'Fase · 4 mm² (preto) até a condensadora, em eletroduto próprio',nt:'Neutro 4 mm² (azul) direto da barra N e terra 4 mm² (verde) da barra PE',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V. Manual: corrente máxima 18 A e disjuntor de 25 A. Cabo de 4 mm² com eletroduto corrugado de 32 mm próprio, sem encostar nos eletrodutos dos outros ar-condicionados: Iz = 32 A, então 18 ≤ 25 ≤ 32 A. Distância até o quadro: 10 m. Queda de tensão de cerca de 0,8 %. Sem DR: a proteção contra choque depende do terra bem ligado na condensadora (confirmar continuidade do PE antes de ligar).'},
-'5':{name:'Ar-condicionado 2',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L3',cab:'4 mm²',prot:'C25',in:'Fase L3 do bloco · 4 mm²',out:'Fase · 4 mm² (preto) até a condensadora, em eletroduto próprio',nt:'Neutro 4 mm² (azul) direto da barra N e terra 4 mm² (verde) da barra PE',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V. Corrente máxima 18 A (manual), disjuntor 25 A. Cabo de 4 mm² em eletroduto próprio, separado dos outros ar-condicionados. Distância até o quadro: 15 m. Queda de tensão de cerca de 1,3 %. Sem DR: terra obrigatório na condensadora.'},
-'6':{name:'Ar-condicionado 3',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L3',cab:'4 mm²',prot:'C25',in:'Fase L3 do bloco · 4 mm²',out:'Fase · 4 mm² (preto) até a condensadora, em eletroduto próprio',nt:'Neutro 4 mm² (azul) direto da barra N e terra 4 mm² (verde) da barra PE',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V. Corrente máxima 18 A (manual), disjuntor 25 A. Cabo de 4 mm² em eletroduto próprio, separado dos outros ar-condicionados. Distância até o quadro: 18 m. Queda de tensão de cerca de 1,5 %. Sem DR: terra obrigatório na condensadora.'},
-'7':{name:'Portão de rolo',dev:'Disjuntor monopolar DIN curva C 20 A (sem DR), com trava de alavanca',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² (preto) até o motor do portão',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Trava que segura a alavanca na posição ligada e etiqueta "PORTÃO – NÃO DESLIGAR". Sem DR: a carcaça do motor e a porta metálica precisam estar ligadas ao terra. Conferir o destravamento manual do portão.'},
-'8':{name:'Iluminação cênica do palco',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L2',cab:'1,5 mm²',prot:'C10',in:'Fase L2 do bloco · 1,5 mm²',out:'Fase · 1,5 mm² até as tomadas dos refletores',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Fica fora da L1 para não levar ruído das fontes de LED para o som.'},
-'9':{name:'Iluminação do teto do palco',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L2',cab:'1,5 mm²',prot:'C10',in:'Fase L2 do bloco · 1,5 mm²',out:'Fase · 1,5 mm²',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Antigo B20 da iluminação do teto do palco.'},
-'10':{name:'Iluminação do teto da metade da igreja',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L3',cab:'1,5 mm²',prot:'C10',in:'Fase L3 do bloco · 1,5 mm²',out:'Fase · 1,5 mm²',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Antigo C20 da iluminação da metade da igreja.'},
-'11':{name:'Som · mesa',dev:'Disjuntor monopolar DIN curva C 20 A, protegido pelo IDR do som (16)',ph:'L1',cab:'2,5 mm²',prot:'C20 (via IDR 16)',in:'Fase L1 da saída do IDR 16 · 2,5 mm²',out:'Fase · 2,5 mm² (VERMELHO) até a tomada dupla 20 A da mesa, embutida, a cerca de 3 m do quadro',nt:'Neutro 2,5 mm² (azul) da saída N do IDR 16 e terra 2,5 mm² (verde) exclusivo, direto da barra PE, sem emenda',obs:'Circuito novo, embutido em eletroduto corrugado próprio de 25 mm até uma tomada dupla 2P+T 20 A (caixa 4×2) identificada "SOM – MESA". Disjuntor de 20 A porque cada ponto tem duas tomadas; tomadas de 20 A para ficarem protegidas pelo disjuntor. Fase em cabo vermelho para identificar o som novo. Carga estimada: cerca de 1 A. Conta: 1 ≤ 20 ≤ 24 A (2,5 mm² sozinho no eletroduto). O neutro deste circuito tem que sair do IDR: se sair direto da barra N, o IDR desarma.'},
-'12':{name:'Som · cubo de baixo',dev:'Disjuntor monopolar DIN curva C 20 A, protegido pelo IDR do som (16)',ph:'L1',cab:'2,5 mm²',prot:'C20 (via IDR 16)',in:'Fase L1 da saída do IDR 16 · 2,5 mm²',out:'Fase · 2,5 mm² (VERMELHO) até a tomada dupla 20 A do baixo, embutida, a cerca de 3 m do quadro',nt:'Neutro 2,5 mm² (azul) da saída N do IDR 16 e terra 2,5 mm² (verde) exclusivo, direto da barra PE, sem emenda',obs:'Circuito novo, embutido em eletroduto corrugado próprio de 25 mm até uma tomada dupla 2P+T 20 A identificada "SOM – BAIXO". Carga estimada: cerca de 2 A (pico 4 A). Conta: 4 ≤ 20 ≤ 24 A.'},
-'13':{name:'Som · cubo de guitarra',dev:'Disjuntor monopolar DIN curva C 20 A, protegido pelo IDR do som (16)',ph:'L1',cab:'2,5 mm²',prot:'C20 (via IDR 16)',in:'Fase L1 da saída do IDR 16 · 2,5 mm²',out:'Fase · 2,5 mm² (VERMELHO) até a tomada dupla 20 A da guitarra, embutida, a cerca de 3 m do quadro',nt:'Neutro 2,5 mm² (azul) da saída N do IDR 16 e terra 2,5 mm² (verde) exclusivo, direto da barra PE, sem emenda',obs:'Circuito novo, embutido em eletroduto corrugado próprio de 25 mm até uma tomada dupla 2P+T 20 A identificada "SOM – GUITARRA". Carga estimada: cerca de 1 A. Conta: 1 ≤ 20 ≤ 24 A.'},
-'14':{name:'Som · tomadas do sub',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L1',cab:'2,5 mm²',prot:'C16',in:'Fase L1 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² até as tomadas do sub, embaixo do palco',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) exclusivo, direto da barra PE',obs:'Circuito existente (antigo B20 "SOM SUB"). As caixas JBL de cima também usam esse circuito. Carga estimada em volume de culto: cerca de 7 A (picos de 10 A). 16 A para o 2,5 mm² ficar protegido mesmo se o cabo existente correr junto com outros circuitos (19,2 A com 2 circuitos).'},
-'15':{name:'Som · caixas de front',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L1',cab:'2,5 mm²',prot:'C16',in:'Fase L1 do bloco · 2,5 mm²',out:'Fase até as tomadas das caixas de front penduradas',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) exclusivo, direto da barra PE',obs:'Circuito existente (antigo WEG B32). Carga estimada em volume de culto: cerca de 4 A (picos de 6 A). Com 16 A, o cabo existente pode ser mantido seja de 2,5 ou de 4 mm².'},
-'16':{name:'IDR do som novo (mesa, baixo e guitarra)',dev:'Interruptor diferencial (IDR) bipolar 63 A, 30 mA, tipo A',ph:'L1 e N',cab:'10 mm² na entrada',prot:'IDR 2P 63 A 30 mA',in:'L1 do bloco (preto) e neutro da barra N (azul) · 10 mm²',out:'L1 para os disjuntores 11, 12 e 13 · 2,5 mm². Neutro de saída para as tomadas da mesa, do baixo e da guitarra',nt:'O neutro de saída do IDR é o neutro dos circuitos 11, 12 e 13. Não misturar com a barra N.',obs:'Único diferencial do quadro. Tipo A por causa das fontes eletrônicas do som. 63 A porque a soma dos disjuntores de baixo é 3 × 20 = 60 A: o IDR não tem proteção contra sobrecarga e precisa ser maior que essa soma. Carga real: cerca de 4 A.'},
-'17':{name:'Tomadas gerais da igreja',dev:'Disjuntor monopolar DIN curva C 20 A (sem DR)',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² (preto) para as tomadas gerais',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Antigo C32 das tomadas gerais. Medir a corrente com tudo ligado: se passar de 16 A, dividir em dois circuitos usando a reserva 18. Atenção: se alguma tomada deste circuito ficar em área externa, banheiro, cozinha ou área de serviço, a NBR 5410 exige DR 30 mA nela.'},
-'18':{name:'Reserva',dev:'Disjuntor monopolar DIN curva C 20 A (reserva)',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3 do bloco · 2,5 mm²',out:'Borne livre, pronto para um circuito novo',nt:'Quando usar: neutro da barra N e terra da barra PE',obs:'Deixado na L3 de propósito, para nenhuma carga nova cair na fase do som.'},
-'19':{name:'Ventiladores da lateral',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L2',cab:'2,5 mm²',prot:'C16',in:'Fase L2 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² (preto) para os ventiladores da lateral',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Antigo B20 dos ventiladores da lateral.'},
-'20':{name:'Ventilador atrás da bateria',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L2',cab:'2,5 mm²',prot:'C16',in:'Fase L2 do bloco · 2,5 mm²',out:'Fase · 2,5 mm² (preto) para o ventilador de parede',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Antigo C20 do ventilador atrás da bateria.'}};
-wire('M190 6 V116','L1','1',2.8);wire('M210 6 V116','L2','1',2.8);wire('M230 6 V116','L3','1',2.8);
-wire('M172 6 V50','N','1',2.8);wire('M244 6 V57 H250','PE','1',2.8);
-wire('M190 164 V178 H155 V164','L1','1 B',2.6);wire('M210 164 V182 H125 V164','L2','1 B',2.6);wire('M230 164 V186 H95 V164','L3','1 B',2.6);
-const P={L1:155,L2:125,L3:95};
-const F=[{d:'2',tx:250,ph:'L1',r:'A'},{d:'2',tx:270,ph:'L2',r:'A'},{d:'2',tx:290,ph:'L3',r:'A'},{d:'2',tx:310,ph:'N',r:'A'}];
-D.forEach(o=>o.f.forEach(([x,p])=>F.push({d:o.n,tx:x,ph:p,r:o.r})));
-const cnt={L1:0,L2:0,L3:0};F.forEach(f=>{if(f.ph!=='N')cnt[f.ph]++;});
-const used={L1:0,L2:0,L3:0};let nI=0;const rm={B:0,C:0};
-F.forEach((f,k)=>{let sx,sy;if(f.ph==='N'){sx=30+nI*5;nI++;sy=64;}else{const n=cnt[f.ph];sx=P[f.ph]-6+(n>1?used[f.ph]*12/(n-1):6);used[f.ph]++;sy=116;}
-const ly=68+k*1.2;let d;
-if(f.r==='A'){d=`M${sx} ${sy} V${ly} H${f.tx} V116`;}
-else{const tx=14+(k-4)*1.6,fy=T[f.r]-5-rm[f.r]*1.3;rm[f.r]++;d=`M${sx} ${sy} V${ly} H${tx} V${fy} H${f.tx} V${T[f.r]+6}`;}
-wire(d,f.ph,f.d+(f.ph==='N'?'':' B'));});
-wire('M300 164 V174 H380 V57 H376','PE','2',1.8);
-wire('M368 64 V574','PE','3 E',2.8);
-{const g=el('g',{'data-d':'3 E','data-p':'PE'},gw);el('path',{d:'M361 568 L368 580 L375 568 Z',fill:C.PE,stroke:'rgba(0,0,0,.35)','stroke-width':.8},g);
-[['TERRA 10 mm² (verde)',595,'800'],['da barra PE até a barra de terra do quadro grande',606,'400'],['e a malha da calçada (5 hastes) · cerca de 15 m',616,'400'],['pelo eletroduto que já existe',626,'400']].forEach(([s,y,w])=>{const t=el('text',{x:382,y,'text-anchor':'end','font-size':w==='800'?'9.5':'8.5','font-weight':w,fill:'#3F6B12'},g);t.textContent=s;});}
-
-{const c=T.C;wire(`M90 ${c+54} V${c+66} H74 V${c-2} H130 V${c+6}`,'L1','16 11');wire(`M93 ${c+54} V${c+69} H71 V${c-3.5} H150 V${c+6}`,'L1','16 12');wire(`M96 ${c+54} V${c+72} H68 V${c-5} H170 V${c+6}`,'L1','16 13');}
-[150,210,290].forEach(y=>el('rect',{x:10,y,width:52,height:3,rx:1,fill:'#FAFAFA',stroke:'#AAAAAA','stroke-width':.5},gi));
+'1':{name:'Disjuntor geral',dev:'Disjuntor tripolar DIN curva C 80 A, 400 V, Icn mínimo 6 kA, bornes para 25 mm²',ph:'L1, L2 e L3',cab:'25 mm²',prot:'C80 3P',in:'3 fases de 25 mm² (preto) vindas do padrão Equatorial (80 A) · 2 m',out:'3 cabos curtos de 25 mm² até o cabeçote do barramento espinha de peixe, logo abaixo',nt:'Neutro de 25 mm² (azul) do padrão vai direto para a barra N; terra de 16 mm² (verde) do aterramento do padrão vai para a barra PE, 2 m. Nenhum dos dois passa pelo geral. PE de 16 mm² e não de 10 mm²: com fase de 25 mm², a Tabela 58 da NBR 5410 pede 16 mm².',obs:'Entrada com aumento de carga para 80 A na Equatorial. O cabo de 25 mm² aguenta 89 A e fica protegido pelo 80 A do padrão. No pior caso (tudo ligado, ar-condicionados no máximo) a fase mais carregada fica entre 63 A e 70 A (de 79 % a 88 % do geral), conforme a distribuição dos ar-condicionados; veja a memória de cálculo. Ponto de desligamento geral da igreja: deixar identificado e com a frente do quadro livre.'},
+'2':{name:'DPS',dev:'Dispositivo de proteção contra surtos classe II, 275 V, In 20 kA, 4 polos (3F+N)',ph:'L1, L2, L3 e N',cab:'4 mm²',prot:'DPS classe II',in:'L1, L2 e L3 do disjuntor 2A (C32), colado ao lado, e neutro da barra N · 4 mm², curtos',out:'Terra até a barra PE, logo acima · 4 mm², o mais curto e reto possível',nt:'Terra do DPS direto na barra PE. O polo do neutro (N-PE) vem direto da barra N, sem disjuntor.',obs:'DPS Steck classe II, um módulo por polo (3F + N). Protege som, iluminação e ar-condicionado contra surtos da rede e de raios próximos. Fica colado no C32 e embaixo da barra PE, para as ligações ficarem abaixo de 0,5 m (NBR 5410, 6.3.5.2).'},
+'2A':{name:'Disjuntor do DPS',dev:'Disjuntor tripolar DIN curva C 32 A, Steck, Icn mínimo 6 kA',ph:'L1, L2 e L3',cab:'4 mm²',prot:'C32 3P',in:'L1, L2 e L3 do cabeçote do barramento, logo abaixo (alimentado por baixo) · 4 mm², curtos',out:'L1, L2 e L3 de 4 mm² até o DPS, colado ao lado',nt:'O neutro do DPS vem direto da barra N. O terra fica no DPS.',obs:'Protege o DPS quando ele chega ao fim da vida útil e entra em curto. C32 porque o cabo de 4 mm² aguenta 32 A (Tabela 36 da NBR 5410). Fica entre o geral e o DPS, com ligações curtas. Conferir no manual do DPS Steck o disjuntor máximo de retaguarda.'},
+'B':{name:'Barramento espinha de peixe',dev:'Barramento trifásico tipo espinha de peixe 100 A para disjuntores DIN, 24 posições (12 de cada lado), com cabeçote de entrada',ph:'L1, L2 e L3',cab:'25 mm² na entrada',prot:'—',in:'3 cabos de 25 mm² dos bornes de baixo do geral (1) até o cabeçote',out:'Cada posição recebe a fase de um dente da espinha, na sequência L1, L2, L3. Disjuntor tripolar usa três posições seguidas. O cabeçote também alimenta o C32 do DPS. O IDR do som (16) pega a L1 do dente; os circuitos 11, 12 e 13 ficam em posições com o dente cortado (×) e recebem a L1 por cabo, da saída do IDR',nt:'Neutro e terra não passam pelo barramento: cada circuito leva neutro da barra N e terra da barra PE.',obs:'Posição livre em dente L1 fica com tampa cega, para ninguém ligar carga na fase do som. Toque em Fase 1, Fase 2 ou Fase 3, acima do desenho, para ver só uma fase.'},
+'3':{name:'Quadro grande do meio da igreja',dev:'Disjuntor tripolar DIN curva C 50 A',ph:'L1, L2 e L3',cab:'10 mm²',prot:'C50 3P',in:'L1, L2 e L3 direto de três dentes seguidos do barramento espinha de peixe (lado direito do painel)',out:'3 fases de 10 mm² até o geral C50 do quadro grande · 15 m (cabo existente), saindo pelo lado direito. Ligação girada para equilibrar: a fase do quadro grande que hoje mede 33,6 A vai na L1, a de 20,4 A na L2 e a de 35,0 A na L3. No quadro grande, passar cerca de 6 A de carga das duas fases mais cheias para a mais leve (ficando perto de 32 / 31 / 26 A). A sequência de fases continua a mesma (só gira), então motor trifásico não inverte',nt:'Neutro 10 mm² existente na barra N. Terra novo: cabo de 10 mm² verde da barra PE (ligada ao aterramento do padrão) até a barra de terra do quadro grande e a malha de 5 hastes da calçada, pelo eletroduto existente, cerca de 15 m. Equipotencializa os dois quadros e serve de condutor de proteção (PE) do alimentador',obs:'No quadro grande: ligar o terra no barramento de terra junto com a malha e retirar qualquer jumper entre neutro e terra.'},
+'4':{name:'Ar-condicionado 1',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L2',cab:'4 mm²',prot:'C25',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Fase · 4 mm² (preto) até a condensadora, em eletroduto próprio',nt:'Neutro 4 mm² (azul) direto da barra N e terra 4 mm² (verde) da barra PE',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V. Manual: corrente máxima 18 A e disjuntor de 25 A. Cabo de 4 mm² com eletroduto corrugado de 32 mm próprio, sem encostar nos eletrodutos dos outros ar-condicionados: Iz = 32 A, então 18 ≤ 25 ≤ 32 A. Distância até o quadro: 10 m. Queda de tensão de cerca de 0,8 %. Sem DR: a proteção contra choque depende do terra bem ligado na condensadora (confirmar continuidade do PE antes de ligar).'},
+'5':{name:'Ar-condicionado 2',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L2',cab:'4 mm²',prot:'C25',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Fase · 4 mm² (preto) até a condensadora, em eletroduto próprio',nt:'Neutro 4 mm² (azul) direto da barra N e terra 4 mm² (verde) da barra PE',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V. Corrente máxima 18 A (manual), disjuntor 25 A. Cabo de 4 mm² em eletroduto próprio, separado dos outros ar-condicionados. Distância até o quadro: 15 m. Queda de tensão de cerca de 1,3 %. Sem DR: terra obrigatório na condensadora.'},
+'6':{name:'Ar-condicionado 3',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L3',cab:'4 mm²',prot:'C25',in:'Fase L3, direto do dente do barramento espinha de peixe',out:'Fase · 4 mm² (preto) até a condensadora, em eletroduto próprio',nt:'Neutro 4 mm² (azul) direto da barra N e terra 4 mm² (verde) da barra PE',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V. Corrente máxima 18 A (manual), disjuntor 25 A. Cabo de 4 mm² em eletroduto próprio, separado dos outros ar-condicionados. Distância até o quadro: 18 m. Queda de tensão de cerca de 1,5 %. Sem DR: terra obrigatório na condensadora.'},
+'7':{name:'Portão de rolo',dev:'Disjuntor monopolar DIN curva C 20 A (sem DR), com trava de alavanca',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3, direto do dente do barramento espinha de peixe',out:'Fase · 2,5 mm² (preto) até o motor do portão',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Trava que segura a alavanca na posição ligada e etiqueta "PORTÃO – NÃO DESLIGAR". Sem DR: a carcaça do motor e a porta metálica precisam estar ligadas ao terra. Conferir o destravamento manual do portão.'},
+'8':{name:'Iluminação cênica do palco',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L2',cab:'1,5 mm²',prot:'C10',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Fase · 1,5 mm² até as tomadas dos refletores',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Fica fora da L1 para não levar ruído das fontes de LED para o som.'},
+'9':{name:'Iluminação do teto do palco',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L2',cab:'1,5 mm²',prot:'C10',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Fase · 1,5 mm²',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Antigo B20 da iluminação do teto do palco.'},
+'10':{name:'Iluminação do teto da metade da igreja',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L3',cab:'1,5 mm²',prot:'C10',in:'Fase L3, direto do dente do barramento espinha de peixe',out:'Fase · 1,5 mm²',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Antigo C20 da iluminação da metade da igreja.'},
+'11':{name:'Som · mesa',dev:'Disjuntor monopolar DIN curva C 20 A, protegido pelo IDR do som (16)',ph:'L1',cab:'2,5 mm²',prot:'C20 (via IDR 16)',in:'Fase L1 da saída do IDR 16, por cabo de 2,5 mm². A posição dele no barramento tem o dente cortado (×), para não pegar a L1 antes do IDR',out:'Fase · 2,5 mm² (VERMELHO) até a tomada dupla 20 A da mesa, embutida, a cerca de 3 m do quadro',nt:'Neutro 2,5 mm² (azul) da saída N do IDR 16 e terra 2,5 mm² (verde) exclusivo, direto da barra PE, sem emenda',obs:'Circuito novo, embutido em eletroduto corrugado próprio de 25 mm até uma tomada dupla 2P+T 20 A (caixa 4×2) identificada "SOM – MESA". Disjuntor de 20 A porque cada ponto tem duas tomadas; tomadas de 20 A para ficarem protegidas pelo disjuntor. Fase em cabo vermelho para identificar o som novo. Carga estimada: cerca de 1 A. Conta: 1 ≤ 20 ≤ 24 A (2,5 mm² sozinho no eletroduto). O neutro deste circuito tem que sair do IDR: se sair direto da barra N, o IDR desarma.'},
+'12':{name:'Som · cubo de baixo',dev:'Disjuntor monopolar DIN curva C 20 A, protegido pelo IDR do som (16)',ph:'L1',cab:'2,5 mm²',prot:'C20 (via IDR 16)',in:'Fase L1 da saída do IDR 16, por cabo de 2,5 mm². A posição dele no barramento tem o dente cortado (×), para não pegar a L1 antes do IDR',out:'Fase · 2,5 mm² (VERMELHO) até a tomada dupla 20 A do baixo, embutida, a cerca de 3 m do quadro',nt:'Neutro 2,5 mm² (azul) da saída N do IDR 16 e terra 2,5 mm² (verde) exclusivo, direto da barra PE, sem emenda',obs:'Circuito novo, embutido em eletroduto corrugado próprio de 25 mm até uma tomada dupla 2P+T 20 A identificada "SOM – BAIXO". Carga estimada: cerca de 2 A (pico 4 A). Conta: 4 ≤ 20 ≤ 24 A.'},
+'13':{name:'Som · cubo de guitarra',dev:'Disjuntor monopolar DIN curva C 20 A, protegido pelo IDR do som (16)',ph:'L1',cab:'2,5 mm²',prot:'C20 (via IDR 16)',in:'Fase L1 da saída do IDR 16, por cabo de 2,5 mm². A posição dele no barramento tem o dente cortado (×), para não pegar a L1 antes do IDR',out:'Fase · 2,5 mm² (VERMELHO) até a tomada dupla 20 A da guitarra, embutida, a cerca de 3 m do quadro',nt:'Neutro 2,5 mm² (azul) da saída N do IDR 16 e terra 2,5 mm² (verde) exclusivo, direto da barra PE, sem emenda',obs:'Circuito novo, embutido em eletroduto corrugado próprio de 25 mm até uma tomada dupla 2P+T 20 A identificada "SOM – GUITARRA". Carga estimada: cerca de 1 A. Conta: 1 ≤ 20 ≤ 24 A.'},
+'14':{name:'Som · tomadas do sub',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L1',cab:'2,5 mm²',prot:'C16',in:'Fase L1, direto do dente do barramento espinha de peixe',out:'Fase · 2,5 mm² até as tomadas do sub, embaixo do palco',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) exclusivo, direto da barra PE',obs:'Circuito existente (antigo B20 "SOM SUB"). As caixas JBL de cima também usam esse circuito. Carga estimada em volume de culto: cerca de 7 A (picos de 10 A). 16 A para o 2,5 mm² ficar protegido mesmo se o cabo existente correr junto com outros circuitos (19,2 A com 2 circuitos).'},
+'15':{name:'Som · caixas de front',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L1',cab:'2,5 mm²',prot:'C16',in:'Fase L1, direto do dente do barramento espinha de peixe',out:'Fase até as tomadas das caixas de front penduradas',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) exclusivo, direto da barra PE',obs:'Circuito existente (antigo WEG B32). Carga estimada em volume de culto: cerca de 4 A (picos de 6 A). Com 16 A, o cabo existente pode ser mantido seja de 2,5 ou de 4 mm².'},
+'16':{name:'IDR do som novo (mesa, baixo e guitarra)',dev:'Interruptor diferencial (IDR) bipolar 63 A, 30 mA, tipo A',ph:'L1 e N',cab:'10 mm² na entrada',prot:'IDR 2P 63 A 30 mA',in:'L1 direto do dente do barramento espinha de peixe (primeiro polo). O segundo polo (neutro) fica em posição com o dente cortado e recebe o neutro da barra N por cabo azul de 10 mm²',out:'L1 para os disjuntores 11, 12 e 13 · 2,5 mm². Neutro de saída para as tomadas da mesa, do baixo e da guitarra',nt:'O neutro de saída do IDR é o neutro dos circuitos 11, 12 e 13. Não misturar com a barra N.',obs:'Único diferencial do quadro. Tipo A por causa das fontes eletrônicas do som. 63 A porque a soma dos disjuntores de baixo é 3 × 20 = 60 A: o IDR não tem proteção contra sobrecarga e precisa ser maior que essa soma. Carga real: cerca de 4 A.'},
+'17':{name:'Tomadas gerais da igreja',dev:'Disjuntor monopolar DIN curva C 20 A (sem DR)',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3, direto do dente do barramento espinha de peixe',out:'Fase · 2,5 mm² (preto) para as tomadas gerais',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Antigo C32 das tomadas gerais. Medir a corrente com tudo ligado: se passar de 16 A, dividir em dois circuitos usando a reserva 18. Atenção: se alguma tomada deste circuito ficar em área externa, banheiro, cozinha ou área de serviço, a NBR 5410 exige DR 30 mA nela.'},
+'18':{name:'Reserva',dev:'Disjuntor monopolar DIN curva C 20 A (reserva)',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3, direto do dente do barramento espinha de peixe',out:'Borne livre, pronto para um circuito novo',nt:'Quando usar: neutro da barra N e terra da barra PE',obs:'Deixado na L3 de propósito, para nenhuma carga nova cair na fase do som.'},
+'19':{name:'Ventiladores da lateral',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L2',cab:'2,5 mm²',prot:'C16',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Fase · 2,5 mm² (preto) para os ventiladores da lateral',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Antigo B20 dos ventiladores da lateral.'},
+'20':{name:'Ventilador atrás da bateria',dev:'Disjuntor monopolar DIN curva C 16 A (sem DR)',ph:'L2',cab:'2,5 mm²',prot:'C16',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Fase · 2,5 mm² (preto) para o ventilador de parede',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Antigo C20 do ventilador atrás da bateria.'}};
+wire('M50 76 H120 V116','L1','1',2.8);wire('M50 82 H140 V116','L2','1',2.8);wire('M50 88 H160 V116','L3','1',2.8);
+wire('M50 57 H100','N','1',2.8);wire('M420 57 H376','PE','1',2.8);
+{const g=el('g',{'data-d':'B',style:'cursor:pointer'},gw);['L1','L2','L3'].forEach(ph=>{const y=HY[ph],x=BX[ph];el('rect',{x:114,y:y-3,width:136,height:6,rx:1,fill:C[ph],stroke:'rgba(0,0,0,.35)','stroke-width':.5},g);el('rect',{x:x-3,y,width:6,height:478-y,fill:C[ph],stroke:'rgba(0,0,0,.35)','stroke-width':.5},g);});}
+wire('M120 164 V200','L1','1 B',2.6);wire('M140 164 V208','L2','1 B',2.6);wire('M160 164 V216','L3','1 B',2.6);
+wire('M180 164 V200','L1','2A B',2);wire('M200 164 V208','L2','2A B',2);wire('M220 164 V216','L3','2A B',2);
+[['L1',180,240,104],['L2',200,260,100],['L3',220,280,96]].forEach(([ph,x1,x2,y])=>wire(`M${x1} 116 V${y} H${x2} V116`,ph,'2A 2',2));
+wire('M194 64 V90 H300 V116','N','2',2);
+wire('M300 170 V178 H362 V64','PE','2',1.8);
+[[120,200],[140,208],[160,216],[180,200],[200,208],[220,216]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:2.6,fill:'#C8C8C8',stroke:'#555','stroke-width':.6},gs));
+wire('M104 64 V72 H96 V224 H256 V320 H262','N','16',2.2);
+wire('M366 50 V12 H520 V540','PE','3 E',2.8);
+{const g=el('g',{'data-d':'3 E','data-p':'PE'},gw);el('path',{d:'M513 534 L520 546 L527 534 Z',fill:C.PE,stroke:'rgba(0,0,0,.35)','stroke-width':.8},g);
+[['TERRA 10 mm² (verde)',562,'800'],['da barra PE até a barra de terra do quadro grande',573,'400'],['e a malha da calçada (5 hastes) · cerca de 15 m',583,'400'],['pelo eletroduto que já existe',593,'400']].forEach(([s,y,w])=>{const t=el('text',{x:536,y,'text-anchor':'end','font-size':'8','font-weight':w,fill:'#3F6B12'},g);t.textContent=s;});}
 function tail(x,top,p,dev,tag){const g=el('g',{'data-d':dev,'data-p':p},gt);wire(`M${x} ${top+54} V${top+76}`,p,dev,1.6,g);el('rect',{x:x-8,y:top+60,width:16,height:12,rx:2,fill:'#FFFFFF',stroke:'#9A9A9A','stroke-width':.5},g);txt(x,top+66,tag,g);}
-D.forEach(o=>{const top=T[o.r];(o.o||o.f).forEach(([x,p])=>tail(x,top,p,o.n,o.n));});
-tail(110,T.C,'N','16 11 12 13','N');
-const CAP={'3':['QUADRO GRANDE','3F 10 mm² · 15 m'],'4':'Ar-cond. 1','5':'Ar-cond. 2','6':'Ar-cond. 3','7':'Portão de rolo','8':'Luz cênica palco','9':'Luz teto palco','10':'Luz teto igreja','11':'Som · mesa','12':'Som · baixo','13':'Som · guitarra','14':'Som · sub','15':'Som · front','16':['IDR DO SOM','11 · 12 · 13'],'17':'Tomadas gerais','18':'Reserva','19':'Ventiladores','20':'Vent. bateria'};
+const CAP={'3':'Quadro grande · 3F 10 mm²','4':'Ar-cond. 1','5':'Ar-cond. 2','6':'Ar-cond. 3','7':'Portão de rolo','8':'Luz cênica palco','9':'Luz teto palco','10':'Luz teto igreja','11':'Som · mesa','12':'Som · baixo','13':'Som · guitarra','14':'Som · sub','15':'Som · front','16':'IDR do som','17':'Tomadas gerais','18':'Reserva','19':'Ventiladores','20':'Vent. bateria'};
 function caption(o,top,g){const c=CAP[o.n];if(!c)return;const w=o.m*20-1,cx=o.x+w/2,y0=top+92;
 if(Array.isArray(c)){c.forEach((s,i)=>{const t=el('text',{x:cx,y:y0+8+i*9,'text-anchor':'middle','font-size':i?'7':'7.5','font-weight':i?'400':'800',fill:'#2C2C2C'},g);t.textContent=s;});}
 else{const t=el('text',{x:cx-2.4,y:y0,transform:`rotate(90 ${cx-2.4} ${y0})`,'font-size':'7','font-weight':'700',fill:'#2C2C2C'},g);t.textContent=c;}}
@@ -361,13 +363,24 @@ for(let i=0;i<o.m;i++){[top+6,top+54].forEach(y=>{el('circle',{cx:o.x+10+i*20,cy
 el('rect',{x:o.x+4,y:top+30,width:w-8,height:9,rx:2,fill:o.k==='mcb'||o.k==='res'?'#3D3D3D':o.k==='dps'?'#5E5E5E':'#534AB7'},g);
 if(o.k==='ddr'||o.k==='dr')el('rect',{x:o.x+w-9,y:top+16,width:5,height:5,rx:1,fill:'#EF9F27'},g);
 txt(o.x+w/2-(o.k==='ddr'||o.k==='dr'?3:0),top+20,o.k==='res'?'R':o.n,g);if(o.lab&&o.m>1)txt(o.x+w/2,top+46,o.lab,g);caption(o,top,g);}
-dev({n:'1',x:180,m:3,k:'mcb',lab:'C80'},110);dev({n:'2',x:240,m:4,k:'dps',lab:'DPS'},110);
-const b=el('g',{'data-d':'B',style:'cursor:pointer',tabindex:'0',role:'button','aria-label':'Bloco de distribuição'},gd);el('rect',{class:'body',x:80,y:110,width:99,height:60,rx:2,fill:'#E9E2D0',stroke:'#9A9A9A'},b);
-[['L3',87],['L2',117],['L1',147]].forEach(([l,x])=>{el('rect',{x,y:114,width:16,height:52,fill:'#BA7517'},b);txt(x+8,l==='L1'?134:140,l,b,'#412402');if(l==='L1'){const t=txt(x+8,150,'SOM',b,'#412402');t.setAttribute('font-size','7.5');t.setAttribute('font-weight','800');}});
-D.forEach(o=>dev(o,T[o.r]));
-const order=['1','2','B'].concat(D.map(o=>o.n).sort((a,b)=>a-b));
+function devE(o){const L=o.s==='L',x0=L?150:262,x1=x0+60,y0=RY(o.r),h=o.p*20-3,bus=L?x1:x0,load=L?x0:x1;
+o.f.forEach(([,ph],j)=>{const y=y0+8+j*20,bx=BX[ph];if(!o.cut.includes(j)&&ph!=='N'){const g=el('g',{'data-d':o.n+' B','data-p':ph},gw);el('rect',{x:Math.min(bus,bx),y:y-2.5,width:Math.abs(bx-bus),height:5,fill:C[ph],stroke:'rgba(0,0,0,.35)','stroke-width':.4},g);el('circle',{cx:bx,cy:y,r:2.2,fill:'#E6C27A',stroke:'#555','stroke-width':.5},g);}else if(ph!=='N'){const x=L?x1+6:x0-6;el('text',{x,y:y+2.5,'text-anchor':'middle','font-size':'7','font-weight':'800',fill:'#B00'},gs).textContent='×';}
+if(o.idr){const yi=RY(3)+8,yt=y0-2;wire(`M322 ${yi} H338 V${yt} H${L?216:256} V${y} H${L?210:262}`,'L1','16 '+o.n,1.6);}
+if(o.k!=='res'&&!o.noTail){const t=el('g',{'data-d':o.n,'data-p':ph},gt);const xe=L?76:396;wire(`M${load} ${y} H${xe}`,ph,o.n,1.6,t);}});
+const g=el('g',{'data-d':o.n,style:'cursor:pointer',tabindex:'0',role:'button','aria-label':'Circuito '+o.n},gd);
+el('rect',{class:'body',x:x0,y:y0,width:60,height:h,rx:2,fill:o.k==='res'?'#EFEDE8':'#F7F7F5',stroke:'#9A9A9A','stroke-dasharray':o.k==='res'?'3 2':'none'},g);
+el('rect',{x:x0+22,y:y0+3,width:16,height:h-6,rx:2,fill:'#3D3D3D'},g);
+const t=txt(L?x0+11:x1-11,y0+h/2-4,o.k==='res'?'R':o.n,g);t.setAttribute('font-size','9');t.setAttribute('font-weight','800');
+if(o.lab){const l=txt(L?x1-11:x0+11,y0+h/2-4,o.lab,g);l.setAttribute('font-size','7.5');}
+const c=CAP[o.n],tx=L?70:402,ty=y0+h/2+3;const ct=el('text',{x:tx,y:ty,'text-anchor':L?'end':'start','font-size':'7.5','font-weight':'700',fill:'#2C2C2C'},gd);ct.textContent=(o.k==='res'?'':o.n+' · ')+c;}
+function vaga(s,r){const L=s==='L',x0=L?150:262,y=RY(r);el('rect',{x:x0,y,width:60,height:17,rx:2,fill:'#EFEDE8',stroke:'#9A9A9A','stroke-dasharray':'4 3'},gs);const t=el('text',{x:x0+30,y:y+11,'text-anchor':'middle','font-size':'6.3',fill:'#5E5E5E'},gs);t.textContent=SEQ[r%3]==='L1'?'livre · tampa cega':'livre';}
+{const used={L:new Set(),R:new Set()};E.forEach(o=>{for(let j=0;j<o.p;j++)used[o.s].add(o.r+j);});['L','R'].forEach(s=>{for(let r=0;r<12;r++)if(!used[s].has(r))vaga(s,r);});}
+dev({n:'1',x:110,m:3,k:'mcb',lab:'C80'},110);dev({n:'2A',x:170,m:3,k:'mcb',lab:'C32'},110);dev({n:'2',x:230,m:4,k:'dps',lab:'DPS'},110);
+E.forEach(devE);
+D.filter(o=>!o.esp).forEach(o=>dev(o,T[o.r]));
+const order=['1','2A','2','B'].concat(D.map(o=>o.n).sort((a,b)=>a-b));
 const pick=$('pick');
-pick.innerHTML=order.map(id=>`<option value="${id}">${id==='B'?'Bloco':id} · ${I[id].name}</option>`).join('');
+pick.innerHTML=order.map(id=>`<option value="${id}">${id==='B'?'Barramento':id} · ${I[id].name}</option>`).join('');
 const tb=$('tb');
 tb.innerHTML=order.filter(id=>id!=='B').map(id=>`<tr data-id="${id}"><td>${id}</td><td>${I[id].name}</td><td>${I[id].prot}</td><td>${I[id].cab}</td><td>${I[id].ph}</td></tr>`).join('');
 let sel=null;
@@ -375,7 +388,7 @@ function show(id){sel=id;
 document.querySelectorAll('#wires [data-d],#tails > [data-d],#devs > [data-d]').forEach(e=>{const ids=e.getAttribute('data-d').split(' ');e.classList.toggle('dim',!ids.includes(id));});
 document.querySelectorAll('#devs .body').forEach(r=>{const on=r.parentNode.getAttribute('data-d')===id;r.setAttribute('stroke',on?'#1F4E79':'#9A9A9A');r.setAttribute('stroke-width',on?'2.5':'1');});
 $('allBtn').setAttribute('aria-pressed','false');$('allBtn').textContent='Inteiro';phReset();
-const d=I[id];$('iNum').textContent=id==='B'?'Bloco':id;$('iName').textContent=d.name;$('iDev').textContent=d.dev;$('iPh').textContent=d.ph;$('iIn').textContent=d.in;$('iOut').textContent=d.out;$('iNT').textContent=d.nt;$('iObs').textContent=d.obs;pick.value=id;if(window.__mk)window.__mk(id);}
+const d=I[id];$('iNum').textContent=id==='B'?'Barramento':id;$('iName').textContent=d.name;$('iDev').textContent=d.dev;$('iPh').textContent=d.ph;$('iIn').textContent=d.in;$('iOut').textContent=d.out;$('iNT').textContent=d.nt;$('iObs').textContent=d.obs;pick.value=id;if(window.__mk)window.__mk(id);}
 gd.addEventListener('click',e=>{const g=e.target.closest('[data-d]');if(g)show(g.getAttribute('data-d'));});
 gd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-d]');if(g){e.preventDefault();show(g.getAttribute('data-d'));}}});
 pick.addEventListener('change',()=>show(pick.value));
@@ -385,7 +398,7 @@ const PH={L1:['Fase 1','preto'],L2:['Fase 2','vermelho'],L3:['Fase 3','roxo']};
 function phReset(){document.querySelectorAll('.phbtn').forEach(b=>b.setAttribute('aria-pressed','false'));}
 function showPhase(ph){sel=null;
 document.querySelectorAll('#wires > [data-d],#tails > [data-d]').forEach(e=>e.classList.toggle('dim',e.getAttribute('data-p')!==ph));
-const on=new Set(['1','2','B']),mine=[];
+const on=new Set(['1','2A','2','B']),mine=[];
 D.forEach(o=>{if(o.f.concat(o.o||[]).some(([x,p])=>p===ph)){on.add(o.n);mine.push(o.n);}});
 document.querySelectorAll('#devs > [data-d]').forEach(e=>e.classList.toggle('dim',!on.has(e.getAttribute('data-d'))));
 document.querySelectorAll('#devs .body').forEach(r=>{const id=r.parentNode.getAttribute('data-d');const hit=mine.includes(id);r.setAttribute('stroke',hit?C[ph]:'#9A9A9A');r.setAttribute('stroke-width',hit?'2.5':'1');});
@@ -393,9 +406,9 @@ $('allBtn').setAttribute('aria-pressed','false');$('allBtn').textContent='Inteir
 phReset();const pb=document.querySelector('.phbtn[data-ph="'+ph+'"]');if(pb)pb.setAttribute('aria-pressed','true');
 mine.sort((a,b)=>a-b);
 $('iNum').textContent=PH[ph][0];$('iName').textContent=ph==='L1'?'L1 · fase só do som da igreja':'Cabos '+PH[ph][1]+' ('+ph+')';
-$('iDev').textContent='Sai do bloco de distribuição, pela fase '+ph+', até os disjuntores desta fase.';
-$('iPh').textContent=ph;$('iIn').textContent='Do disjuntor geral (1) · 25 mm² (preto) até o bloco';$('iOut').textContent='Circuitos: '+mine.map(n=>n+' ('+I[n].name+')').join(', ');
-$('iNT').textContent='—';$('iObs').textContent=(ph==='L1'?'Fase separada só para o som: nenhuma outra carga entra na L1, para reduzir ruído. ':'')+'Aparecem só os cabos '+PH[ph][1]+'s e os disjuntores ligados na '+ph+'. Toque no mesmo botão de novo para voltar ao bloco de distribuição.';
+$('iDev').textContent='Sai do barramento espinha de peixe, pelos dentes da fase '+ph+', até os disjuntores desta fase.';
+$('iPh').textContent=ph;$('iIn').textContent='Do disjuntor geral (1) · 25 mm² (preto) até o cabeçote do barramento';$('iOut').textContent='Circuitos: '+mine.map(n=>n+' ('+I[n].name+')').join(', ');
+$('iNT').textContent='—';$('iObs').textContent=(ph==='L1'?'Fase separada só para o som: nenhuma outra carga entra na L1, para reduzir ruído. ':'')+'Aparecem só os cabos '+PH[ph][1]+'s e os disjuntores ligados na '+ph+'. Toque no mesmo botão de novo para voltar ao quadro inteiro.';
 if(window.__mk)window.__mk(null);MI0();pick.value=pick.options[0].value;}
 document.querySelectorAll('.phbtn').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true')showAll();else showPhase(b.dataset.ph);}));
 function showAll(){sel=null;
@@ -407,8 +420,8 @@ $('allBtn').addEventListener('click',showAll);
 tb.addEventListener('click',e=>{const r=e.target.closest('tr');if(r){show(r.dataset.id);$('pn').scrollIntoView({behavior:'smooth',block:'start'});}});
 const M=[
 ['Quadro e montagem',[
-['1 un','Quadro metálico de sobrepor, 36 módulos DIN (3 fileiras de 12), com porta, trilhos DIN, barramento de neutro isolado e barramento de terra','33 módulos ocupados (bloco de até 5 módulos) e 3 livres; com a reserva 18 são 4 espaços de reserva. Barra N e barra PE com pelo menos 20 furos cada (se o quadro vier com menos, comprar barra extra)','*'],
-['1 un','Bloco de distribuição tripolar 125 A para trilho DIN','Borne de entrada para cabo de 25 mm²','B'],
+['1 un','Painel metálico de embutir, pré-montado, com placa de montagem, canaletas e barramento trifásico tipo espinha de peixe 100 A para disjuntores DIN, 24 posições, com porta, um trilho DIN em cima, barramento de neutro isolado e barramento de terra','21 posições ocupadas (com o IDR do som e o reserva 18) e 3 livres. Trilho de cima: geral, C32 e DPS (10 módulos). Quatro posições ficam com o dente cortado: o polo de neutro do IDR e os disjuntores 11, 12 e 13. Conferir o modelo na loja antes de comprar. Barra N e barra PE com pelo menos 20 furos cada (se o quadro vier com menos, comprar barra extra)','*'],
+['1 un','Tampa cega para posição livre do barramento','Posição livre em dente L1: ninguém liga carga na fase do som','B'],
 ['1 jogo','Canaletas para o quadro, abraçadeiras e etiquetas','Montagem em linha, cabos organizados nas canaletas','*'],
 ['1 jogo','Ilhós (terminais tubulares) para todas as pontas de cabo flexível','Bitolas de 2,5, 4 e 10 mm²','*'],
 ['1 jogo','Terminais de compressão para 25 mm² (4 un) e 16 mm² (2 un)','Entrada (fases e neutro de 25 mm²) e PE de 16 mm²','1'],
@@ -419,7 +432,8 @@ const M=[
 ['1 un','Disjuntor tripolar 80 A para o padrão de entrada','Modelo e curva conforme a norma da Equatorial','1'],
 ['a confirmar','Ramal de entrada e caixa de medição','Só se a Equatorial exigir troca para a categoria de 80 A. O aterramento usa a haste que já existe no padrão','1'],
 ['1 un','Conector para ligar o PE de 16 mm² ao aterramento do padrão','Na haste que já existe no padrão. Nenhuma haste nova neste projeto','1'],
-['4 un','DPS classe II, 275 V, In 20 kA','Um por fase e um no neutro (3F + N)','2']]],
+['1 un','Disjuntor tripolar DIN curva C 32 A, Steck, Icn mínimo 6 kA','Proteção do DPS (2A), colado ao lado dele no trilho de cima','2A'],
+['4 un','DPS Steck classe II, 275 V, In 20 kA','Um por fase e um no neutro (3F + N)','2']]],
 ['Disjuntores e diferencial',[
 ['1 un','Disjuntor tripolar DIN curva C 50 A','Alimentação do quadro grande (circuito 3)','3'],
 ['3 un','Disjuntor monopolar DIN curva C 25 A','Um para cada ar-condicionado (circuitos 4, 5 e 6)','4 5 6'],
@@ -429,13 +443,12 @@ const M=[
 ['4 un','Disjuntor monopolar DIN curva C 16 A','Som: sub e front (14 e 15) e ventiladores (19 e 20)','14 15 19 20'],
 ['1 un','Interruptor diferencial (IDR) bipolar 63 A, 30 mA, tipo A','Só para o som novo: mesa, baixo e guitarra (circuito 16)','16']]],
 ['Cabos',[
-['8 m','Cabo flexível 25 mm², 750 V, preto','Fases: 3 × 2 m do padrão até o geral, mais 2 m dentro do quadro (geral até o bloco)','1 B'],
+['8 m','Cabo flexível 25 mm², 750 V, preto','Fases: 3 × 2 m do padrão até o geral, mais 2 m dentro do quadro (geral até o cabeçote do barramento)','1 B'],
 ['2 m','Cabo flexível 25 mm², 750 V, azul','Neutro: do padrão até a barra N','1'],
 ['2 m','Cabo flexível 16 mm², 750 V, verde (ou verde-amarelo)','PE: do aterramento do padrão até a barra PE','1'],
 ['15 m','Cabo flexível 10 mm², 750 V, verde (ou verde-amarelo)','Equipotencialização: da barra PE até o aterramento do quadro grande. As fases e o neutro de 10 mm² já estão no local','3'],
-['1 m','Cabo flexível 10 mm², 750 V, preto','Dentro do quadro: do bloco (L1) até o IDR do som','16'],
 ['1 m','Cabo flexível 10 mm², 750 V, azul','Dentro do quadro: da barra N até o IDR do som','16'],
-['52 m','Cabo flexível 4 mm², 750 V, preto','Fase dos ar-condicionados (10 + 15 + 18 m + 15 %) e ligação do DPS','2 4 5 6'],
+['52 m','Cabo flexível 4 mm², 750 V, preto','Fase dos ar-condicionados (10 + 15 + 18 m + 15 %) e ligações do C32 e do DPS','2A 2 4 5 6'],
 ['52 m','Cabo flexível 4 mm², 750 V, azul','Neutro dos ar-condicionados e ligação do DPS','2 4 5 6'],
 ['52 m','Cabo flexível 4 mm², 750 V, verde (ou verde-amarelo)','Terra dos ar-condicionados e ligação do DPS à barra PE','2 4 5 6'],
 ['11 m','Cabo flexível 2,5 mm², 750 V, vermelho','Fase do som novo: mesa, baixo e guitarra (3 × 3 m + 15 %)','11 12 13'],
@@ -450,14 +463,14 @@ const M=[
 ['50 m','Eletroduto corrugado de 32 mm, um para cada ar-condicionado','10 + 15 + 18 m, + 15 % de sobra. Os três não podem encostar um no outro','4 5 6'],
 ['1 jogo','Etiquetas: "L1 – SOM, NÃO LIGAR OUTRAS CARGAS" e nome de cada circuito','','11 12 13 14 15']]]];
 const ml=$('matList');const MI=[];const dlg=$('matDlg'),pop=$('itemDlg');let curId=null,filt={t:"all"},selM=null;
-const circ=ids=>ids.length?(ids.length>1?'Circuitos ':'Circuito ')+ids.map(i=>i==='B'?'bloco':i).join(', '):'Quadro inteiro';
+const circ=ids=>ids.length?(ids.length>1?'Circuitos ':'Circuito ')+ids.map(i=>i==='B'?'barramento':i).join(', '):'Quadro inteiro';
 M.forEach(([cat,its],ci)=>{const h=document.createElement('li');h.className='cat';h.dataset.cat=ci;h.textContent=cat;ml.appendChild(h);
 its.forEach(([q,d,sm,c])=>{const li=document.createElement('li');li.tabIndex=0;li.setAttribute('role','button');
 const ids=c==='*'?[]:c.split(' ');li.innerHTML='<span class="q"></span><span class="dw"><span class="tag">Item selecionado no painel</span><span class="d"></span></span><span class="g" aria-hidden="true">›</span>';
 li.querySelector('.q').textContent=q;li.querySelector('.d').textContent=d;ml.appendChild(li);MI.push({li,q,d,sm,ids,all:c==='*',ci});});});
 $('matCount').textContent=MI.length+' itens';
 const tiles=$('mTiles');M.forEach(([cat],ci)=>{const b=document.createElement('button');b.type='button';b.className='mtile';const n=MI.filter(m=>m.ci===ci).length;b.innerHTML='<b></b><small></small>';b.querySelector('b').textContent=cat;b.querySelector('small').textContent=n+(n>1?' itens':' item');b.onclick=()=>openMat({t:'cat',v:ci});tiles.appendChild(b);});
-function chips(){const box=$('matChips');box.innerHTML='';const list=[[{t:'all'},'Todos']];if(curId)list.push([{t:'circ',v:curId},'Circuito '+(curId==='B'?'bloco':curId)]);M.forEach(([cat],ci)=>list.push([{t:'cat',v:ci},cat]));
+function chips(){const box=$('matChips');box.innerHTML='';const list=[[{t:'all'},'Todos']];if(curId)list.push([{t:'circ',v:curId},'Circuito '+(curId==='B'?'barramento':curId)]);M.forEach(([cat],ci)=>list.push([{t:'cat',v:ci},cat]));
 list.forEach(([f,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',String(f.t===filt.t&&f.v===filt.v));b.onclick=()=>{filt=f;apply();};box.appendChild(b);});}
 function apply(){MI.forEach(m=>{m.li.hidden=filt.t==='cat'?m.ci!==filt.v:filt.t==='circ'?!m.ids.includes(filt.v):false;});
 ml.querySelectorAll('.cat').forEach(h=>{const ci=+h.dataset.cat;h.hidden=!MI.some(m=>m.ci===ci&&!m.li.hidden);});chips();}

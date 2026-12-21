@@ -62,10 +62,17 @@ code{font-family:var(--mono);font-size:.92em}
 <div class="scroll"><table><thead><tr><th>Cenário</th><th class="n">L1 (A)</th><th class="n">L2 (A)</th><th class="n">L3 (A)</th><th>Pior fase / 80 A</th></tr></thead><tbody>
 <tr><td>Medição de 13/12 (sem os ar-condicionados novos)</td><td class="n">38,0</td><td class="n">34,3</td><td class="n">27,0</td><td>48 %</td></tr>
 <tr><td>A: 2 ar na L2 e 1 na L3 (distribuição anterior)</td><td class="n">38,0</td><td class="n">70,3</td><td class="n">45,0</td><td>88 %</td></tr>
-<tr><td><b>B: 1 ar na L2 e 2 na L3 (projeto atual, reequilibrado)</b></td><td class="n">38,0</td><td class="n">52,3</td><td class="n">63,0</td><td>79 %</td></tr>
+<tr><td>B: 1 ar na L2 e 2 na L3 (sem girar o quadro grande)</td><td class="n">38,0</td><td class="n">52,3</td><td class="n">63,0</td><td>79 %</td></tr>
 </tbody></table></div>
 <p>O som em volume de culto pode somar de 12 a 19 A na L1, estimativa feita a partir das cargas listadas nos circuitos 11 a 15. Com isso a L1 chega a 50 a 57 A, abaixo da pior fase dos cenários A e B. Falta ainda medir o portão, a iluminação e as tomadas gerais com tudo ligado, então o geral de 80 A precisa de folga para esse crescimento.</p>
-<p><b>Equilíbrio adotado:</b> o ar-condicionado 2 (circuito 5) passou da L2 para a L3. A diferença entre L2 e L3 cai de cerca de 25 A (70,3 e 45,0 A) para cerca de 11 A (52,3 e 63,0 A), e a pior fase vai de 88 % para 79 % do geral. Com o som em culto, a L1 fica entre 50 e 57 A, perto das outras duas.</p>
+<p><b>Equilíbrio adotado:</b> os ar-condicionados 1 e 2 ficam na L2 e o 3 na L3, e a ligação do quadro grande é girada no C50: a fase dele que hoje mede 33,6 A vai na L1, a de 20,4 A na L2 e a de 35,0 A na L3. Girar as três fases mantém a sequência, então um motor trifásico do quadro grande não inverte o sentido.</p>
+<p><b>Quadro grande reequilibrado:</b> o quadro grande mede 34,96 / 33,60 / 20,43 A (89 A no total). Considera-se que algumas cargas dele passam das duas fases mais cheias para a mais leve, sem equilíbrio perfeito: 32,0 / 31,0 / 26,0 A, com a fase mais cheia continuando maior.</p>
+<div class="scroll"><table><thead><tr><th>Fase</th><th>Quadro grande (A)</th><th>Palco (A)</th><th>Cargas novas (A)</th><th class="n">Total (A)</th><th>Uso do geral 80 A</th></tr></thead><tbody>
+<tr><td>L1 (som)</td><td class="n">31,0</td><td class="n">3,1</td><td>som em culto 12 a 19</td><td class="n">46,1 a 53,1</td><td>58 a 66 %</td></tr>
+<tr><td>L2</td><td class="n">26,0</td><td class="n">0,7</td><td>ar-condicionados 1 e 2: 36</td><td class="n">62,7</td><td>78 %</td></tr>
+<tr><td>L3</td><td class="n">32,0</td><td class="n">6,6</td><td>ar-condicionado 3: 18</td><td class="n">56,6</td><td>71 %</td></tr>
+</tbody></table></div>
+<p>A diferença entre L2 e L3 fica em 6,1 A, e a fase mais carregada (L2) usa 78 % do geral. As cargas antigas do palco (iluminação, portão, tomadas e ventiladores) mudam de disjuntor no quadro novo; como são pequenas (cerca de 10 A no total), o equilíbrio deve ser conferido medindo em um culto com tudo ligado.</p>
 <p><b>Recomendação:</b> medir de novo em um culto real, com todas as cargas ligadas, antes de fechar o projeto.</p>
 
 <h2>5. Disjuntor geral: por que 80 A</h2>
@@ -103,9 +110,23 @@ code{font-family:var(--mono);font-size:.92em}
 <li><b>Neutro:</b> para fases de até 25 mm² o neutro tem a mesma seção da fase (item 6.2.6, tabela do Guia Prysmian). Neutro de 25 mm², azul, do padrão direto para a barra N.</li>
 <li><b>Terra (PE):</b> a Tabela 58 pede, para fase até 16 mm², PE igual à fase; para fase de 16 a 35 mm², PE de 16 mm²; acima de 35 mm², metade da fase. Com fase de 25 mm², o PE mínimo é 16 mm², verde, do aterramento do padrão à barra PE.</li>
 <li><b>Esquema TN-S:</b> neutro e terra se ligam só no padrão. Depois dele ficam separados, e não pode haver jumper entre N e PE no QDG nem no quadro grande.</li>
-<li><b>DPS:</b> cabo de 4 mm² para a barra PE, o mais curto e reto possível. Conferir no catálogo do DPS a proteção de retaguarda máxima; se for menor que 80 A, o DPS precisa de disjuntor próprio (por exemplo, tetrapolar de 32 a 40 A) logo antes dele.</li>
+<li><b>DPS:</b> classe II Steck, 3F + N, ligado pelo disjuntor próprio <b>2A (C32 tripolar)</b>, colado nele no trilho de cima. Justificativa na seção 7.1. O terra do DPS sobe direto à barra PE, com cabo de 4 mm² curto e reto.</li>
 </ul>
 
+<h2>7.1 Disjuntor do DPS: C32 tripolar</h2>
+<p>O DPS fica ligado em derivação e não passa carga, mas no fim da vida útil o varistor pode entrar em curto. Por isso ele tem um disjuntor próprio, o <b>2A, C32 tripolar Steck</b>, entre o cabeçote do barramento e o DPS.</p>
+<div class="scroll"><table><thead><tr><th>Critério</th><th>Valor</th><th>C32 atende?</th></tr></thead><tbody>
+<tr><td>Cabo de ligação do DPS, 4 mm² em cobre (Tabela 36, I<sub>Z</sub> a 30 °C)</td><td class="n">32 A</td><td class="ok">Sim: I<sub>N</sub> = 32 A não passa do que o cabo suporta (5.3.4.1)</td></tr>
+<tr><td>Capacidade de interrupção</td><td class="n">Icn ≥ 6 kA</td><td class="ok">Mesmo valor adotado para o geral</td></tr>
+<tr><td>Polos</td><td class="n">3 (L1, L2 e L3)</td><td class="ok">Protege os três polos de fase. O polo N-PE do DPS vem direto da barra N</td></tr>
+<tr><td>Comprimento das ligações (6.3.5.2)</td><td class="n">curto, até cerca de 0,5 m no total</td><td class="ok">C32 e DPS lado a lado no trilho de cima, logo acima do cabeçote e embaixo da barra PE</td></tr>
+</tbody></table></div>
+<p><b>Por que 32 A e não 40 A:</b> o cabo de 4 mm² só suporta 32 A. Conferir no manual do DPS Steck comprado o disjuntor máximo de retaguarda; se for menor que 32 A, o disjuntor muda e o cabo continua o mesmo.</p>
+<h2>7.2 Quadro com barramento espinha de peixe</h2>
+<p>O quadro é um painel metálico <b>de embutir, pré-montado</b>: chega montado e testado, com placa de montagem e canaletas, e só é instalado na parede. Tamanho adotado: 600 × 400 × 200 mm (altura × largura × profundidade), padrão de mercado, a confirmar com o montador. A altura cabe o trilho de cima, o cabeçote e as 12 posições de cada lado (12 × 18 mm); a largura cabe as duas colunas de disjuntores, o barramento e as canaletas. Ele tem um barramento trifásico tipo espinha de peixe de 100 A para disjuntores DIN, com 24 posições (12 de cada lado), e um trilho DIN em cima para o geral C80, o C32 e o DPS. O barramento é maior que os 80 A do geral e dá espaço para o C32 sem apertar o quadro.</p>
+<p>Cada posição recebe a fase de um dente, na sequência L1, L2, L3. Os circuitos ficam na posição da sua fase: L1 só o som (14 e 15), L2 (4, 8, 9, 19 e 20), L3 (5, 6, 7, 10, 17 e o reserva 18) e o C50 do quadro grande em três posições seguidas.</p>
+<p><b>IDR do som no barramento:</b> o primeiro polo do IDR (16) pega a L1 do dente. O segundo polo é o neutro: a posição dele fica com o <b>dente cortado</b> e recebe o neutro da barra N por cabo, senão o neutro encostaria na L2. Os circuitos 11, 12 e 13 também ficam em posições com o dente cortado e recebem a L1 por cabo, da saída do IDR; se pegassem a L1 direto do barramento, ficariam sem a proteção do diferencial.</p>
+<p>Ocupa 21 das 24 posições e sobram 3; a livre em dente L1 leva tampa cega, para ninguém ligar carga na fase do som. Disjuntores, DPS e IDR são Steck; o modelo do quadro e a forma de cortar ou isolar os dentes devem ser conferidos com o fabricante.</p>
 <h2>8. Alimentador do quadro grande: C50 e cabo de 10 mm² existente</h2>
 <p><b>Proteção na origem.</b> O cabo de 10 mm² suporta cerca de 50 A (Tabela 36, 50 A a 30 °C; o método de instalação real precisa ser confirmado). O geral de 80 A não o protege, pois 80 A passa de 50 A. A regra I<sub>B</sub> ≤ I<sub>N</sub> ≤ I<sub>Z</sub> pede um dispositivo de no máximo 50 A no início desse cabo. Por isso o QDG novo fica ao lado do padrão e leva um C50 tripolar para esse alimentador. Isso também resolve a não conformidade NC-1 (dois cabos no mesmo terminal) e a NC-2 (alimentadores sem proteção contra sobrecarga) do levantamento.</p>
 <p>O quadro grande já tem geral C50 próprio, então os dois C50 ficam em série. A carga medida ali (35 / 34 / 20 A) cabe no C50, com folga de 15 A na fase mais carregada.</p>
@@ -156,7 +177,7 @@ code{font-family:var(--mono);font-size:.92em}
 <li>Medir a isolação do cabo de 10 mm² existente antes de reaproveitá-lo.</li>
 <li>Medir a impedância do laço de falta (Zs) no quadro grande depois de ligar o cabo de terra.</li>
 <li>Medir a resistência de aterramento do conjunto padrão mais malha.</li>
-<li>Conferir no catálogo do DPS a proteção de retaguarda máxima.</li>
+<li>Conferir no manual do DPS Steck o disjuntor máximo de retaguarda (previsto C32 tripolar, ver 7.1).</li>
 <li>Medir de novo as correntes em um culto real, com som, ar-condicionados e todas as cargas ligadas.</li>
 <li>Conferir na edição oficial da NBR 5410 os itens marcados “conferir na norma” e emitir ART do responsável técnico.</li>
 </ul>
