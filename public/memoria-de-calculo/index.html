@@ -43,7 +43,7 @@ code{font-family:var(--mono);font-size:.92em}
 <tr><td>Disjuntor geral do QDG</td><td>C80 tripolar</td><td>Pior fase estimada: 63 a 70 A. 63 A não deixa folga (5)</td></tr>
 <tr><td>Cabo padrão → QDG (2 m)</td><td>25 mm² fases e neutro, PE 16 mm²</td><td>16 mm² suporta só 68 A, menos que 80 A (5, 6, 7)</td></tr>
 <tr><td>Derivação para o quadro grande</td><td>C50 tripolar no QDG, cabo de 10 mm² existente</td><td>O cabo de 10 mm² suporta cerca de 50 A e precisa de proteção na origem (8)</td></tr>
-<tr><td>Terra do quadro grande</td><td>Cabo de 10 mm² novo, da barra PE até a malha da calçada</td><td>Mínimo normativo 8 mm², adotado 10 mm² (9)</td></tr>
+<tr><td>Terra do quadro grande</td><td>Cabo de 10 mm² novo, da barra PE até a malha da calçada</td><td>10 mm² é o mínimo que atende: é o terra (PE) do alimentador de 10 mm² e não existe cabo de 8 mm² (9)</td></tr>
 <tr><td>Solução geral</td><td>QDG novo ao lado do padrão, em vez de trocar 15 a 17 m de cabo</td><td>Reaproveita o cabo existente e protege cada alimentador (10)</td></tr>
 </tbody></table></div>
 
@@ -153,8 +153,9 @@ code{font-family:var(--mono);font-size:.92em}
 <h2>9. Equipotencialização e aterramento: cabo de 10 mm² até a malha da calçada</h2>
 <p><b>Por que ligar os dois aterramentos.</b> A igreja tem dois quadros, cada um com seu eletrodo (a haste do padrão e a malha de 5 hastes da calçada). Sem ligação entre eles, uma falta ou um surto pode criar diferença de potencial entre as massas dos dois quadros. A NBR 5410 pede que os eletrodos de uma mesma edificação formem um só sistema, interligados pela equipotencialização principal (BEP), conferir na norma. No projeto, a barra PE do QDG faz o papel de BEP e fica ligada à haste do padrão por cabo de 16 mm².</p>
 <p><b>Seção do cabo de 10 mm².</b> O condutor de equipotencialização principal tem seção mínima de metade da maior seção de PE da instalação, com piso de 6 mm² em cobre (item 6.4.4.1.1); o limite superior de 25 mm² em cobre é conferir na norma.</p>
+<p>A conta dá 8 mm², mas <b>8 mm² não é uma bitola comercial</b>: os cabos de cobre seguem a série 1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 mm², e a seção seguinte que atende é 10 mm². Além disso, o mesmo cabo é o terra (PE) do alimentador do quadro grande, cujas fases são de 10 mm²; pela Tabela 58, com fase até 16 mm² o PE tem a mesma seção da fase, ou seja, 10 mm². Por isso 10 mm² é a solução mais barata que atende à norma, e não uma escolha acima do necessário.</p>
 <div class="scroll"><table><thead><tr><th>Critério</th><th>Valor</th><th>10 mm² atende?</th></tr></thead><tbody>
-<tr><td>Metade da maior PE (16 mm²)</td><td>8 mm², comercial 10 mm²</td><td class="ok">Sim</td></tr>
+<tr><td>Metade da maior PE (16 mm²)</td><td>8 mm² calculado; não existe cabo de 8 mm², a bitola seguinte é 10 mm²</td><td class="ok">Sim</td></tr>
 <tr><td>Mínimo absoluto em cobre</td><td>6 mm²</td><td class="ok">Sim</td></tr>
 <tr><td>Condutor de aterramento com proteção mecânica e contra corrosão (em eletroduto)</td><td>2,5 mm²</td><td class="ok">Sim</td></tr>
 <tr><td>Condutor de aterramento sem proteção mecânica</td><td>16 mm² em cobre</td><td class="no">Não, nesse trecho usar 16 mm²</td></tr>
