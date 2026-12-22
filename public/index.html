@@ -271,7 +271,7 @@ td:first-child{font-weight:800;color:var(--claret)}
 <p class="matnote">O grupo <b>Oferta</b> já está garantido e não precisa ser comprado. Os outros grupos são o que a igreja providencia. Quantidades de cabo e eletroduto são estimadas: confirmar os percursos no local antes de comprar.</p>
 <button type="button" class="matopen" id="matOpen">Abrir lista de materiais <span id="matCount">38 itens</span></button>
 <div class="mtiles" id="mTiles"></div>
-<dialog class="sheet" id="matDlg" aria-labelledby="matTitle"><div class="shead"><div class="row"><h3 id="matTitle">Lista de materiais</h3><button type="button" class="prbtn" id="matPrint">Imprimir lista</button><button type="button" class="xbtn" id="matX" aria-label="Fechar">×</button></div><div class="chips" id="matChips"></div></div><ul class="mrows" id="matList"></ul></dialog>
+<dialog class="sheet" id="matDlg" aria-labelledby="matTitle"><div class="shead"><div class="row"><h3 id="matTitle">Lista de materiais</h3><button type="button" class="prbtn" id="matPrint">Baixar PDF</button><button type="button" class="xbtn" id="matX" aria-label="Fechar">×</button></div><div class="chips" id="matChips"></div></div><ul class="mrows" id="matList"></ul></dialog>
 <dialog class="pop" id="itemDlg" aria-labelledby="pD"><p class="pq" id="pQ"></p><h4 id="pD"></h4><p id="pN"></p><p class="pc" id="pC"></p><div class="acts"><button type="button" class="cl" id="pBack">Voltar à lista</button><button type="button" class="go" id="pGo">Ver no painel</button></div></dialog>
 </section>
 
@@ -501,11 +501,26 @@ function openItem(m){selM=m;$('pQ').textContent=m.q;$('pD').textContent=m.d;$('p
 $('pBack').onclick=()=>pop.close();
 $('pGo').onclick=()=>{pop.close();dlg.close();showItem(selM);};
 $('matX').onclick=()=>dlg.close();
-$('matPrint').onclick=()=>{let pa=$('printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa);}
-const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-pa.innerHTML='<h1>Lista de materiais · Quadro Geral Igreja Ágape</h1><p>projeto-igreja-qdg.web.app · impresso em '+new Date().toLocaleDateString('pt-BR')+'</p>'+M.map(([cat,its],ci)=>'<h2'+(ci===0?' class="of"':'')+'>'+(ci===0?'✓ '+esc(cat)+' (já providenciado)':esc(cat)+' · providenciar')+'</h2><table><tr><th>Qtd.</th><th>Material</th><th>Observação</th><th>Circuito</th></tr>'+its.map(([q,d,sm,c])=>'<tr'+(ci===0?' class="of"':'')+'><td class="q">'+(ci===0?'<s>'+esc(q)+'</s><b class="ok">✓ OFERTA</b>':esc(q))+'</td><td>'+esc(d)+'</td><td>'+esc(sm||'')+'</td><td class="c">'+esc(c==='*'?'Quadro inteiro':c.split(' ').map(i=>i==='B'?'barramento':i).join(', '))+'</td></tr>').join('')+'</table>').join('');
-dlg.close();document.body.classList.add('printing');setTimeout(()=>{window.print();},50);};
-window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+const loadJs=u=>new Promise((ok,er)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=er;document.head.appendChild(e);});
+$('matPrint').onclick=async()=>{const b=$('matPrint');const t0=b.textContent;b.textContent='Gerando…';b.disabled=true;
+try{if(!window.jspdf)await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+if(!(window.jspdf&&window.jspdf.jsPDF.API.autoTable))await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+const cl=x=>String(x||'').replace(/²/g,'2').replace(/³/g,'3').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/≈/g,'~').replace(/[✓›]/g,'').replace(/[^\x00-\xFF–—‘’“”•…]/g,'');
+const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});let y=14;
+doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('Lista de materiais · Quadro Geral Igreja Ágape',12,y);y+=5;
+doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90);doc.text('projeto-igreja-qdg.web.app · gerado em '+new Date().toLocaleDateString('pt-BR')+' · em verde e riscado: oferta, já providenciado',12,y);doc.setTextColor(0);y+=4;
+M.forEach(([cat,its],ci)=>{const of=ci===0;if(y>265){doc.addPage();y=14;}
+doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(of?27:31,of?107:78,of?46:121);doc.text(cl(of?cat+' (já providenciado)':cat+' · providenciar'),12,y+5);doc.setTextColor(0);
+doc.autoTable({startY:y+7,margin:{left:12,right:12},head:[['Qtd.','Material','Observação','Circuito']],
+body:its.map(([q,d,sm,c])=>[cl(q)+(of?'\nOFERTA':''),cl(d),cl(sm),cl(c==='*'?'Quadro inteiro':c.split(' ').map(i=>i==='B'?'barramento':i).join(', '))]),
+styles:{fontSize:7.8,cellPadding:1.6,valign:'top',lineColor:[200,200,200],lineWidth:.1},headStyles:{fillColor:of?[27,107,46]:[31,78,121],textColor:255},
+columnStyles:{0:{cellWidth:20,fontStyle:'bold'},1:{cellWidth:62},3:{cellWidth:26}},
+didParseCell:h=>{if(of&&h.section==='body'){h.cell.styles.fillColor=[217,242,223];h.cell.styles.textColor=[40,70,50];}},
+didDrawCell:h=>{if(of&&h.section==='body'&&h.column.index===0){const q=h.cell.text[0]||'',w=doc.getTextWidth(q),x=h.cell.x+h.cell.padding('left'),yy=h.cell.y+h.cell.padding('top')+1.6;doc.setDrawColor(27,107,46);doc.setLineWidth(.45);doc.line(x,yy,x+w,yy);}}});
+y=doc.lastAutoTable.finalY+3;});
+doc.save('Lista de materiais - Quadro Geral Igreja Agape.pdf');}
+catch(e){alert('Não foi possível gerar o PDF. Verifique a internet e tente de novo.');}
+finally{b.textContent=t0;b.disabled=false;}};
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});pop.addEventListener('click',e=>{if(e.target===pop)pop.close();});
 $('matOpen').onclick=()=>openMat();
 $('hdrMat').addEventListener('click',e=>{e.preventDefault();openMat();});
