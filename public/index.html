@@ -268,7 +268,7 @@ td:first-child{font-weight:800;color:var(--claret)}
 
 <section id="materiais">
 <h2>Lista de materiais</h2>
-<p class="matnote">Quantidades de cabo e eletroduto são estimadas: confirmar os percursos no local antes de comprar.</p>
+<p class="matnote">O grupo <b>Oferta</b> já está garantido e não precisa ser comprado. Os outros grupos são o que a igreja providencia. Quantidades de cabo e eletroduto são estimadas: confirmar os percursos no local antes de comprar.</p>
 <button type="button" class="matopen" id="matOpen">Abrir lista de materiais <span id="matCount">38 itens</span></button>
 <div class="mtiles" id="mTiles"></div>
 <dialog class="sheet" id="matDlg" aria-labelledby="matTitle"><div class="shead"><div class="row"><h3 id="matTitle">Lista de materiais</h3><button type="button" class="prbtn" id="matPrint">Imprimir lista</button><button type="button" class="xbtn" id="matX" aria-label="Fechar">×</button></div><div class="chips" id="matChips"></div></div><ul class="mrows" id="matList"></ul></dialog>
@@ -433,33 +433,36 @@ if(window.__mk)window.__mk(null);MI0();phReset();const b=$('allBtn');b.setAttrib
 $('allBtn').addEventListener('click',showAll);
 tb.addEventListener('click',e=>{const r=e.target.closest('tr');if(r){show(r.dataset.id);$('pn').scrollIntoView({behavior:'smooth',block:'start'});}});
 const M=[
+['Oferta · não precisa comprar',[
+['1 un','Painel metálico de embutir, pré-montado, para 48 disjuntores, com barramento trifásico tipo espinha de peixe','Oferta. É o quadro do projeto (barramento espinha de peixe, trilho de cima, barras N e PE). Tem mais espaço que as 24 posições usadas','* B'],
+['2 un','Disjuntor tripolar 80 A','Oferta. Um é o geral do quadro (circuito 1) e o outro vai no padrão de entrada (modelo e curva conforme a Equatorial)','1'],
+['1 un','Disjuntor tripolar DIN curva C 32 A','Oferta. Proteção do DPS (2A), colado ao lado dele no trilho de cima','2A'],
+['4 un','DPS classe II, 275 V, In 20 kA','Oferta. Um por fase e um no neutro (3F + N). A oferta tem 8: as outras 4 vão para o outro painel','2'],
+['1 un','Interruptor diferencial (IDR) 63 A, 30 mA','Oferta. IDR do som novo: mesa, baixo e guitarra (circuito 16). No projeto fica como bipolar','16'],
+['3 un','Disjuntor monopolar DIN curva C 25 A','Oferta. Um para cada ar-condicionado: Split 1, 2 e 3 (circuitos 4, 5 e 6)','4 5 6'],
+['20 m','Cabo flexível 10 mm², 750 V, verde','Oferta. Equipotencialização e terra do quadro grande: usa cerca de 15 m, sobram 5 m','3'],
+['4 m','Eletroduto corrugado de 32 mm, Split 1','Oferta (dos 15 m ofertados). Só na parede, do quadro subindo até a caixa de passagem externa','4'],
+['4 m','Eletroduto corrugado de 32 mm, Split 2','Oferta (dos 15 m ofertados). Só na parede, do quadro subindo até a caixa de passagem externa','5'],
+['4 m','Eletroduto corrugado de 32 mm, Split 3','Oferta (dos 15 m ofertados). Só na parede até a caixa de passagem externa. Sobram 3 m','6']]],
 ['Quadro e montagem',[
-['1 un','Painel metálico de embutir, pré-montado, com placa de montagem, canaletas e barramento trifásico tipo espinha de peixe 100 A para disjuntores DIN, 24 posições, com porta, um trilho DIN em cima, barramento de neutro isolado e barramento de terra','22 posições ocupadas (com o IDR do som e os reservas 18 e 21) e 2 livres. Trilho de cima: geral, C32 e DPS (10 módulos). Quatro posições ficam com o dente cortado: o polo de neutro do IDR e os disjuntores 11, 12 e 13. Conferir o modelo na loja antes de comprar. Barra N e barra PE com pelo menos 20 furos cada (se o quadro vier com menos, comprar barra extra)','*'],
 ['1 jogo','Canaletas para o quadro, abraçadeiras e etiquetas','Montagem em linha, cabos organizados nas canaletas','*'],
 ['1 jogo','Ilhós (terminais tubulares) para todas as pontas de cabo flexível','Bitolas de 2,5, 4 e 10 mm²','*'],
 ['1 jogo','Terminais de compressão para 25 mm² (4 un) e 16 mm² (2 un)','Entrada (fases e neutro de 25 mm²) e PE de 16 mm²','1'],
 ['1 rolo','Fita isolante colorida ou anilhas para identificar as fases','L1, L2 e L3 nas pontas dos cabos pretos de 25 mm²','1 B'],
 ['1 un','Diagrama unifilar plastificado na porta do quadro','','*']]],
 ['Entrada e geral',[
-['1 un','Disjuntor tripolar DIN curva C 80 A, Icn mínimo 6 kA, bornes para 25 mm²','Geral do quadro (circuito 1)','1'],
-['1 un','Disjuntor tripolar 80 A para o padrão de entrada','Modelo e curva conforme a norma da Equatorial','1'],
 ['a confirmar','Ramal de entrada e caixa de medição','Só se a Equatorial exigir troca para a categoria de 80 A. O aterramento usa a haste que já existe no padrão','1'],
-['1 un','Conector para ligar o PE de 16 mm² ao aterramento do padrão','Na haste que já existe no padrão. Nenhuma haste nova neste projeto','1'],
-['1 un','Disjuntor tripolar DIN curva C 32 A, Steck, Icn mínimo 6 kA','Proteção do DPS (2A), colado ao lado dele no trilho de cima','2A'],
-['4 un','DPS Steck classe II, 275 V, In 20 kA','Um por fase e um no neutro (3F + N)','2']]],
+['1 un','Conector para ligar o PE de 16 mm² ao aterramento do padrão','Na haste que já existe no padrão. Nenhuma haste nova neste projeto','1']]],
 ['Disjuntores e diferencial',[
 ['1 un','Disjuntor tripolar DIN curva C 50 A','Alimentação do quadro grande (circuito 3)','3'],
-['3 un','Disjuntor monopolar DIN curva C 25 A','Um para cada ar-condicionado: Split 1, 2 e 3 (circuitos 4, 5 e 6)','4 5 6'],
 ['7 un','Disjuntor monopolar DIN curva C 20 A','Portão (7), som novo: mesa, baixo e guitarra (11, 12 e 13), tomadas gerais (17) e reservas (18 e 21)','7 11 12 13 17 18 21'],
 ['1 un','Trava de alavanca para disjuntor monopolar DIN','Segura o disjuntor do portão ligado. Com etiqueta "PORTÃO – NÃO DESLIGAR"','7'],
 ['3 un','Disjuntor monopolar DIN curva C 10 A','Iluminação (circuitos 8, 9 e 10)','8 9 10'],
-['4 un','Disjuntor monopolar DIN curva C 16 A','Som: sub e front (14 e 15) e ventiladores (19 e 20)','14 15 19 20'],
-['1 un','Interruptor diferencial (IDR) bipolar 63 A, 30 mA, tipo A','Só para o som novo: mesa, baixo e guitarra (circuito 16)','16']]],
+['4 un','Disjuntor monopolar DIN curva C 16 A','Som: sub e front (14 e 15) e ventiladores (19 e 20)','14 15 19 20']]],
 ['Cabos',[
 ['8 m','Cabo flexível 25 mm², 750 V, preto','Fases: 3 × 2 m do padrão até o geral, mais 2 m dentro do quadro (geral até o cabeçote do barramento)','1 B'],
 ['2 m','Cabo flexível 25 mm², 750 V, azul','Neutro: do padrão até a barra N','1'],
 ['2 m','Cabo flexível 16 mm², 750 V, verde (ou verde-amarelo)','PE: do aterramento do padrão até a barra PE','1'],
-['15 m','Cabo flexível 10 mm², 750 V, verde (ou verde-amarelo)','Equipotencialização: da barra PE até o aterramento do quadro grande. As fases e o neutro de 10 mm² já estão no local','3'],
 ['1 m','Cabo flexível 10 mm², 750 V, azul','Dentro do quadro: da barra N até o IDR do som','16'],
 ['10 m','Cabo PP 3 vias × 4 mm², 750 V (fase, neutro e terra)','Split 1: 8 m até a condensadora, mais sobra para as ligações','4'],
 ['18 m','Cabo PP 3 vias × 4 mm², 750 V (fase, neutro e terra)','Split 2: 15 m até a condensadora, mais sobra para as ligações','5'],
@@ -476,9 +479,6 @@ const M=[
 ['12 m','Eletroduto corrugado de 25 mm (3/4"), embutido','Um para cada tomada do som novo: 3 × 3 m + sobra','11 12 13'],
 ['3 un','Caixa 4×2 de embutir','Uma para cada tomada dupla do som','11 12 13'],
 ['3 un','Conjunto 4×2 com 2 tomadas 2P+T 20 A (padrão NBR 14136), com placa','Tomadas duplas embutidas: mesa, baixo e guitarra, identificadas como SOM','11 12 13'],
-['4 m','Eletroduto corrugado de 32 mm, embutido, Split 1','Só na parede, do quadro subindo até a caixa de passagem externa no alto. Um cabo PP por eletroduto','4'],
-['4 m','Eletroduto corrugado de 32 mm, embutido, Split 2','Só na parede, do quadro subindo até a caixa de passagem externa no alto. Um cabo PP por eletroduto','5'],
-['4 m','Eletroduto corrugado de 32 mm, embutido, Split 3','Só na parede, do quadro subindo até a caixa de passagem externa no alto. Um cabo PP por eletroduto','6'],
 ['1 un','Caixa de passagem de PVC de sobrepor para uso externo (com vedação, IP65 ou melhor)','No alto da parede, recebe os 3 eletrodutos que vêm de dentro da parede e libera os 3 cabos PP para seguirem expostos até os ar-condicionados no telhado','4 5 6'],
 ['3 un','Prensa-cabo de PVC para o cabo PP 3 × 4 mm² (conferir o diâmetro do cabo, cerca de 11 a 13 mm)','Na caixa de passagem externa: saída vedada de cada cabo PP','4 5 6'],
 ['3 un','Conector (bucha e arruela) para eletroduto de 32 mm','Entrada de cada eletroduto na caixa de passagem externa','4 5 6'],
@@ -515,7 +515,7 @@ $('matOpen').onclick=()=>openMat();
 $('hdrMat').addEventListener('click',e=>{e.preventDefault();openMat();});
 $('iMatBtn').onclick=()=>openMat(curId?{t:'circ',v:curId}:{t:'all'});
 function markMat(id){curId=id||null;const out=[];MI.forEach(m=>{const on=!!id&&m.ids.includes(id);m.li.classList.toggle('hit',on);if(on)out.push(m);});
-const u=$('iMat');u.innerHTML='';(out.length?out:[{q:'',d:'Nenhum item específico'}]).forEach(m=>{const li=document.createElement('li');li.textContent=(m.q?qtyFor(m,id)+' · ':'')+m.d;u.appendChild(li);});$('iMatBtn').hidden=!out.length;}
+const u=$('iMat');u.innerHTML='';(out.length?out:[{q:'',d:'Nenhum item específico'}]).forEach(m=>{const li=document.createElement('li');li.textContent=(m.q?qtyFor(m,id)+' · ':'')+m.d+(m.ci===0?' · OFERTA, não precisa comprar':'');u.appendChild(li);});$('iMatBtn').hidden=!out.length;}
 function showItem(m){if(m.all||!m.ids.length){showAll();}else if(m.ids.length===1){show(m.ids[0]);}else{
 show(m.ids[0]);document.querySelectorAll('#wires [data-d],#tails > [data-d],#devs > [data-d]').forEach(e=>{const ids=e.getAttribute('data-d').split(' ');e.classList.toggle('dim',!ids.some(i=>m.ids.includes(i)));});
 document.querySelectorAll('#devs .body').forEach(r=>{const on=m.ids.includes(r.parentNode.getAttribute('data-d'));r.setAttribute('stroke',on?'#1F4E79':'#9A9A9A');r.setAttribute('stroke-width',on?'2.5':'1');});
