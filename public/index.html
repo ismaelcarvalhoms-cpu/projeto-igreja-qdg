@@ -287,14 +287,14 @@ footer{margin-top:32px;font-size:13px;color:var(--soft)}
 <li class="som"><b>L1 é só do som</b>Mesa, cubos, sub e front ficam na L1, junto com uma fase do quadro grande. Nenhuma outra carga nova entra nessa fase.</li>
 <li><b>Neutro e terra separados</b>Barra N isolada da caixa, barra PE ligada à caixa. Neutro e terra só se unem no padrão, nunca no quadro.</li>
 <li><b>Barramento espinha de peixe</b>Cada circuito recebe a fase pelo dente do barramento, sem cabo. Nada de dois cabos no mesmo borne de disjuntor.</li>
-<li><b>Terminais e aperto</b>Ilhós em todas as pontas de cabo flexível, terminal de compressão no 25 mm² e no PE de 16 mm², aperto com o torque indicado pelo fabricante.</li>
+<li><b>Aperto</b>Apertar os bornes com o torque indicado pelo fabricante. O PE de 16 mm² liga direto no cabo de aterramento do padrão, por conector.</li>
 <li><b>Quadro grande interligado</b>PE de 10 mm² até o barramento de terra do quadro grande, junto com a malha. Retirar qualquer jumper entre neutro e terra lá.</li>
 <li><b>Som novo (mesa, baixo e guitarra)</b>Circuitos 11, 12 e 13 em stand-by: o IDR e os três disjuntores C20 já ficam montados no quadro, prontos, mas a instalação até as tomadas (eletroduto, cabos e tomadas) fica para depois. Quando for feita: um eletroduto corrugado de 25 mm para cada circuito até uma tomada dupla 2P+T 20 A, fase vermelha, neutro saindo do IDR e terra próprio da barra PE.</li>
 <li><b>Só um diferencial</b>O IDR bipolar 63 A tipo A protege só a mesa, o baixo e a guitarra (11, 12 e 13). O neutro desses três sai do IDR, nunca da barra N. Os outros circuitos usam disjuntor comum, com neutro direto da barra N.</li>
 <li><b>Sem DR, terra é obrigatório</b>Nos circuitos sem DR, a proteção contra choque depende do terra. Todo equipamento metálico (condensadoras, motor e porta do portão, carcaças) ligado ao PE. Medir a continuidade do terra em cada ponto.</li>
 <li><b>Cores dos cabos</b>Fase preta, neutro azul, terra verde (ou verde-amarelo). Exceção: a fase do som novo (11, 12 e 13) é vermelha. Nas fases de 25 mm², identificar L1, L2 e L3 com fita ou anilha.</li>
 <li><b>Ar-condicionados</b>Disjuntor C25, conforme o manual do Agratto (corrente máxima 18 A, disjuntor 25 A). Cabo PP 3 × 4 mm² (fase, neutro e terra). Sobe 4 m em eletroduto corrugado de 32 mm embutido na parede, um por ar, até uma caixa de passagem de PVC para uso externo no alto; de lá cada cabo sai por um prensa-cabo e segue exposto até a condensadora no telhado. Split 1 a 8 m, Split 2 a 15 m e Split 3 a 17 m do quadro.</li>
-<li><b>Portão</b>Disjuntor C20 com trava de alavanca e etiqueta "PORTÃO – NÃO DESLIGAR". A trava não impede o desarme por curto.</li>
+<li><b>Portão</b>Disjuntor C20 próprio, sem DR. A carcaça do motor e a porta metálica ligadas ao terra.</li>
 <li><b>Antes de energizar</b>Continuidade do terra, isolação, conferir que N e PE não se tocam depois do padrão. Ligar por etapas e medir a corrente por fase.</li>
 </ul>
 <footer>Projeto preliminar para orientar a execução. Confirmar bitolas existentes, comprimentos e correntes no local antes da compra do material.</footer>
@@ -338,7 +338,7 @@ const I={
 '4':{name:'Ar-condicionado Split 1',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L2',cab:'PP 3 × 4 mm²',prot:'C25',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Cabo PP 3 vias × 4 mm² (fase, neutro e terra) até a condensadora, 8 m de distância (comprar 10 m). Sobe 4 m em eletroduto corrugado de 32 mm embutido na parede até a caixa de passagem externa no alto; de lá o cabo PP segue exposto até a condensadora',nt:'Neutro e terra vão no mesmo cabo PP: neutro na barra N e terra na barra PE. Se o cabo não tiver a via verde-amarela, marcar a via do terra com fita verde nas duas pontas.',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V monofásico. Manual: corrente máxima 18 A e disjuntor de 25 A. Cabo PP 3 × 4 mm², um por eletroduto e exposto no trecho de cima: Iz de cerca de 30 A, então 18 ≤ 25 ≤ 30 A. Distância até o quadro: 8 m. Queda de tensão de cerca de 0,7 %. Sem DR: a proteção contra choque depende do terra bem ligado na condensadora (confirmar continuidade do PE antes de ligar).'},
 '5':{name:'Ar-condicionado Split 2',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L2',cab:'PP 3 × 4 mm²',prot:'C25',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Cabo PP 3 vias × 4 mm² (fase, neutro e terra) até a condensadora, 15 m de distância (comprar 18 m). Sobe 4 m em eletroduto corrugado de 32 mm embutido na parede até a caixa de passagem externa no alto; de lá o cabo PP segue exposto até a condensadora',nt:'Neutro e terra vão no mesmo cabo PP: neutro na barra N e terra na barra PE. Se o cabo não tiver a via verde-amarela, marcar a via do terra com fita verde nas duas pontas.',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V monofásico. Manual: corrente máxima 18 A e disjuntor de 25 A. Cabo PP 3 × 4 mm², um por eletroduto e exposto no trecho de cima: Iz de cerca de 30 A, então 18 ≤ 25 ≤ 30 A. Distância até o quadro: 15 m. Queda de tensão de cerca de 1,3 %. Sem DR: a proteção contra choque depende do terra bem ligado na condensadora (confirmar continuidade do PE antes de ligar).'},
 '6':{name:'Ar-condicionado Split 3',dev:'Disjuntor monopolar DIN curva C 25 A, 220 V (sem DR)',ph:'L3',cab:'PP 3 × 4 mm²',prot:'C25',in:'Fase L3, direto do dente do barramento espinha de peixe',out:'Cabo PP 3 vias × 4 mm² (fase, neutro e terra) até a condensadora, 17 m de distância (comprar 20 m). Sobe 4 m em eletroduto corrugado de 32 mm embutido na parede até a caixa de passagem externa no alto; de lá o cabo PP segue exposto até a condensadora',nt:'Neutro e terra vão no mesmo cabo PP: neutro na barra N e terra na barra PE. Se o cabo não tiver a via verde-amarela, marcar a via do terra com fita verde nas duas pontas.',obs:'Split Agratto LCST30F-02i, 30.000 BTU inverter, 220 V monofásico. Manual: corrente máxima 18 A e disjuntor de 25 A. Cabo PP 3 × 4 mm², um por eletroduto e exposto no trecho de cima: Iz de cerca de 30 A, então 18 ≤ 25 ≤ 30 A. Distância até o quadro: 17 m. Queda de tensão de cerca de 1,5 %. Sem DR: a proteção contra choque depende do terra bem ligado na condensadora (confirmar continuidade do PE antes de ligar).'},
-'7':{name:'Portão de rolo',dev:'Disjuntor monopolar DIN curva C 20 A (sem DR), com trava de alavanca',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3, direto do dente do barramento espinha de peixe',out:'Fase · 2,5 mm² (preto) até o motor do portão',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Trava que segura a alavanca na posição ligada e etiqueta "PORTÃO – NÃO DESLIGAR". Sem DR: a carcaça do motor e a porta metálica precisam estar ligadas ao terra. Conferir o destravamento manual do portão.'},
+'7':{name:'Portão de rolo',dev:'Disjuntor monopolar DIN curva C 20 A (sem DR)',ph:'L3',cab:'2,5 mm²',prot:'C20',in:'Fase L3, direto do dente do barramento espinha de peixe',out:'Fase · 2,5 mm² (preto) até o motor do portão',nt:'Neutro 2,5 mm² (azul) direto da barra N e terra 2,5 mm² (verde) da barra PE',obs:'Sem DR: a carcaça do motor e a porta metálica precisam estar ligadas ao terra. Conferir o destravamento manual do portão.'},
 '8':{name:'Iluminação cênica do palco',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L2',cab:'1,5 mm²',prot:'C10',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Fase · 1,5 mm² até as tomadas dos refletores',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Fica fora da L1 para não levar ruído das fontes de LED para o som.'},
 '9':{name:'Iluminação do teto do palco',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L2',cab:'1,5 mm²',prot:'C10',in:'Fase L2, direto do dente do barramento espinha de peixe',out:'Fase · 1,5 mm²',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Antigo B20 da iluminação do teto do palco.'},
 '10':{name:'Iluminação do teto da metade da igreja',dev:'Disjuntor monopolar DIN curva C 10 A',ph:'L3',cab:'1,5 mm²',prot:'C10',in:'Fase L3, direto do dente do barramento espinha de peixe',out:'Fase · 1,5 mm²',nt:'Neutro e terra 1,5 mm² direto das barras N e PE',obs:'Antigo C20 da iluminação da metade da igreja.'},
@@ -439,22 +439,15 @@ const M=[
 ['1 un','Disjuntor tripolar DIN curva C 32 A','Oferta. Proteção do DPS (2A), colado ao lado dele no trilho de cima','2A'],
 ['4 un','DPS classe II, 275 V, In 20 kA','Oferta. Um por fase e um no neutro (3F + N). A oferta tem 8: as outras 4 vão para o outro painel','2'],
 ['1 un','Interruptor diferencial (IDR) 63 A, 30 mA','Oferta. IDR do som novo: mesa, baixo e guitarra (circuito 16). No projeto fica como bipolar','16'],
-['3 un','Disjuntor monopolar DIN curva C 25 A','Oferta. Um para cada ar-condicionado: Split 1, 2 e 3 (circuitos 4, 5 e 6)','4 5 6']]],
+['3 un','Disjuntor monopolar DIN curva C 25 A','Oferta. Um para cada ar-condicionado: Split 1, 2 e 3 (circuitos 4, 5 e 6)','4 5 6'],
+['1 un','Disjuntor tripolar DIN curva C 50 A','Oferta. Alimentação do quadro grande (circuito 3)','3'],
+['7 un','Disjuntor monopolar DIN curva C 20 A','Oferta. Portão (7), som novo: mesa, baixo e guitarra (11, 12 e 13), tomadas gerais (17) e reservas (18 e 21)','7 11 12 13 17 18 21'],
+['4 un','Disjuntor monopolar DIN curva C 16 A','Oferta. Som: sub e front (14 e 15) e ventiladores (19 e 20)','14 15 19 20'],
+['3 un','Disjuntor monopolar DIN curva C 10 A','Oferta. Iluminação (circuitos 8, 9 e 10)','8 9 10']]],
 ['Quadro e montagem',[
-['1 jogo','Canaletas para o quadro, abraçadeiras e etiquetas','Montagem em linha, cabos organizados nas canaletas','*'],
-['1 jogo','Ilhós (terminais tubulares) para todas as pontas de cabo flexível','Bitolas de 2,5, 4 e 10 mm²','*'],
-['1 jogo','Terminais de compressão para 25 mm² (4 un) e 16 mm² (2 un)','Entrada (fases e neutro de 25 mm²) e PE de 16 mm²','1'],
-['1 rolo','Fita isolante colorida ou anilhas para identificar as fases','L1, L2 e L3 nas pontas dos cabos pretos de 25 mm²','1 B'],
 ['1 un','Diagrama unifilar plastificado na porta do quadro','','*']]],
 ['Entrada e geral',[
-['a confirmar','Ramal de entrada e caixa de medição','Só se a Equatorial exigir troca para a categoria de 80 A. O aterramento usa a haste que já existe no padrão','1'],
-['1 un','Conector para ligar o PE de 16 mm² ao aterramento do padrão','Na haste que já existe no padrão. Nenhuma haste nova neste projeto','1']]],
-['Disjuntores e diferencial',[
-['1 un','Disjuntor tripolar DIN curva C 50 A','Alimentação do quadro grande (circuito 3)','3'],
-['7 un','Disjuntor monopolar DIN curva C 20 A','Portão (7), som novo: mesa, baixo e guitarra (11, 12 e 13), tomadas gerais (17) e reservas (18 e 21)','7 11 12 13 17 18 21'],
-['1 un','Trava de alavanca para disjuntor monopolar DIN','Segura o disjuntor do portão ligado. Com etiqueta "PORTÃO – NÃO DESLIGAR"','7'],
-['3 un','Disjuntor monopolar DIN curva C 10 A','Iluminação (circuitos 8, 9 e 10)','8 9 10'],
-['4 un','Disjuntor monopolar DIN curva C 16 A','Som: sub e front (14 e 15) e ventiladores (19 e 20)','14 15 19 20']]],
+['a confirmar','Ramal de entrada e caixa de medição','Só se a Equatorial exigir troca para a categoria de 80 A. O aterramento usa a haste que já existe no padrão','1']]],
 ['Cabos',[
 ['8 m','Cabo flexível 25 mm², 750 V, preto','Fases: 3 × 2 m do padrão até o geral, mais 2 m dentro do quadro (geral até o cabeçote do barramento)','1 B'],
 ['2 m','Cabo flexível 25 mm², 750 V, azul','Neutro: do padrão até a barra N','1'],
@@ -477,8 +470,7 @@ const M=[
 ['4 m','Eletroduto corrugado de 32 mm, embutido, Split 3','Só na parede, do quadro subindo até a caixa de passagem externa no alto. Um cabo PP por eletroduto','6'],
 ['1 un','Caixa de passagem de PVC de sobrepor para uso externo (com vedação, IP65 ou melhor)','No alto da parede, recebe os 3 eletrodutos que vêm de dentro da parede e libera os 3 cabos PP para seguirem expostos até os ar-condicionados no telhado','4 5 6'],
 ['3 un','Prensa-cabo de PVC para o cabo PP 3 × 4 mm² (conferir o diâmetro do cabo, cerca de 11 a 13 mm)','Na caixa de passagem externa: saída vedada de cada cabo PP','4 5 6'],
-['3 un','Conector (bucha e arruela) para eletroduto de 32 mm','Entrada de cada eletroduto na caixa de passagem externa','4 5 6'],
-['1 jogo','Etiquetas com o nome de cada circuito','','*']]]];
+['3 un','Conector (bucha e arruela) para eletroduto de 32 mm','Entrada de cada eletroduto na caixa de passagem externa','4 5 6']]]];
 const ml=$('matList');const MI=[];const dlg=$('matDlg'),pop=$('itemDlg');let curId=null,filt={t:"all"},selM=null;
 const circ=ids=>ids.length?(ids.length>1?'Circuitos ':'Circuito ')+ids.map(i=>i==='B'?'barramento':i).join(', '):'Quadro inteiro';
 M.forEach(([cat,its],ci)=>{const h=document.createElement('li');h.className='cat';h.dataset.cat=ci;h.textContent=cat;ml.appendChild(h);
