@@ -14,9 +14,9 @@ await pg.waitForTimeout(500);
 await pg.evaluate(() => {
   document.querySelectorAll('#devs > text').forEach(t => (t.style.display = 'none'));
   const s = document.getElementById('pn');
-  s.setAttribute('viewBox', '70 20 332 490');
+  s.setAttribute('viewBox', '70 20 332 580');
   s.style.width = '332px';
-  s.style.height = '490px';
+  s.style.height = '580px';
 });
 const painel = (await pg.locator('#pn').screenshot({ omitBackground: true })).toString('base64');
 
@@ -28,7 +28,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 <div style="flex:1;padding:64px 40px 56px 64px;display:flex;flex-direction:column;justify-content:center">
 <div style="font-size:20px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:700">Projeto elétrico</div>
 <div style="font-size:64px;font-weight:800;line-height:1.05;margin:16px 0 22px">Quadro Geral<br>Igreja Ágape</div>
-<div style="font-size:24px;line-height:1.4;opacity:.92">Painel 600 × 400 com barramento espinha de peixe · 380/220 V · geral 80 A</div>
+<div style="font-size:24px;line-height:1.4;opacity:.92">Painel com barramento espinha de peixe · 380/220 V · geral 80 A</div>
 <div style="display:flex;gap:10px;margin-top:28px">${fases}</div>
 <div style="margin-top:auto;font-size:17px;opacity:.75">Memória de cálculo · lista de materiais · balanceamento de cargas</div></div>
 <div style="width:520px;display:flex;align-items:center;justify-content:center;background:#F6F7F9;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)">
