@@ -45,9 +45,10 @@
       }, true);
       baixar.removeAttribute('aria-disabled'); baixar.textContent = 'Baixar para iPhone';
     }).catch(function () { baixar.remove(); passos.hidden = true; dizer('Não consegui carregar o arquivo. Confira a internet e abra a página de novo.'); });
-    lista(['Toque em "Baixar para iPhone" e depois em Permitir.',
-      'Abra os Ajustes do iPhone e toque em "Perfil Baixado", no topo.',
-      'Toque em Instalar e digite o código do iPhone. O aviso "Não Verificado" é esperado: o perfil só cria o ícone.',
+    lista(['Toque em "Baixar para iPhone". Se ele perguntar, toque em Permitir e pule para o passo 3.',
+      'Se só baixar o arquivo: abra os Downloads do Safari e toque na lupa ao lado dele, não no nome. No app Arquivos, toque no arquivo e em Fechar.',
+      'Abra os Ajustes do iPhone, no topo, e toque em "Perfil Baixado", logo abaixo do seu nome.',
+      'Toque em Instalar, digite o código do iPhone e confirme. O aviso "Não Assinado" é esperado: o perfil só cria o ícone.',
       'Na igreja, conecte no Wi-Fi da mesa e abra pelo ícone.']);
     return;
   }
