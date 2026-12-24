@@ -40,6 +40,16 @@
       return '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">' + parte('Configuration', '', nome, str('PayloadOrganization', 'iMoisés Conecta') + str('PayloadDescription', 'Coloca o aplicativo de retornos na tela de início. ' + (wifi ? 'Também configura o Wi-Fi da mesa.' : 'Não muda nenhuma outra configuração.')) + k('PayloadRemovalDisallowed', '<false/>') + k('PayloadContent', '<array>' + itens + '</array>')) + '</plist>';
     });
   }
+  // Guarda o perfil neste celular e o entrega por um endereco normal, com nome e tipo da Apple (ver sw.js)
+  function servir(t) {
+    if (!('serviceWorker' in navigator) || !window.caches) return Promise.reject();
+    var u = base + '/ios/' + document.body.dataset.nome.normalize('NFD').replace(/[^A-Za-z0-9 ]/g, '').replace(/ +/g, '-') + '.mobileconfig';
+    return navigator.serviceWorker.ready.then(function () {
+      return navigator.serviceWorker.controller || new Promise(function (ok) { navigator.serviceWorker.addEventListener('controllerchange', ok); setTimeout(ok, 4000); });
+    }).then(function () { return caches.open('perfil-ios'); }).then(function (c) {
+      return c.put(u, new Response(t, { headers: { 'Content-Type': 'application/x-apple-aspen-config' } }));
+    }).then(function () { return u; });
+  }
   function mostrarWifi() {
     if (!wifi) return;
     var c = document.createElement('div'), n = document.createElement('p'), b = document.createElement('button');
@@ -62,25 +72,26 @@
       link('Abrir no Safari', 'x-safari-' + location.href); copiar();
       return;
     }
-    // Baixa como arquivo: links do tipo data: nao abrem neste Safari
+    // Links data: e blob: nao funcionam bem no Safari para perfil; por isso o endereco normal, servido pelo sw.js
     var baixar = link('Preparando…', '#');
     baixar.setAttribute('aria-disabled', 'true');
     baixar.addEventListener('click', function (e) { if (baixar.hasAttribute('aria-disabled')) e.preventDefault(); });
     perfil().then(function (t) {
-      baixar.href = URL.createObjectURL(new Blob([t], { type: 'application/octet-stream' })); baixar.download = document.body.dataset.nome + '.mobileconfig';
-      // Reserva: folha de compartilhar do iPhone, que mantem o nome do arquivo
+      // Folha de compartilhar do iPhone: mantem o nome do arquivo e tambem manda por AirDrop
       var arq = new File([t], document.body.dataset.nome + '.mobileconfig', { type: 'application/x-apple-aspen-config' });
-      if (navigator.canShare && navigator.canShare({ files: [arq] })) botao('Não abriu? Salvar em Arquivos', function () {
+      if (navigator.canShare && navigator.canShare({ files: [arq] })) botao('Enviar por AirDrop ou salvar', function () {
         navigator.share({ files: [arq] }).catch(function () {});
-        dizer('Escolha "Salvar em Arquivos". Depois abra o app Arquivos e toque no arquivo salvo.');
       }, true);
-      baixar.removeAttribute('aria-disabled'); baixar.textContent = 'Baixar para iPhone';
+      return servir(t).then(function (u) {
+        return fetch(u).then(function (r) { return r.ok ? r.text() : ''; }).then(function (x) { if (x !== t) throw 0; baixar.href = u; });
+      }).then(function () { baixar.removeAttribute('aria-disabled'); baixar.textContent = 'Baixar para iPhone'; }, function () {
+        baixar.remove(); dizer('Atualize esta página para o botão de baixar aparecer.');
+      });
     }).catch(function () { baixar.remove(); passos.hidden = true; dizer('Não consegui carregar o arquivo. Confira a internet e abra a página de novo.'); });
-    lista(['Toque em "Baixar para iPhone" e em Transferir ou Baixar. Se não baixar, use o botão cinza e escolha Salvar em Arquivos.',
-      'Abra o app Arquivos (pasta azul), entre em Downloads e toque no arquivo "Retorno". Vai aparecer "Perfil Baixado". Toque em Fechar.',
-      'Abra os Ajustes do iPhone, no topo, e toque em "Perfil Baixado", logo abaixo do seu nome.',
-      'Toque em Instalar, digite o código do iPhone e confirme. O aviso "Não Assinado" é esperado: o perfil só cria o ícone' + (wifi ? ' e configura o Wi-Fi da mesa.' : '.'),
-      wifi ? 'Na igreja, o iPhone entra sozinho no Wi-Fi da mesa. É só abrir pelo ícone.' : 'Na igreja, conecte no Wi-Fi da mesa e abra pelo ícone.']);
+    lista(['Toque em "Baixar para iPhone" e em Permitir.',
+      'Abra os Ajustes e toque em "Perfil Baixado", logo abaixo do seu nome.',
+      'Toque em Instalar e digite o código do iPhone. O aviso "Não Assinado" é esperado.']);
+    dizer((wifi ? 'Na igreja, o iPhone entra sozinho no Wi-Fi da mesa. É só abrir o ícone.' : 'Na igreja, conecte no Wi-Fi da mesa e abra o ícone.') + ' Se não aparecer "Perfil Baixado", abra o app Arquivos, entre em Downloads e toque no arquivo "Retorno".');
     return;
   }
 
