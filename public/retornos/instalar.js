@@ -30,18 +30,22 @@
       link('Abrir no Safari', 'x-safari-' + location.href); copiar();
       return;
     }
-    // O perfil vem como texto e e entregue ao iPhone com o nome certo (.mobileconfig)
+    // O Safari ignora o nome de arquivos montados na pagina, entao o perfil vai com o tipo da Apple no proprio link
     var baixar = link('Preparando…', '#');
     baixar.setAttribute('aria-disabled', 'true');
-    baixar.addEventListener('click', function (e) { if (!baixar.download) e.preventDefault(); });
+    baixar.addEventListener('click', function (e) { if (baixar.hasAttribute('aria-disabled')) e.preventDefault(); });
     fetch(base + '/ios/' + pasta + '.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
       if (t.indexOf('<plist') < 0) throw 0;
-      baixar.href = URL.createObjectURL(new Blob([t], { type: 'application/octet-stream' }));
-      baixar.download = document.body.dataset.nome + '.mobileconfig';
+      baixar.href = 'data:application/x-apple-aspen-config;base64,' + btoa(unescape(encodeURIComponent(t)));
+      // Reserva: folha de compartilhar do iPhone, que mantem o nome do arquivo
+      var arq = new File([t], document.body.dataset.nome + '.mobileconfig', { type: 'application/x-apple-aspen-config' });
+      if (navigator.canShare && navigator.canShare({ files: [arq] })) botao('Não abriu? Salvar em Arquivos', function () {
+        navigator.share({ files: [arq] }).catch(function () {});
+        dizer('Escolha "Salvar em Arquivos". Depois abra o app Arquivos e toque no arquivo salvo.');
+      }, true);
       baixar.removeAttribute('aria-disabled'); baixar.textContent = 'Baixar para iPhone';
     }).catch(function () { baixar.remove(); passos.hidden = true; dizer('Não consegui carregar o arquivo. Confira a internet e abra a página de novo.'); });
-    lista(['Toque em "Baixar para iPhone" e depois em Transferir ou Baixar.',
-      'Toque na seta de download do Safari, em Downloads, e abra o arquivo baixado. Ele também fica no app Arquivos, em Downloads.',
+    lista(['Toque em "Baixar para iPhone" e depois em Permitir.',
       'Abra os Ajustes do iPhone e toque em "Perfil Baixado", no topo.',
       'Toque em Instalar e digite o código do iPhone. O aviso "Não Verificado" é esperado: o perfil só cria o ícone.',
       'Na igreja, conecte no Wi-Fi da mesa e abra pelo ícone.']);
