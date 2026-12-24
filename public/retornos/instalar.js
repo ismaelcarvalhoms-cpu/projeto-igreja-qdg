@@ -26,11 +26,12 @@
   function uuid() { return 'xxxxxxxx-xxxx-4xxx-axxx-xxxxxxxxxxxx'.replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16).toUpperCase(); }); }
   function b64(t) { return btoa(unescape(encodeURIComponent(t))); }
   function pegar(u) { return fetch(base + u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r; }); }
+  // Ao abrir, o icone usa a versao mais nova do site; sem internet, usa a copia gravada nele
   // Perfil da Apple: o icone com o aplicativo inteiro dentro e, se veio no link, o Wi-Fi da mesa
   function perfil() {
     return Promise.all([pegar('/painel.js').then(function (r) { return r.text(); }), pegar('/icones/180.png').then(function (r) { return r.arrayBuffer(); })]).then(function (v) {
       if (v[0].indexOf('__RETORNO_APP') < 0) throw 0;
-      var html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Retornos</title><style>html,body{margin:0;background:#0d0f12}</style></head><body><script>window.__RETORNO_APP=true;window.__RETORNO_MESA=' + JSON.stringify(window.__RETORNO_MESA) + ';window.__RETORNO_SO=' + Number(window.__RETORNO_SO) + ';window.__RETORNO_COMPLETA=' + !!window.__RETORNO_COMPLETA + '<\/script><script>' + v[0] + '<\/script></body></html>';
+      var html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Retornos</title><style>html,body{margin:0;background:#0d0f12}</style></head><body><script>window.__RETORNO_APP=true;window.__RETORNO_MESA=' + JSON.stringify(window.__RETORNO_MESA) + ';window.__RETORNO_SO=' + Number(window.__RETORNO_SO) + ';window.__RETORNO_COMPLETA=' + !!window.__RETORNO_COMPLETA + ';function __local(){if(!window.__retornoUI24){' + v[0] + '\n}}<\/script><script>(function(){var f=0,s=document.createElement("script");function c(){if(!f){f=1;__local()}}s.src=' + JSON.stringify(location.origin + base + '/painel.js?d=') + '+Math.floor(Date.now()/3e5);s.onload=s.onerror=c;setTimeout(c,2500);document.body.appendChild(s)})()<\/script></body></html>';
       var icone = btoa(String.fromCharCode.apply(null, new Uint8Array(v[1]))), id = 'br.imoisesconecta.retornos.' + pasta, nome = xml(document.body.dataset.nome);
       function k(c, x) { return '<key>' + c + '</key>' + x; }
       function str(c, x) { return k(c, '<string>' + x + '</string>'); }
