@@ -3,7 +3,14 @@
 (function () {
   var rede = document.getElementById('rede'), senha = document.getElementById('senha'), ver = document.getElementById('ver');
   try { var g = JSON.parse(localStorage.getItem('retornos_wifi') || '{}'); rede.value = g.rede || ''; senha.value = g.senha || ''; } catch (e) {}
-  function guardar() { try { localStorage.setItem('retornos_wifi', JSON.stringify({ rede: rede.value, senha: senha.value })); } catch (e) {} }
+  var salvo = document.createElement('p'); salvo.setAttribute('role', 'status'); salvo.style.cssText = 'color:#7ee08a;font-weight:600'; ver.after(salvo);
+  function situacao() {
+    var ok = false;
+    try { var s = JSON.parse(localStorage.getItem('retornos_wifi') || '{}'); ok = !!s.rede && !!s.senha && s.rede === rede.value && s.senha === senha.value; } catch (e) {}
+    salvo.textContent = ok ? 'Salvo neste celular ✓' : ''; salvo.hidden = !ok;
+  }
+  function guardar() { try { localStorage.setItem('retornos_wifi', JSON.stringify({ rede: rede.value, senha: senha.value })); } catch (e) {} situacao(); }
+  situacao();
   rede.addEventListener('input', guardar); senha.addEventListener('input', guardar);
   ver.addEventListener('click', function () {
     var abrir = senha.type === 'password'; senha.type = abrir ? 'text' : 'password'; ver.textContent = abrir ? 'Esconder senha' : 'Mostrar senha';
