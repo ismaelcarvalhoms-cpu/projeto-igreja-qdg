@@ -27,3 +27,10 @@ nav a{min-height:104px;display:flex;align-items:flex-end;padding:16px;border-rad
 .adm li div{display:flex;gap:8px;margin-top:10px}
 .adm .bt{min-height:50px;font-size:16px;border-radius:14px;padding:0 12px}
 .adm .bt.sec{min-height:50px;font-size:16px}
+.adm section,#wifi{background:#1a1d22;border-radius:22px;padding:16px;display:grid;gap:8px}
+h2{font-size:20px;font-weight:800}
+label{font-size:15px;color:#a9b0ba}
+input{width:100%;min-height:50px;padding:0 14px;border:1px solid #3a4049;border-radius:14px;background:#0d0f12;color:#f4f5f6;font:inherit;font-size:17px}
+input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.adm section p{font-size:15px}
+#wifi p{font-size:17px;overflow-wrap:anywhere}

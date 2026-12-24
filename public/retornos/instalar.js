@@ -16,6 +16,29 @@
   function link(txt, href, sec) { var a = document.createElement('a'); a.className = 'bt' + (sec ? ' sec' : ''); a.textContent = txt; a.href = href; acao.append(a); return a; }
   function lista(ts) { passos.replaceChildren.apply(passos, ts.map(function (t) { var l = document.createElement('li'); l.textContent = t; return l; })); passos.hidden = false; }
   function dizer(t) { nota.textContent = t; nota.hidden = false; }
+  // Wi-Fi da mesa: chega so pelo link pessoal, depois do #
+  var wifi = null;
+  try {
+    var w = /[#&]wifi=([\w-]+)/.exec(location.hash);
+    if (w) { w = JSON.parse(decodeURIComponent(escape(atob(w[1].replace(/-/g, '+').replace(/_/g, '/'))))); if (typeof w[0] === 'string' && typeof w[1] === 'string' && w[0] && w[0].length <= 32 && w[1].length >= 8 && w[1].length <= 63) wifi = w; }
+  } catch (e) {}
+  function xml(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function comWifi(t) {
+    if (!wifi) return t;
+    var id = 'br.imoisesconecta.retornos.' + pasta + '.wifi';
+    var uuid = 'xxxxxxxx-xxxx-4xxx-axxx-xxxxxxxxxxxx'.replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16).toUpperCase(); });
+    var bloco = '<dict><key>PayloadType</key><string>com.apple.wifi.managed</string><key>PayloadVersion</key><integer>1</integer><key>PayloadIdentifier</key><string>' + id + '</string><key>PayloadUUID</key><string>' + uuid + '</string><key>PayloadDisplayName</key><string>Wi-Fi da mesa</string><key>SSID_STR</key><string>' + xml(wifi[0]) + '</string><key>HIDDEN_NETWORK</key><false/><key>AutoJoin</key><true/><key>EncryptionType</key><string>WPA</string><key>Password</key><string>' + xml(wifi[1]) + '</string></dict>';
+    return t.replace('</dict></array></dict></plist>', function () { return '</dict>' + bloco + '</array></dict></plist>'; })
+      .replace('Não muda nenhuma outra configuração.', 'Também configura o Wi-Fi da mesa.');
+  }
+  function mostrarWifi() {
+    if (!wifi) return;
+    var c = document.createElement('div'), n = document.createElement('p'), b = document.createElement('button');
+    n.textContent = 'Wi-Fi da mesa: ' + wifi[0]; b.type = 'button'; b.className = 'bt sec'; b.textContent = 'Copiar senha do Wi-Fi';
+    b.addEventListener('click', function () { navigator.clipboard.writeText(wifi[1]).then(function () { b.textContent = 'Senha copiada'; }, function () { b.textContent = wifi[1]; }); });
+    c.id = 'wifi'; c.append(n, b); nota.after(c);
+  }
+
   function copiar() {
     var b = botao('Copiar o link', function () {
       navigator.clipboard.writeText(location.href).then(function () { b.textContent = 'Link copiado'; }, function () { dizer('Copie este link: ' + location.href); });
@@ -36,6 +59,7 @@
     baixar.addEventListener('click', function (e) { if (baixar.hasAttribute('aria-disabled')) e.preventDefault(); });
     fetch(base + '/ios/' + pasta + '.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
       if (t.indexOf('<plist') < 0) throw 0;
+      t = comWifi(t);
       baixar.href = 'data:application/x-apple-aspen-config;base64,' + btoa(unescape(encodeURIComponent(t)));
       // Reserva: folha de compartilhar do iPhone, que mantem o nome do arquivo
       var arq = new File([t], document.body.dataset.nome + '.mobileconfig', { type: 'application/x-apple-aspen-config' });
@@ -48,8 +72,8 @@
     lista(['Toque em "Baixar para iPhone". Se ele perguntar, toque em Permitir e pule para o passo 3.',
       'Se só baixar o arquivo: abra os Downloads do Safari e toque na lupa ao lado dele, não no nome. No app Arquivos, toque no arquivo e em Fechar.',
       'Abra os Ajustes do iPhone, no topo, e toque em "Perfil Baixado", logo abaixo do seu nome.',
-      'Toque em Instalar, digite o código do iPhone e confirme. O aviso "Não Assinado" é esperado: o perfil só cria o ícone.',
-      'Na igreja, conecte no Wi-Fi da mesa e abra pelo ícone.']);
+      'Toque em Instalar, digite o código do iPhone e confirme. O aviso "Não Assinado" é esperado: o perfil só cria o ícone' + (wifi ? ' e configura o Wi-Fi da mesa.' : '.'),
+      wifi ? 'Na igreja, o iPhone entra sozinho no Wi-Fi da mesa. É só abrir pelo ícone.' : 'Na igreja, conecte no Wi-Fi da mesa e abra pelo ícone.']);
     return;
   }
 
@@ -63,6 +87,7 @@
     if (Number(chrome[1]) < 147) dizer('O seu Chrome está desatualizado. Atualize na Play Store antes de usar, senão ele pode não conectar à mesa.');
   }
 
+  mostrarWifi();
   var convite = null, instalar = botao('Instalar aplicativo', function () {
     if (convite) { convite.prompt(); convite.userChoice.then(function () { convite = null; }); return; }
     lista(['Toque no menu ⋮ do Chrome.', 'Toque em "Adicionar à tela inicial" ou "Instalar aplicativo".', 'Na igreja, conecte no Wi-Fi da mesa e abra pelo ícone.']);
