@@ -1,5 +1,5 @@
 // Guarda o aplicativo no celular para abrir no Wi-Fi da mesa, mesmo sem internet
-const NOME = 'retornos-b051b9759e', ARQUIVOS = ["/retornos/","/retornos/painel.js","/retornos/instalar.js","/retornos/estilo.css","/retornos/icones/192.png","/retornos/r1/","/retornos/r2/","/retornos/r3/","/retornos/r4/","/retornos/r5/","/retornos/r6/","/retornos/r7/","/retornos/r8/","/retornos/todos/"];
+const NOME = 'retornos-c4cca1c693', ARQUIVOS = ["/retornos/","/retornos/painel.js","/retornos/instalar.js","/retornos/estilo.css","/retornos/icones/192.png","/retornos/r1/","/retornos/r2/","/retornos/r3/","/retornos/r4/","/retornos/r5/","/retornos/r6/","/retornos/r7/","/retornos/r8/","/retornos/todos/"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(NOME).then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
