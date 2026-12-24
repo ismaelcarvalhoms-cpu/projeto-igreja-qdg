@@ -60,7 +60,7 @@
     fetch(base + '/ios/' + pasta + '.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
       if (t.indexOf('<plist') < 0) throw 0;
       t = comWifi(t);
-      baixar.href = 'data:application/x-apple-aspen-config;base64,' + btoa(unescape(encodeURIComponent(t)));
+      baixar.href = URL.createObjectURL(new Blob([t], { type: 'application/octet-stream' })); baixar.download = document.body.dataset.nome + '.mobileconfig';
       // Reserva: folha de compartilhar do iPhone, que mantem o nome do arquivo
       var arq = new File([t], document.body.dataset.nome + '.mobileconfig', { type: 'application/x-apple-aspen-config' });
       if (navigator.canShare && navigator.canShare({ files: [arq] })) botao('Não abriu? Salvar em Arquivos', function () {
@@ -69,8 +69,8 @@
       }, true);
       baixar.removeAttribute('aria-disabled'); baixar.textContent = 'Baixar para iPhone';
     }).catch(function () { baixar.remove(); passos.hidden = true; dizer('Não consegui carregar o arquivo. Confira a internet e abra a página de novo.'); });
-    lista(['Toque em "Baixar para iPhone". Se ele perguntar, toque em Permitir e pule para o passo 3.',
-      'Se só baixar o arquivo: abra os Downloads do Safari e toque na lupa ao lado dele, não no nome. No app Arquivos, toque no arquivo e em Fechar.',
+    lista(['Toque em "Baixar para iPhone" e em Transferir ou Baixar. Se não baixar, use o botão cinza e escolha Salvar em Arquivos.',
+      'Abra o app Arquivos (pasta azul), entre em Downloads e toque no arquivo "Retorno". Vai aparecer "Perfil Baixado". Toque em Fechar.',
       'Abra os Ajustes do iPhone, no topo, e toque em "Perfil Baixado", logo abaixo do seu nome.',
       'Toque em Instalar, digite o código do iPhone e confirme. O aviso "Não Assinado" é esperado: o perfil só cria o ícone' + (wifi ? ' e configura o Wi-Fi da mesa.' : '.'),
       wifi ? 'Na igreja, o iPhone entra sozinho no Wi-Fi da mesa. É só abrir pelo ícone.' : 'Na igreja, conecte no Wi-Fi da mesa e abra pelo ícone.']);
