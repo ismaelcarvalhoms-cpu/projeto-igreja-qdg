@@ -23,13 +23,22 @@
     if (w) { w = JSON.parse(decodeURIComponent(escape(atob(w[1].replace(/-/g, '+').replace(/_/g, '/'))))); if (typeof w[0] === 'string' && typeof w[1] === 'string' && w[0] && w[0].length <= 32 && w[1].length >= 8 && w[1].length <= 63) wifi = w; }
   } catch (e) {}
   function xml(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function comWifi(t) {
-    if (!wifi) return t;
-    var id = 'br.imoisesconecta.retornos.' + pasta + '.wifi';
-    var uuid = 'xxxxxxxx-xxxx-4xxx-axxx-xxxxxxxxxxxx'.replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16).toUpperCase(); });
-    var bloco = '<dict><key>PayloadType</key><string>com.apple.wifi.managed</string><key>PayloadVersion</key><integer>1</integer><key>PayloadIdentifier</key><string>' + id + '</string><key>PayloadUUID</key><string>' + uuid + '</string><key>PayloadDisplayName</key><string>Wi-Fi da mesa</string><key>SSID_STR</key><string>' + xml(wifi[0]) + '</string><key>HIDDEN_NETWORK</key><false/><key>AutoJoin</key><true/><key>EncryptionType</key><string>WPA</string><key>Password</key><string>' + xml(wifi[1]) + '</string></dict>';
-    return t.replace('</dict></array></dict></plist>', function () { return '</dict>' + bloco + '</array></dict></plist>'; })
-      .replace('Não muda nenhuma outra configuração.', 'Também configura o Wi-Fi da mesa.');
+  function uuid() { return 'xxxxxxxx-xxxx-4xxx-axxx-xxxxxxxxxxxx'.replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16).toUpperCase(); }); }
+  function b64(t) { return btoa(unescape(encodeURIComponent(t))); }
+  function pegar(u) { return fetch(base + u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r; }); }
+  // Perfil da Apple: o icone com o aplicativo inteiro dentro e, se veio no link, o Wi-Fi da mesa
+  function perfil() {
+    return Promise.all([pegar('/painel.js').then(function (r) { return r.text(); }), pegar('/icones/180.png').then(function (r) { return r.arrayBuffer(); })]).then(function (v) {
+      if (v[0].indexOf('__RETORNO_APP') < 0) throw 0;
+      var html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Retornos</title><style>html,body{margin:0;background:#0d0f12}</style></head><body><script>window.__RETORNO_APP=true;window.__RETORNO_MESA=' + JSON.stringify(window.__RETORNO_MESA) + ';window.__RETORNO_SO=' + Number(window.__RETORNO_SO) + ';window.__RETORNO_COMPLETA=' + !!window.__RETORNO_COMPLETA + '<\/script><script>' + v[0] + '<\/script></body></html>';
+      var icone = btoa(String.fromCharCode.apply(null, new Uint8Array(v[1]))), id = 'br.imoisesconecta.retornos.' + pasta, nome = xml(document.body.dataset.nome);
+      function k(c, x) { return '<key>' + c + '</key>' + x; }
+      function str(c, x) { return k(c, '<string>' + x + '</string>'); }
+      function parte(tipo, fim, titulo, resto) { return '<dict>' + str('PayloadType', tipo) + k('PayloadVersion', '<integer>1</integer>') + str('PayloadIdentifier', id + fim) + str('PayloadUUID', uuid()) + str('PayloadDisplayName', titulo) + resto + '</dict>'; }
+      var itens = parte('com.apple.webClip.managed', '.icone', nome, str('Label', nome) + str('URL', 'data:text/html;charset=utf-8;base64,' + b64(html)) + k('Icon', '<data>' + icone + '</data>') + k('FullScreen', '<true/>') + (Number(window.__RETORNO_SO) ? k('IgnoreManifestScope', '<true/>') : '') + k('IsRemovable', '<true/>') + k('Precomposed', '<true/>'));
+      if (wifi) itens += parte('com.apple.wifi.managed', '.wifi', 'Wi-Fi da mesa', str('SSID_STR', xml(wifi[0])) + k('HIDDEN_NETWORK', '<false/>') + k('AutoJoin', '<true/>') + str('EncryptionType', 'WPA') + str('Password', xml(wifi[1])));
+      return '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">' + parte('Configuration', '', nome, str('PayloadOrganization', 'iMoisés Conecta') + str('PayloadDescription', 'Coloca o aplicativo de retornos na tela de início. ' + (wifi ? 'Também configura o Wi-Fi da mesa.' : 'Não muda nenhuma outra configuração.')) + k('PayloadRemovalDisallowed', '<false/>') + k('PayloadContent', '<array>' + itens + '</array>')) + '</plist>';
+    });
   }
   function mostrarWifi() {
     if (!wifi) return;
@@ -53,13 +62,11 @@
       link('Abrir no Safari', 'x-safari-' + location.href); copiar();
       return;
     }
-    // O Safari ignora o nome de arquivos montados na pagina, entao o perfil vai com o tipo da Apple no proprio link
+    // Baixa como arquivo: links do tipo data: nao abrem neste Safari
     var baixar = link('Preparando…', '#');
     baixar.setAttribute('aria-disabled', 'true');
     baixar.addEventListener('click', function (e) { if (baixar.hasAttribute('aria-disabled')) e.preventDefault(); });
-    fetch(base + '/ios/' + pasta + '.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
-      if (t.indexOf('<plist') < 0) throw 0;
-      t = comWifi(t);
+    perfil().then(function (t) {
       baixar.href = URL.createObjectURL(new Blob([t], { type: 'application/octet-stream' })); baixar.download = document.body.dataset.nome + '.mobileconfig';
       // Reserva: folha de compartilhar do iPhone, que mantem o nome do arquivo
       var arq = new File([t], document.body.dataset.nome + '.mobileconfig', { type: 'application/x-apple-aspen-config' });
