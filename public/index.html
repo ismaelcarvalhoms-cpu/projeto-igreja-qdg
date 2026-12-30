@@ -175,7 +175,7 @@ th{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12px;
 </style>
 <header>
 <h1>Quadro Geral Igreja Ágape</h1>
-<p>Toque em um disjuntor para ver a especificação, o cabo que entra, o cabo que sai e o circuito que ele atende.</p>
+<p>Toque em um disjuntor para ver a especificação, o cabo que entra, o cabo que sai e o circuito que ele atende. Em cada disjuntor aparecem o número do circuito, em preto, e a curva com a corrente, em azul: C20 é curva C, 20 A.</p>
 <p class="docs"><a class="docbtn" href="levantamento/">Levantamento técnico (fotos e medições)</a><a class="docbtn alt" href="memoria-de-calculo/">Memória de cálculo</a><a class="docbtn alt" href="#materiais" id="hdrMat">Lista de materiais</a></p>
 </header>
 <div class="hero">
@@ -372,6 +372,9 @@ wire('M366 50 V12 H520 V590','PE','3 E',2.8);
 [['TERRA 10 mm² (verde)',612,'800'],['da barra PE até a barra de terra do quadro grande',623,'400'],['e a malha da calçada (5 hastes) · cerca de 15 m',633,'400'],['pelo eletroduto que já existe',643,'400']].forEach(([s,y,w])=>{const t=el('text',{x:536,y,'text-anchor':'end','font-size':'8','font-weight':w,fill:'#3F6B12'},g);t.textContent=s;});}
 function tail(x,top,p,dev,tag){const g=el('g',{'data-d':dev,'data-p':p},gt);wire(`M${x} ${top+54} V${top+76}`,p,dev,1.6,g);el('rect',{x:x-8,y:top+60,width:16,height:12,rx:2,fill:'#FFFFFF',stroke:'#9A9A9A','stroke-width':.5},g);txt(x,top+66,tag,g);}
 const CAP={'3':'Quadro grande · 3F 10 mm²','4':'Split 1 · 8 m','5':'Split 2 · 15 m','6':'Split 3 · 17 m','7':'Portão de rolo','8':'Luz cênica palco','9':'Luz teto palco','10':'Luz teto igreja','11':'Som · mesa','12':'Som · baixo','13':'Som · guitarra','14':'Som · sub','15':'Som · front','16':'IDR do som','16A':'Alimenta o IDR','17':'Tomadas gerais','19':'Ventiladores','20':'Vent. bateria'};
+// Curva e corrente escritas no disjuntor (C20, C50), tiradas da proteção do próprio circuito.
+const curva=id=>(/^[BCD]\d+/.exec(I[id].prot)||[''])[0];
+function rotulo(x,y,s,g,tam){const t=txt(x,y,s,g,'#1F4E79');t.setAttribute('font-size',tam);t.setAttribute('font-weight','800');}
 function caption(o,top,g){const c=CAP[o.n];if(!c||o.r==='C')return;const w=o.m*20-1,cx=o.x+w/2,y0=top+92;
 if(Array.isArray(c)){c.forEach((s,i)=>{const t=el('text',{x:cx,y:y0+8+i*9,'text-anchor':'middle','font-size':i?'7':'7.5','font-weight':i?'400':'800',fill:'#2C2C2C'},g);t.textContent=s;});}
 else{const t=el('text',{x:cx-2.4,y:y0,transform:`rotate(90 ${cx-2.4} ${y0})`,'font-size':'7','font-weight':'700',fill:'#2C2C2C'},g);t.textContent=c;}}
@@ -380,15 +383,15 @@ el('rect',{class:'body',x:o.x,y:top,width:w,height:60,rx:2,fill:o.k==='res'?'#EF
 for(let i=0;i<o.m;i++){[top+6,top+54].forEach(y=>{el('circle',{cx:o.x+10+i*20,cy:y,r:3.2,fill:'#C8C8C8',stroke:'#7A7A7A','stroke-width':.6},g);});}
 el('rect',{x:o.x+4,y:top+30,width:w-8,height:9,rx:2,fill:o.k==='mcb'||o.k==='res'?'#3D3D3D':o.k==='dps'?'#5E5E5E':'#534AB7'},g);
 if(o.k==='ddr'||o.k==='dr')el('rect',{x:o.x+w-9,y:top+16,width:5,height:5,rx:1,fill:'#EF9F27'},g);
-txt(o.x+w/2-(o.k==='ddr'||o.k==='dr'?3:0),top+20,o.k==='res'?'R':o.n,g);if(o.lab&&o.m>1)txt(o.x+w/2,top+46,o.lab,g);caption(o,top,g);}
+txt(o.x+w/2-(o.k==='ddr'||o.k==='dr'?3:0),top+20,o.k==='res'?'R':o.n,g);rotulo(o.x+w/2,top+(o.m>1?44.7:43.7),curva(o.n)||o.lab,g,o.m>1?'11':'8.5');caption(o,top,g);}
 function devE(o){const L=o.s==='L',x0=L?150:262,x1=x0+60,y0=RY(o.r),h=o.p*20-3,bus=L?x1:x0,load=L?x0:x1;
 o.f.forEach(([,ph],j)=>{const y=y0+8+j*20,bx=BX[ph];if(!o.cut.includes(j)&&ph!=='N'){const g=el('g',{'data-d':o.n+' B','data-p':ph},gw);el('rect',{x:Math.min(bus,bx),y:y-2.5,width:Math.abs(bx-bus),height:5,fill:C[ph],stroke:'rgba(0,0,0,.35)','stroke-width':.4},g);el('circle',{cx:bx,cy:y,r:2.2,fill:'#E6C27A',stroke:'#555','stroke-width':.5},g);}else if(ph!=='N'){const x=L?x1+6:x0-6;el('text',{x,y:y+2.5,'text-anchor':'middle','font-size':'7','font-weight':'800',fill:'#B00'},gs).textContent='×';}
 if(o.k!=='res'&&!o.noTail){const t=el('g',{'data-d':o.n,'data-p':ph},gt);const xe=L?76:396;wire(`M${load} ${y} H${xe}`,ph,o.n,1.6,t);}});
 const g=el('g',{'data-d':o.n,style:'cursor:pointer',tabindex:'0',role:'button','aria-label':'Circuito '+o.n},gd);
 el('rect',{class:'body',x:x0,y:y0,width:60,height:h,rx:2,fill:o.k==='res'?'#EFEDE8':'#F7F7F5',stroke:'#9A9A9A','stroke-dasharray':o.k==='res'?'3 2':'none'},g);
-el('rect',{x:x0+22,y:y0+3,width:16,height:h-6,rx:2,fill:'#3D3D3D'},g);
-const t=txt(L?x0+11:x1-11,y0+h/2-4,o.k==='res'?'R':o.n,g);t.setAttribute('font-size','9');t.setAttribute('font-weight','800');
-if(o.lab){const l=txt(L?x1-11:x0+11,y0+h/2-4,o.lab,g);l.setAttribute('font-size','7.5');}
+el('rect',{x:x0+24,y:y0+3,width:12,height:h-6,rx:2,fill:'#3D3D3D'},g);
+const t=txt(L?x0+12:x1-12,y0+h/2-.7,o.k==='res'?'R':o.n,g);t.setAttribute('font-size','9');t.setAttribute('font-weight','800');
+rotulo(L?x1-12:x0+12,y0+h/2-.3,curva(o.n),g,'10');
 const c=CAP[o.n],tx=L?70:402,ty=y0+h/2+3;const ct=el('text',{x:tx,y:ty,'text-anchor':L?'end':'start','font-size':'7.5','font-weight':'700',fill:'currentColor'},gd);ct.textContent=(o.k==='res'?'':o.n+' · ')+c;}
 function vaga(s,r){const L=s==='L',x0=L?150:262,y=RY(r);el('rect',{x:x0,y,width:60,height:17,rx:2,fill:'#EFEDE8',stroke:'#9A9A9A','stroke-dasharray':'4 3'},gs);const t=el('text',{x:x0+30,y:y+11,'text-anchor':'middle','font-size':'6.3',fill:'#5E5E5E'},gs);t.textContent='livre · tampa cega';}
 {const used={L:new Set(),R:new Set()};E.forEach(o=>{for(let j=0;j<o.p;j++)used[o.s].add(o.r+j);});['L','R'].forEach(s=>{for(let r=0;r<9;r++)if(!used[s].has(r))vaga(s,r);});}
