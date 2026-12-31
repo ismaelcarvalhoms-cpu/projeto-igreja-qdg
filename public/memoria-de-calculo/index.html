@@ -86,14 +86,14 @@ code{font-family:var(--mono);font-size:.92em}
 <p><b>Recomendação:</b> medir de novo em um culto real, com todas as cargas ligadas, antes de fechar o projeto.</p>
 
 <h2>4.1 Quadro de cargas</h2>
-<p>Painel de 600 × 400 mm, com dois trilhos e espinha de peixe de 18 posições, com a distribuição de fases do painel do site. A soma considera <b>tudo ligado ao mesmo tempo</b>, sem fator de demanda, em 220 V entre fase e neutro (corrente = VA ÷ 220). O som novo (11, 12 e 13) está em stand-by: os disjuntores e o IDR ficam montados, mas sem carga, por isso ele entra só na segunda soma.</p>
+<p>Painel de 600 × 400 mm, com espinha de peixe de 18 posições, com a distribuição de fases do painel do site. A soma considera <b>tudo ligado ao mesmo tempo</b>, sem fator de demanda, em 220 V entre fase e neutro (corrente = VA ÷ 220). O som novo (11, 12 e 13) está em stand-by: os disjuntores e o IDR ficam montados, mas sem carga, por isso ele entra só na segunda soma.</p>
 <div class="scroll"><table style="min-width:780px"><thead><tr><th class="n">Nº</th><th>Circuito</th><th class="n">Carga (VA)</th><th class="n">L1 (A)</th><th class="n">L2 (A)</th><th class="n">L3 (A)</th><th>Proteção</th><th>Cabo</th><th class="n">I<sub>Z</sub> (A)</th></tr></thead><tbody>
 <tr><td class="n">3</td><td>Quadro grande do meio da igreja</td><td class="n">19.580</td><td class="n">31,0</td><td class="n">26,0</td><td class="n">32,0</td><td>C50 3P</td><td>10 mm²</td><td class="n">50 *</td></tr>
 <tr><td class="n">4</td><td>Ar-condicionado Split 1</td><td class="n">3.960</td><td class="n">–</td><td class="n">18,0</td><td class="n">–</td><td>C25</td><td>PP 3 × 4 mm²</td><td class="n">30</td></tr>
 <tr><td class="n">5</td><td>Ar-condicionado Split 2</td><td class="n">3.960</td><td class="n">–</td><td class="n">18,0</td><td class="n">–</td><td>C25</td><td>PP 3 × 4 mm²</td><td class="n">30</td></tr>
 <tr><td class="n">6</td><td>Ar-condicionado Split 3</td><td class="n">3.960</td><td class="n">–</td><td class="n">–</td><td class="n">18,0</td><td>C25</td><td>PP 3 × 4 mm²</td><td class="n">30</td></tr>
 <tr><td class="n">7</td><td>Portão de rolo</td><td class="n">400</td><td class="n">–</td><td class="n">–</td><td class="n">1,8</td><td>C20</td><td>2,5 mm²</td><td class="n">24 **</td></tr>
-<tr><td class="n">8</td><td>Iluminação cênica do palco</td><td class="n">300</td><td class="n">–</td><td class="n">1,4</td><td class="n">–</td><td>C10</td><td>1,5 mm²</td><td class="n">17,5</td></tr>
+<tr><td class="n">8</td><td>Iluminação cênica do palco</td><td class="n">300</td><td class="n">–</td><td class="n">1,4</td><td class="n">–</td><td>B10</td><td>1,5 mm²</td><td class="n">17,5</td></tr>
 <tr><td class="n">9</td><td>Iluminação do teto do palco</td><td class="n">250</td><td class="n">–</td><td class="n">1,1</td><td class="n">–</td><td>C10</td><td>1,5 mm²</td><td class="n">17,5</td></tr>
 <tr><td class="n">10</td><td>Iluminação do teto da metade da igreja</td><td class="n">300</td><td class="n">–</td><td class="n">–</td><td class="n">1,4</td><td>C10</td><td>1,5 mm²</td><td class="n">17,5</td></tr>
 <tr><td class="n">14</td><td>Som · tomadas do sub</td><td class="n">1.100</td><td class="n">5,0</td><td class="n">–</td><td class="n">–</td><td>C16</td><td>2,5 mm²</td><td class="n">24</td></tr>
@@ -110,7 +110,7 @@ code{font-family:var(--mono);font-size:.92em}
 <tr><td></td><td>Uso do geral de 80 A</td><td></td><td class="n">56 %</td><td class="n">81 %</td><td class="n">73 %</td><td></td><td></td><td></td></tr>
 </tbody></table></div>
 <p><b>Resultado:</b> 36,3 kVA hoje e 37,1 kVA com o som novo. A fase mais carregada é a L2, com 65,2 A, e o geral C80 atende com folga de 14,8 A.</p>
-<p>O IDR (16) é bipolar, 63 A, 30 mA, e não consome carga: ele só alimenta os circuitos 11, 12 e 13, e é alimentado pelo disjuntor 16A (C20). O DPS (2) e o disjuntor dele (2A) também não entram na soma.</p>
+<p>O IDR (16) é tetrapolar, 63 A, 30 mA, e não consome carga: ele só alimenta os circuitos 11, 12 e 13, e é alimentado pelo geral do som novo (18), B40. O DPS (2) e o disjuntor dele (2A) também não entram na soma.</p>
 <p>* Cabo de 10 mm² sozinho no eletroduto. Se passar junto com outro circuito, a capacidade cai para 50 × 0,8 = 40 A e o C50 deixa de protegê-lo: retirar o outro circuito do eletroduto ou trocar o C50 por C40. O C40 fica com pouca folga, porque a fase mais carregada já mediu 35 A.<br>** O C20 com cabo de 2,5 mm² só vale com o circuito sozinho no eletroduto. Com outro circuito junto, a capacidade cai para 24 × 0,8 = 19,2 A e o disjuntor passa a ser C16.</p>
 <p><b>De onde vêm as cargas.</b> Quadro grande: medição de 13/12, já com o giro das fases e o reequilíbrio previsto na seção 4 (31,0 / 26,0 / 32,0 A). Splits: corrente máxima do manual, 18 A cada. Os outros circuitos são <b>estimativas</b>, ainda sem medição.</p>
 <p><b>Comparação com o balanceamento da seção 4.</b> As duas contas usam o mesmo quadro grande e os mesmos Splits. Só muda a parte do palco e do som: aqui ela é estimada circuito por circuito; na seção 4 é a medição do cabo antigo do palco, mais o som em culto na L1.</p>
@@ -166,7 +166,7 @@ code{font-family:var(--mono);font-size:.92em}
 <li><b>Neutro:</b> para fases de até 25 mm² o neutro tem a mesma seção da fase (item 6.2.6, tabela do Guia Prysmian). Neutro de 25 mm², azul, do padrão direto para a barra N.</li>
 <li><b>Terra (PE):</b> a Tabela 58 pede, para fase até 16 mm², PE igual à fase; para fase de 16 a 35 mm², PE de 16 mm²; acima de 35 mm², metade da fase. Com fase de 25 mm², o PE mínimo é 16 mm², verde, do aterramento do padrão à barra PE.</li>
 <li><b>Esquema TN-S:</b> neutro e terra se ligam só no padrão. Depois dele ficam separados, e não pode haver jumper entre N e PE no QDG nem no quadro grande.</li>
-<li><b>DPS:</b> classe II Steck, 3F + N, ligado pelo disjuntor próprio <b>2A (C32 tripolar)</b>, colado nele no trilho de cima. Justificativa na seção 7.1. O terra do DPS sobe direto à barra PE, com cabo de 4 mm² curto e reto.</li>
+<li><b>DPS:</b> classe II Steck, 3F + N, ligado pelo disjuntor próprio <b>2A (C32 tripolar)</b>, colado nele no trilho de cima. Justificativa na seção 7.1. O terra do DPS desce reto até a barra PE, embaixo à direita, com cabo de 4 mm², fora da canaleta.</li>
 </ul>
 
 <h2>7.1 Disjuntor do DPS: C32 tripolar</h2>
@@ -175,26 +175,27 @@ code{font-family:var(--mono);font-size:.92em}
 <tr><td>Cabo de ligação do DPS, 4 mm² em cobre (Tabela 36, I<sub>Z</sub> a 30 °C)</td><td class="n">32 A</td><td class="ok">Sim: I<sub>N</sub> = 32 A não passa do que o cabo suporta (5.3.4.1)</td></tr>
 <tr><td>Capacidade de interrupção</td><td class="n">Icn ≥ 6 kA</td><td class="ok">Mesmo valor adotado para o geral</td></tr>
 <tr><td>Polos</td><td class="n">3 (L1, L2 e L3)</td><td class="ok">Protege os três polos de fase. O polo N-PE do DPS vem direto da barra N</td></tr>
-<tr><td>Comprimento das ligações (6.3.5.2)</td><td class="n">curto, até cerca de 0,5 m no total</td><td class="ok">C32 e DPS lado a lado no 1º trilho, embaixo da barra PE. Os cabos do cabeçote sobem retos pelo espaço livre à esquerda do 2º trilho. Medir na montagem: se passar de 0,5 m, aproximar os trilhos ou a barra PE</td></tr>
+<tr><td>Comprimento das ligações (6.3.5.2)</td><td class="n">recomendado até 0,5 m no total</td><td class="no">A confirmar. C32 e DPS ficam lado a lado, mas as barras N e PE foram montadas embaixo: só o terra gasta cerca de 0,4 m, e o neutro outro tanto. Medir a soma das ligações: se passar de 0,5 m, aproximar o DPS das barras</td></tr>
 </tbody></table></div>
-<p><b>Por que 32 A e não 40 A:</b> o cabo de 4 mm² só suporta 32 A. Conferir no manual do DPS Steck comprado o disjuntor máximo de retaguarda; se for menor que 32 A, o disjuntor muda e o cabo continua o mesmo.</p>
+<p><b>Por que 32 A e não 40 A:</b> o cabo de 4 mm² só suporta 32 A. Conferir no manual do DPS Embrastec montado o disjuntor máximo de retaguarda; se for menor que 32 A, o disjuntor muda e o cabo continua o mesmo.</p>
 <h2>7.2 Quadro com barramento espinha de peixe</h2>
-<p>O quadro é um painel metálico de 600 × 400 × 200 mm (altura × largura × profundidade), com placa de montagem. Em cima ficam <b>dois trilhos DIN</b>; embaixo, um barramento trifásico tipo espinha de peixe BRUM com <b>18 posições</b> (9 de cada lado). A etiqueta indica 100 A a 50 °C, acima dos 80 A do geral.</p>
+<p>O quadro é um painel metálico de 600 × 400 × 200 mm (altura × largura × profundidade), com placa de montagem. Em cima fica um <b>trilho DIN</b>; no meio, um barramento trifásico tipo espinha de peixe BRUM com <b>18 posições</b> (9 de cada lado). A etiqueta indica 100 A a 50 °C, acima dos 80 A do geral. Abaixo da espinha, nos mesmos trilhos verticais, ficam o som novo e o IDR; embaixo de tudo, a barra N à esquerda e a barra PE à direita.</p>
 <div class="scroll"><table style="min-width:560px"><thead><tr><th>Parte</th><th>O que leva</th><th class="n">Módulos</th></tr></thead><tbody>
-<tr><td>1º trilho</td><td>Geral C80 (1), C32 (2A) e DPS (2)</td><td class="n">10</td></tr>
-<tr><td>2º trilho</td><td>IDR (16) e som novo (11, 12 e 13)</td><td class="n">5</td></tr>
-<tr><td>Espinha de peixe</td><td>C50 do quadro grande (3), circuitos 4 a 10, 14, 15, 17, 19 e 20, e disjuntor do IDR (16A)</td><td class="n">16 de 18</td></tr>
+<tr><td>Trilho de cima</td><td>Geral C80 (1), C32 (2A) e DPS (2)</td><td class="n">10</td></tr>
+<tr><td>Espinha de peixe</td><td>C50 do quadro grande (3), circuitos 4 a 10, 14, 15, 17, 19 e 20, e geral do som novo (18)</td><td class="n">16 de 18</td></tr>
+<tr><td>Abaixo da espinha</td><td>Som novo (11, 12 e 13) à esquerda e IDR tetrapolar (16) à direita</td><td class="n">7</td></tr>
 </tbody></table></div>
-<p><b>Altura.</b> 35 mm para as barras N e PE, 85 mm de cada trilho, 45 mm entre os trilhos, 45 mm até o cabeçote, cerca de 200 mm da espinha com o cabeçote (9 × 18 mm mais o cabeçote) e 25 mm embaixo: cerca de 520 mm. A placa de montagem precisa ter essa altura; medir antes de furar, porque ela é menor que a caixa. Se for menor, o IDR e os circuitos 11, 12 e 13 vão para o 1º trilho, ao lado do DPS: são 15 módulos, 270 mm de largura.</p>
+<p><b>Altura.</b> 85 mm do trilho de cima, 45 mm até o cabeçote, cerca de 200 mm da espinha com o cabeçote (9 × 18 mm mais o cabeçote), 72 mm do IDR de 4 módulos abaixo dela, 35 mm das barras N e PE e cerca de 60 mm de folgas para os cabos: cerca de 500 mm. A placa de montagem prevista, de 520 mm ou mais, atende; confirmar a medida no local.</p>
 <p><b>Fases da espinha.</b> Os dentes seguem a sequência L1, L2, L3, de cima para baixo, com 6 posições por fase.</p>
 <div class="scroll"><table style="min-width:560px"><thead><tr><th>Fase</th><th>Circuitos</th><th class="n">Ocupadas</th><th class="n">Livres</th></tr></thead><tbody>
-<tr><td>L1</td><td>3, 14, 15 e 16A</td><td class="n">4 de 6</td><td class="n">2</td></tr>
+<tr><td>L1</td><td>3, 14, 15 e 18</td><td class="n">4 de 6</td><td class="n">2</td></tr>
 <tr><td>L2</td><td>3, 4, 5, 8, 9 e 20</td><td class="n">6 de 6</td><td class="n">0</td></tr>
 <tr><td>L3</td><td>3, 6, 7, 10, 17 e 19</td><td class="n">6 de 6</td><td class="n">0</td></tr>
 </tbody></table></div>
-<p>Sobram 2 posições na espinha, as duas na L1, fechadas com tampa cega. A Tabela 59 da NBR 5410 pede espaço de reserva para 4 circuitos em quadros de 13 a 30 circuitos (conferir na norma): são essas 2 mais o espaço de pelo menos 2 módulos no 1º trilho, ao lado do DPS. A L2 e a L3 estão cheias. Para um circuito novo nelas, juntar os ventiladores (19 e 20) em um só C16, que somam 3,4 A.</p>
-<p><b>Alimentação do IDR do som.</b> A L1 sai de um dente da espinha por um disjuntor C20 (16A) e vai ao IDR por um cabo de 4 mm². O neutro do IDR vem da barra N, também em 4 mm². Conta: 6 ≤ 20 ≤ 25,6 A (32 A do cabo de 4 mm², Tabela 36, vezes 0,8 se correr junto com outro circuito). O C20 também protege o IDR, que não tem proteção contra sobrecarga. Na saída do IDR, dois conectores de 5 vias, 32 A, para cabo de até 4 mm², dividem a L1 e o neutro para os circuitos 11, 12 e 13. O neutro deles sai sempre do IDR, nunca da barra N. Nenhum dente precisa ser cortado e nenhum borne de disjuntor recebe dois cabos.</p>
-<p><b>Por que o C50 fica na espinha.</b> No 2º trilho ele precisaria de mais três cabos grossos saindo do cabeçote. Na espinha ele pega as três fases direto dos dentes.</p>
+<p>Sobram 2 posições na espinha, as duas na L1, fechadas com tampa cega. A Tabela 59 da NBR 5410 pede espaço de reserva para 4 circuitos em quadros de 13 a 30 circuitos (conferir na norma): são essas 2 mais o espaço de pelo menos 2 módulos no trilho de cima, ao lado do DPS. A L2 e a L3 estão cheias. Para um circuito novo nelas, juntar os ventiladores (19 e 20) em um só C16, que somam 3,4 A.</p>
+<p><b>Alimentação do IDR do som.</b> A L1 sai de um dente da espinha pelo geral do som novo (18), um disjuntor B40, e vai ao IDR por um cabo de 10 mm². Conta: 6 ≤ 40 ≤ 45,6 A (57 A do cabo de 10 mm², Tabela 36, vezes 0,8 se correr junto com outro circuito). O cabo montado hoje é de 6 mm²: ele aguenta 41 A sozinho, mas só 32,8 A (41 × 0,8) se correr na canaleta com outro circuito, menos que os 40 A do disjuntor. Por isso será trocado por 10 mm², fase e neutro, antes de energizar. O B40 também protege o IDR de 63 A, que não tem proteção contra sobrecarga.</p>
+<p><b>Ligação do IDR tetrapolar.</b> Os três polos de fase recebem a mesma L1, por um pente, e cada um alimenta um disjuntor C20 (11, 12 e 13). O polo N recebe o neutro da barra N em 10 mm² e, na saída, um conector de 40 A ou mais divide o neutro para os três circuitos. O neutro deles não pode voltar à barra N: o IDR soma as correntes de todos os polos e, sem o neutro passando por ele, desarma com qualquer carga. O som novo (18, 16, 11, 12 e 13) está em <b>stand-by, não energizado</b>: o disjuntor 18 fica desligado e identificado. Quando energizar, testar pelo botão T.</p>
+<p><b>Por que o C50 fica na espinha.</b> Fora dela ele precisaria de mais três cabos grossos saindo do cabeçote. Na espinha ele pega as três fases direto dos dentes.</p>
 <p><b>Bornes do cabeçote.</b> Cada um recebe o cabo de 25 mm² do geral e o de 4 mm² do C32. Confirmar com o fabricante que o borne aceita os dois cabos juntos.</p>
 <p><b>Cabos do cabeçote ao C32.</b> São derivações de 4 mm² sem proteção na origem. A NBR 5410 (5.3.4.2.2 e 5.3.5.2.2) aceita isso em trechos de até 3 m, sem outra derivação, com risco reduzido de curto-circuito e longe de material combustível, porque o C32 fica no fim do trecho.</p>
 
